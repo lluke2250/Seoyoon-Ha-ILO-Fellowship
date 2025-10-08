@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Results · Logic Quiz Generator{% endblock %}
+
+{% block content %}
+<section class="py-3 py-lg-4">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h4 class="m-0">Results & Feedback</h4>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-accent btn-sm" href="{{ url_for('solve_quiz', quiz_id=quiz_id) }}">Retry</a>
+      <a class="btn btn-outline-accent btn-sm" href="{{ url_for('history') }}">My History</a>
+      <a class="btn btn-accent btn-sm" href="{{ url_for('index') }}">New Quiz</a>
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <div class="card glass-card border-0 rounded-4 shadow-sm mb-3">
+    <div class="card-body p-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-12 col-md-5">
+          <div class="d-flex align-items-center gap-3">
+            <div class="score-ring">
+              <svg viewBox="0 0 36 36" class="score-svg">
+                <path class="score-bg" d="M18 2a16 16 0 1 1 0 32a16 16 0 1 1 0-32"/>
+                {% set pct = (100 * score // total) if total else 0 %}
+                <path class="score-fg" stroke-dasharray="{{ pct }},100" d="M18 2a16 16 0 1 1 0 32a16 16 0 1 1 0-32"/>
+              </svg>
+              <div class="score-text">
+                <div class="score-main">{{ score }}/{{ total }}</div>
+                <div class="score-sub">correct</div>
+              </div>
+            </div>
+
+            <div class="flex-grow-1">
+              <div class="tiny-muted mb-1">Overall</div>
+              <div class="mini-meter large">
+                <div class="mini-fill" style="width: {{ pct }}%"></div>
+              </div>
+              <div class="tiny-muted mt-1">{{ pct }}%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-7 text-md-end small">
+          <div><span class="text-secondary">Submitted:</span> {{ ts }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Per-question feedback -->
+  <div class="card border-0 rounded-4 shadow-sm">
+    <div class="card-body p-2 p-lg-3">
+      <div class="list-group list-group-flush">
+        {% for r in results %}
+        <div class="list-group-item px-0">
+          <div class="q-card">
+            <div class="q-head">
+              <div class="q-title">
+                <span class="q-num">{{ loop.index }}</span>
+                <span class="fw-semibold">{{ r.question }}</span>
+              </div>
+              <div>
+                {% if r.correct %}
+                  <span class="badge rounded-pill text-bg-success-subtle">Correct</span>
+                {% else %}
+                  <span class="badge rounded-pill text-bg-danger-subtle">Incorrect</span>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="q-body">
+              <div class="row g-2 small">
+                <div class="col-12 col-md-4">
+                  <div class="tiny-muted mb-1">Your answer</div>
+                  <div class="ans-chip {{ 'chip-ok' if r.correct else 'chip-bad' }}">
+                    {{ r.user_answer or "—" }}
+                  </div>
+                </div>
+                <div class="col-12 col-md-4">
+                  <div class="tiny-muted mb-1">Correct answer</div>
+                  <div class="ans-chip chip-ok">
+                    {{ r.answer }}
+                  </div>
+                </div>
+                <div class="col-12 col-md-4 text-md-end">
+                  {% if r.explanation %}
+                  <button class="btn btn-outline-accent btn-sm mt-2 mt-md-0"
+                          type="button"
+                          data-bs-toggle="collapse"
+                          data-bs-target="#exp{{ loop.index }}"
+                          aria-expanded="false"
+                          aria-controls="exp{{ loop.index }}">
+                    Show explanation
+                  </button>
+                  {% endif %}
+                </div>
+              </div>
+
+              {% if r.explanation %}
+              <div class="collapse mt-3" id="exp{{ loop.index }}">
+                <div class="exp-box">
+                  <div class="tiny-muted mb-1">Explanation</div>
+                  <div>{{ r.explanation }}</div>
+                </div>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,600 @@
+<html>
+
+<!--=======================================================================-->
+
+<head>
+  <title>Introduction to Logic - Chapter 2</title>
+  <style type="text/css">
+    @media print {table {page-break-inside:avoid}}
+  </style>
+  <script type='text/javascript'>
+//------------------------------------------------------------------------------// click//------------------------------------------------------------------------------
+
+function click (node)
+ {node.value = !node.value;
+  propagate();
+  showanswers();
+  return true}
+
+//------------------------------------------------------------------------------// propagate//------------------------------------------------------------------------------
+
+function propagate ()
+ {$('o').value = xor($('x').value,$('y').value);
+  $('a').value = and($('z').value,$('o').value);
+  $('b').value = and($('x').value,$('y').value);
+  $('s').value = xor($('o').value,$('z').value);
+  $('c').value = ior($('a').value,$('b').value)}
+
+function xor (x,y)
+ {return (x && !y || !x && y)}
+
+function and (x,y)
+ {return (x && y)}
+
+function ior (x,y)
+ {return (x || y)}
+
+//------------------------------------------------------------------------------// showanswers//------------------------------------------------------------------------------
+
+function showanswers ()
+ {showanswer($('x'));
+  showanswer($('y'));
+  showanswer($('z'));
+  showanswer($('o'));
+  showanswer($('a'));
+  showanswer($('b'));
+  showanswer($('s'));
+  showanswer($('c'));
+  return true}
+
+function showanswer (node)
+ {node.setAttribute('fill',(node.value) ? '#000000' : '#ffffff')}
+
+//------------------------------------------------------------------------------// resetanswers//------------------------------------------------------------------------------
+
+function resetanswers ()
+ {$('x').value = false;
+  $('y').value = false;
+  $('z').value = false;
+  $('o').value = false;
+  $('a').value = false;
+  $('b').value = false;
+  $('s').value = false;
+  $('c').value = false;
+  showanswers();
+  return true}
+
+//------------------------------------------------------------------------------// miscellaneous//------------------------------------------------------------------------------
+
+function $ (label)
+ {return document.getElementById(label)}
+
+//------------------------------------------------------------------------------// end//------------------------------------------------------------------------------  </script>
+</head>
+
+<!--=======================================================================-->
+
+<body style='background-color:#990000'>
+  <center>
+    <table width='720' cellpadding='40' bgcolor='#ffffff'>
+      <tr>
+        <td>
+
+<!--=======================================================================-->
+
+  <center>
+    <table width='100%' cellspacing='0' cellpadding='0'>
+      <tr>
+        <td height='40' align='center'>
+          <span style='font-size:18pt; text-align:center'>C H A P T E R&nbsp;&nbsp;2</span>
+        </td>
+      </tr>
+    </table>
+    <table width='100%' height='60' cellspacing='1' cellpadding='0' bgcolor='#dddddd' border='1'>
+      <tr>
+        <td  height='30' align='center'>
+          <span style='font-size:28pt;text-align:center'>Propositional Logic</span>
+        </td>
+      </tr>
+    </table>
+    <br/>
+  </center>
+
+<!--=======================================================================-->
+<h3>2.1 <a name='section_02_01'>Introduction</a></h3><p>Propositional Logic is concerned with propositions and their interrelationships.  The notion of a proposition here cannot be defined precisely.  Roughly speaking, a <i>proposition</i> is a possible condition of the world that is either true or false, e.g. the possibility that it is raining, the possibility that it is cloudy, and so forth.  The condition need not be true in order for it to be a proposition.  In fact, we might want to say that it is false or that it is true if some other proposition is true.</p><p>In this chapter, we first look at the syntactic rules that define the language of Propositional Logic.  We then introduce the notion of a truth assignment and use it to define the meaning of Propositional Logic sentences.  After that, we present a mechanical method for evaluating sentences for a given truth assignment, and we present a mechanical method for finding truth assignments that satisfy sentences.  We conclude with some examples of Propositional Logic in formalizing Natural Language and Digital Circuits.</p>
+<!--=======================================================================-->
+
+<h3>2.2 <a name='section_02_02'>Syntax</a></h3><p>In Propositional Logic, there are two types of sentences -- simple sentences and compound sentences.  Simple sentences express simple facts about the world.  Compound sentences express logical relationships between the simpler sentences of which they are composed.</p><p><i>Simple sentences</i> in Propositional Logic are often called <i>proposition constants</i> or, sometimes, <i>logical constants</i>.  In what follows, we write proposition constants as strings of letters, digits, and underscores ("_"), where the first character is a lower case letter.  For example, <i>raining</i> is a proposition constant, as are <i>rAiNiNg</i>, <i>r32aining</i>, and <i>raining_or_snowing</i>.  <i>Raining</i> is not a proposition constant because it begins with an upper case character.  324567 fails because it begins with a number.  <i>raining-or-snowing</i> fails because it contains hyphens (instead of underscores).</p><p><i>Compound sentences</i> are formed from simpler sentences and express relationships among the constituent sentences.  There are five types of compound sentences, viz. negations, conjunctions, disjunctions, implications, and biconditionals.</p><p>A <i>negation</i> consists of the negation operator &not; and an arbitrary sentence, called the <i>target</i>.  For example, given the sentence <i>p</i>, we can form the negation of <i>p</i> as shown below.</p><center><p>(&not;<i>p</i>)</p></center><p>A <i>conjunction</i> is a sequence of sentences separated by occurrences of the &and; operator and enclosed in parentheses, as shown below.  The constituent sentences are called <i>conjuncts</i>.  For example, we can form the conjunction of <i>p</i> and <i>q</i> as follows.</p><center><p>(<i>p</i> &and; <i>q</i>)</p></center><p>A <i>disjunction</i> is a sequence of sentences separated by occurrences of the &or; operator and enclosed in parentheses.  The constituent sentences are called <i>disjuncts</i>.  For example, we can form the disjunction of <i>p</i> and <i>q</i> as follows.</p><center><p>(<i>p</i> &or; <i>q</i>)</p></center><p>An <i>implication</i> consists of a pair of sentences separated by the &rArr; operator and enclosed in parentheses.  The sentence to the left of the operator is called the <i>antecedent</i>, and the sentence to the right is called the <i>consequent</i>.  The implication of <i>p</i> and <i>q</i> is shown below.</p><center><p>(<i>p</i> &rArr; <i>q</i>)</p></center><p>A <i>biconditional</i> is a combination of an implication and a reverse implication.  For example, we can express the biconditional of <i>p</i> and <i>q</i> as shown below.</p><center><p>(<i>p</i> &hArr; <i>q</i>)</p></center><p>Note that the constituent sentences within any compound sentence can be either simple sentences or compound sentences or a mixture of the two.  For example, the following is a legal compound sentence.</p><center><p>((<i>p</i> &or; <i>q</i>) &rArr; <i>r</i>)</p></center>
+
+<p>One disadvantage of our notation, as written, is that the parentheses tend to build up and need to be matched correctly.  It would be nice if we could dispense with parentheses, e.g. simplifying the preceding sentence to the one shown below.</p><center><p><i>p</i> &or; <i>q</i> &rArr; <i>r</i></p></center><p>Unfortunately, we cannot do without parentheses entirely, since then we would be unable to render certain sentences unambiguously.  For example, the sentence shown above could have resulted from dropping parentheses from either of the following sentences.</p><center><p>((<i>p</i> &or; <i>q</i>) &rArr; <i>r</i>)</p><p>(<i>p</i> &or; (<i>q</i> &rArr; <i>r</i>))</p></center><p>The solution to this problem is the use of <i>operator precedence</i>.  The following table gives a hierarchy of precedences for our operators.  The &not; operator has higher precedence than &and;; &and; has higher precedence than &or;; &or; has higher precedence than &rArr;; and &rArr; has higher precedence than &hArr;.</p><center>&not;<br/>&and;<br/>&or;<br/>&rArr;<br/>
+&hArr; </center><p>In sentences without parentheses, it is often the case that an expression is flanked by operators, one on either side.  In interpreting such sentences, the question is whether the expression associates with the operator on its left or the one on its right.  We can use precedence to make this determination.  In particular, we agree that an operand in such a situation always associates with the operator of higher precedence.  The following examples show how these rules work in various cases.  The expressions on the right are the fully parenthesized versions of the expressions on the left.</p>
+
+<center><table><tr><td>&not; <i>p</i> &and; <i>q</i></td><td width='10'></td><td>((&not; <i>p</i>) &and; <i>q</i>)</td></tr><tr><td><i>p</i> &and; &not;<i>q</i></td><td width='10'></td><td>(<i>p</i> &and; (&not; <i>q</i>))</td></tr><tr><td><i>p</i> &and; <i>q</i> &or; <i>r</i></td><td width='10'></td><td>((<i>p</i> &and; <i>q</i>) &or; <i>r</i>)</td></tr><tr><td><i>p</i> &or; <i>q</i> &and; <i>r</i></td><td width='10'></td><td>(<i>p</i> &or; (<i>q</i> &and; <i>r</i>))</td></tr><tr><td><i>p</i> &rArr; <i>q</i> &hArr; <i>r</i></td><td width='10'></td><td>((<i>p</i> &rArr; <i>q</i>) &hArr; <i>r</i>))</td></tr><tr><td><i>p</i> &hArr; <i>q</i> &rArr; <i>r</i></td><td width='10'></td><td>(<i>p</i> &hArr; (<i>q</i> &rArr; <i>r</i>))</td></tr></table></center>
+
+<p>When an operand is surrounded by two &and; operators or by two &or; operators, the operand associates to the left.  When an operand is surrounded by two &rArr; operators or by two &hArr; operators, the operand associates to the right.</p><center><table><tr><td><i>p</i> &and; <i>q</i> &and; <i>r</i></td><td width='10'></td><td>((<i>p</i> &and; <i>q</i>) &and; <i>r</i>))</td></tr><tr><td><i>p</i> &or; <i>q</i> &or; <i>r</i></td><td width='10'></td><td>((<i>p</i> &or; <i>q</i>) &or; <i>r</i>))</td></tr><tr><td><i>p</i> &rArr; <i>q</i> &rArr; <i>r</i></td><td width='10'></td><td>(<i>p</i> &rArr; (<i>q</i> &rArr; <i>r</i>))</td></tr><tr><td><i>p</i> &hArr; <i>q</i> &hArr; <i>r</i></td><td width='10'></td><td>(<i>p</i> &hArr; (<i>q</i> &hArr; <i>r</i>))</td></tr></table></center><p>Note that just because precedence allows us to delete parentheses in some cases does not mean that we can dispense with parentheses entirely.  Consider the example shown earlier.  Precedence eliminates the ambiguity by dictating that the sentence without parentheses is an implication with a disjunction as antecedent.  However, this makes for a problem for those cases when we want to express a disjunction with an implication as a disjunct.  In such cases, we must retain at least one pair of parentheses.</p><p>We end the section with two simple definitions that are useful in discussing Propositional Logic.  A <i>propositional vocabulary</i> is a set of proposition constants.  A <i>propositional language</i> is the set of all propositional sentences that can be formed from a propositional vocabulary.</p>
+
+<!--=======================================================================-->
+
+<h3>2.3 <a name='section_02_03'>Semantics</a></h3><p>The treatment of semantics in Logic is similar to its treatment in Algebra.  Algebra is unconcerned with the real-world significance of variables.  What is interesting are the relationships among the values of the variables expressed in the equations we write.  Algebraic methods are designed to respect these relationships, independent of what the variables represent.</p><p>In a similar way, Logic is unconcerned with the real world significance of proposition constants.  What is interesting is the relationship among the truth values of simple sentences and the truth values of compound sentences within which the simple sentences are contained.  As with Algebra, logical reasoning methods are independent of the significance of proposition constants; all that matters is the form of sentences.</p><p>Although the values assigned to proposition constants are not crucial in the sense just described, in talking about Logic, it is sometimes useful to make truth assignments explicit and to consider various assignments or all assignments and so forth.  Such an assignment is called a truth assignment.</p><p>Formally, a <i>truth assignment</i> for a propositional vocabulary is a function assigning a truth value to each of the proposition constants of the vocabulary.  In what follows, we use the digit 1 as a synonym for <i>true</i> and 0 as a synonym for <i>false</i>; and we refer to the value of a constant or expression under a truth assignment <i>i</i> by superscripting the constant or expression with <i>i</i> as the superscript.</p><p>The assignment shown below is an example for the case of a propositional vocabulary with just three proposition constants, viz. <i>p</i>, <i>q</i>, and <i>r</i>.</p><center><i>p<sup>i</sup></i> = 1<br/><i>q<sup>i</sup></i> = 0<br/><i>r<sup>i</sup></i> = 1</center><p>The following assignment is another truth assignment for the same vocabulary.</p><center><i>p<sup>i</sup></i> = 0<br/><i>q<sup>i</sup></i> = 0<br/><i>r<sup>i</sup></i> = 1</center><p>Note that the formulas above are not themselves sentences in Propositional Logic.  Propositional Logic does not allow superscripts and does not use the = symbol.  Rather, these are informal, metalevel statements <i>about</i> particular truth assignments.  Although talking about Propositional Logic using a notation similar to that Propositional Logic can sometimes be confusing, it allows us to convey meta-information precisely and efficiently.  To minimize problems, in this book we use such meta-notation infrequently and only when there is little chance of confusion.</p><p>Looking at the preceding truth assignments, it is important to bear in mind that, as far as logic is concerned, any truth assignment is as good as any other.  Logic itself does not fix the truth assignment of individual proposition constants.</p><p>On the other hand, <i>given</i> a truth assignment for the proposition constants of a language, logic <i>does</i> fix the truth assignment for all compound sentences in that language.  In fact, it is possible to determine the truth value of a compound sentence by repeatedly applying the following rules.</p><p>If the truth value of a sentence is <i>true</i>, the truth value of its negation is <i>false</i>. If the truth value of a sentence is <i>false</i>, the truth value of its negation is <i>true</i>.</p>
+
+<center>  
+<table cellpadding='2'cellspacing='0' border='0'>
+    <tr>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'>&phi;</th>
+      <th width='60' style='border:solid 0 #000000;border-left-width:2px;border-bottom-width:2px'>&not;&phi;</th>
+    </tr>
+    <tr>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>
+    <tr>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>   
+</table>
+</center><p>The truth value of a conjunction is <i>true</i>  if and only if the truth values of its conjuncts are both <i>true</i>; otherwise, the truth value is <i>false</i>.</p>
+
+<center><table cellpadding='2'cellspacing='0' border='0'>
+    <tr>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'>&phi;</th>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'>&psi;</th>
+      <th width='60' style='border:solid 0 #000000;border-left-width:2px;border-bottom-width:2px'>&phi; &and; &psi;</th>
+    </tr>
+    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>
+    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>
+    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>
+    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>
+</table></center><p>The truth value of a disjunction is <i>true</i> if and only if the truth value of at least one its disjuncts is <i>true</i>; otherwise, the truth value is <i>false</i>.  Note that this is the <i>inclusive or</i> interpretation of the &or; operator and is differentiated from the <i>exclusive or</i> interpretation in which a disjunction is true if and only if an odd number of its disjuncts are true.</p>
+
+<center><table cellpadding='2'cellspacing='0' border='0'>
+    <tr>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'>&phi;</th>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'>&psi;</th>
+      <th width='60' style='border:solid 0 #000000;border-left-width:2px;border-bottom-width:2px'>&phi; &or; &psi;</th>
+    </tr>
+    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>
+    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>
+    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>
+    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>
+</table>
+</center><p>The truth value of an implication is <i>false</i> if and only if its antecedent is <i>true</i> and its consequent is <i>false</i>; otherwise, the truth value is <i>true</i>.  This is called</span><i> material implication</i>.</p>
+
+<!-- This could use more explanation, as in the lecture. --><center>
+<table cellpadding='2'cellspacing='0' border='0'>
+    <tr>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'>&phi;</th>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'>&psi;</th>
+      <th width='60' style='border:solid 0 #000000;border-left-width:2px;border-bottom-width:2px'>&phi; &rArr; &psi;</th>
+    </tr>
+    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>
+    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>
+    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>
+    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>
+</table>
+</center>
+<p>A biconditional is <i>true</i> if and only if the truth values of its constituents agree, i.e. they are either both <i>true</i> or both <i>false</i>.</p>
+
+<center>
+<table cellpadding='2'cellspacing='0' border='0'>
+    <tr>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'>&phi;</th>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'>&psi;</th>
+      <th width='60' style='border:solid 0 #000000;border-left-width:2px;border-bottom-width:2px'>&phi; &hArr; &psi;</th>
+    </tr>
+    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>
+    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>
+    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>
+    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr> 
+</table>
+</center>
+
+<p>Using these definitions, it is easy to determine the truth values of compound sentences with proposition constants as constituents.  As we shall see in the next section, we can determine the truth values of compound sentences with other compound sentences as parts by first evaluating the constituent sentences and then applying these definitions to the results.</p>
+<p>We finish up this section with a few definitions for future use.  We say that a truth assignment <i>satisfies</i> a sentence if and only if the sentence is <i>true</i> under that truth assignment.  We say that a truth assignment <i>falsifies</i> a sentence if and only if the sentence is <i>false</i> under that truth assignment.  A truth assignment satisfies a <i>set</i> of sentences if and only if it satisfies <i>every</i> sentence in the set.  A truth assignment falsifies a <i>set</i> of sentences if and only if it falsifies <i>at least</i> one sentence in the set.</p>
+
+<!--=======================================================================-->
+
+<h3>2.4 <a name='section_02_04'>Evaluation</a></h3>
+
+<p>Evaluation is the process of determining the truth values of compound sentences given a truth assignment for the truth values of proposition constants.</p>
+
+<p>As it turns out, there is a simple technique for evaluating complex sentences.  We substitute true and false values for the proposition constants in our sentence, forming an expression with 1s and 0s and logical operators.  We use our operator semantics to evaluate subexpressions with these truth values as arguments.  We then repeat, working from the inside out, until we have a truth value for the sentence as a whole.</p><p>As an example, consider the truth assignment <i>i</i> shown below.</p><center><i>p<sup>i</sup></i> = 1<br/><i>q<sup>i</sup></i> = 0<br/><i>r<sup>i</sup></i> = 1</center><p>Using our evaluation method, we can see that <i>i</i> satisfies (<i>p</i> &or; <i>q</i>) &and; (&not;<i>q</i> &or; <i>r</i>).</p><center>(<i>p</i> &or; <i>q</i>) &and; (&not; <i>q</i> &or; <i>r</i>)<br/>(1 &or; 0) &and; (&not; 0 &or; 1)<br/>1 &and; (&not; 0 &or; 1)<br/>1 &and; (1 &or; 1)<br/>1 &and; 1<br/>1</center><p>Now consider truth assignment <i>j</i> defined as follows.</p><center><i>p<sup>j</sup></i> = 0<br/><i>q<sup>j</sup></i> = 1<br/><i>r<sup>j</sup></i> = 0</center><p>In this case, <i>j</i> does not satisfy (<i>p</i> &or; <i>q</i>) &and; (&not;<i>q</i> &or; <i>r</i>).</p><center>(<i>p</i> &or; <i>q</i>) &and; (&not;<i>q</i> &or; <i>r</i>)<br/>(0 &or; 1) &and; (&not;1 &or; 0)<br/>1 &and; (&not;1 &or; 0)<br/>1 &and; (0 &or; 0)<br/>1 &and; <i>0</i><br/>0</center><p>Using this technique, we can evaluate the truth of arbitrary sentences in our language.  The cost is proportional to the size of the sentence.  Of course, in some cases, it is possible to economize and do even better.  For example, when evaluating a conjunction, if we discover that the first conjunct is false, then there is no need to evaluate the second conjunct since the sentence as a whole must be false.</p>
+
+<!--=======================================================================-->
+
+<h3>2.5 <a name='section_02_05'>Satisfaction</a></h3>
+
+<!--<p>Sentences like the ones we have just seen constrain the possible ways the world can be.  Each sentence divides the set of possible worlds into two subsets, those in which the sentence is true and those in which the sentence is false. Believing a sentence is tantamount to believing that the world is in the first set.  Given two sentences, we know the world must be in the intersection of the set of worlds in which the first sentence is true and the set of worlds in which the second sentence is true.  Ideally, when we have enough sentences, we know exactly how things stand.
+
+Unfortunately, this is not always the case.  Sometimes, a collection of sentences only partially constrains the world.  In this case, there are multiple truth assignments.
+
+As an example, consider the following sentences.-->
+
+<p><i>Satisfaction</i> is the opposite of evaluation.  We begin with one or more compound sentences and try to figure out which truth assignments satisfy those sentences.  One nice feature of Propositional Logic is that there are effective procedures for finding truth assignments that satisfy Propositional Logic sentences.  In this section, we look at a method based on truth tables.</p>
+
+<p>A <i>truth table</i> for a propositional language is a table showing all of the possible truth assignments for the proposition constants in the language.  The columns of the table correspond to the proposition constants of the language, and the rows correspond to different truth assignments for those constants.</p><p>The following figure shows a truth table for a propositional language with just three proposition constants (<i>p</i>, <i>q</i>, and <i>r</i>).  Each column corresponds to one proposition constant, and each row corresponds to a single truth assignment.  The truth assignments <i>i</i> and <i>j</i> defined in the preceding section correspond to the third and sixth rows of this table, respectively.</p><center>  <table cellpadding='2'cellspacing='0' border='0'>    <tr>
+      <th width='40' style='border-bottom:solid 0 #000000;border-bottom-width:2px'><i>p</i></th>
+      <th width='40' style='border-bottom:solid 0 #000000;border-bottom-width:2px'><i>q</i></th>
+      <th width='40' style='border-bottom:solid 0 #000000;border-bottom-width:2px'><i>r</i></th>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+    </tr>  </table></center>
+<p>Note that, for a propositional language with <i>n</i> proposition constants, there are <i>n</i> columns in the truth table and 2<i><sup>n</sup></i> rows.</p>
+<p>In solving satisfaction problems, we start with a truth table for the proposition constants of our language.  We then process our sentences in turn, for each sentence placing an x next to rows in the truth table corresponding to truth assignments that do not satisfy the sentence.  The truth assignments remaining at the end of this process are all possible truth assignments of the input sentences. </p>
+
+<p>As an example, consider the sentence <i>p</i> &or; <i>q</i> &rArr; <i>q</i> &and; <i>r</i>.  We can find all truth assignments that satisfy this sentence by constructing a truth table for <i>p</i>, <i>q</i>, and <i>r</i>.  See below.  We place an x next to each row that does not satisfy the sentence (rows 2, 3, 4, 6).  Finally, we take the remaining rows (1, 5, 7, 8) as answers.</p>
+
+<center>  <table cellpadding='2' cellspacing='0' border='0'>    <tr>
+      <th align='center'>&nbsp;</th>
+      <th width='40' style='border-bottom:solid 0 #000000;border-bottom-width:2px'><i>p</i></th>
+      <th width='40' style='border-bottom:solid 0 #000000;border-bottom-width:2px'><i>q</i></th>
+      <th width='40' style='border-bottom:solid 0 #000000;border-bottom-width:2px'><i>r</i></th>
+      <th align='center'>&nbsp;</th>
+    </tr>    <tr>
+      <td align='center'>&nbsp;</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>&nbsp;</td>
+    </tr>    <tr>
+      <td align='center'>x</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>x</td>
+    </tr>    <tr>
+      <td align='center'>x</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>x</td>
+    </tr>    <tr>
+      <td align='center'>x</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>x</td>
+    </tr>    <tr>
+      <td align='center'>&nbsp;</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>&nbsp;</td>
+    </tr>    <tr>
+      <td align='center'>x</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>x</td>
+    </tr>    <tr>
+      <td align='center'>&nbsp;</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>&nbsp;</td>
+    </tr>    <tr>
+      <td align='center'>&nbsp;</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>&nbsp;</td>
+    </tr>  </table></center>
+
+<p>The disadvantage of the truth table method is computational complexity.  As mentioned above, the size of a truth table for a language grows exponentially with the number of proposition constants in the language.  When the number of constants is small, the method works well.  When the number is large, the method becomes impractical.  Even for moderate sized problems, it can be tedious.  Even for an application like Sorority World, where there are only 16 proposition constants, there are 65,536 truth assignments.</p>
+
+<p>Over the years, researchers have proposed ways to improve the performance of truth table checking.  However, the best approach to dealing with large vocabularies is to use symbolic manipulation (i.e. logical reasoning and proofs) in place of truth table checking.</p>
+<!--=======================================================================-->
+
+<h3>2.6 <a name='section_02_06'>Example - Natural Language</a></h3>
+
+<p>As an exercise in working with Propositional Logic, let's look at the encoding of various English sentences as formal sentences in Propositional Logic.  As we shall see, the structure of English sentences, along with various key words, such as <i>if</i> and <i>no</i>, determine how such sentences should be translated.</p>
+
+<p>The following examples concern three properties of people, and we assign a different proposition constant to each of these properties.  We use the constant <i>c</i> to mean that a person is cool.  We use the constant <i>f</i> to mean that a person is funny.  And we use the constant <i>p</i> to mean that a person is popular.</p>
+
+<p>As our first example, consider the English sentence <i>If a person is cool or funny, then he is popular.</i>  Translating this sentence into the language of Propositional Logic is straightforward.  The use of the words <i>if</i> and <i>then</i> suggests an implication.  The condition (<i>cool or funny</i>) is clearly a disjunction, and the conclusion (<i>popular</i>) is just a simple fact.  Using the vocabulary from the last paragraph, this leads to the Propositional Logic sentence shown below.</p>
+
+<center><i>c</i> &or; <i>f</i> &rArr; <i>p</i></center>
+
+<p>Next, we have the sentence <i>A person is popular only if he is either cool or funny.</i>  This is similar to the previous sentence, but the presence of the phrase <i>only if</i> suggests that the conditionality goes the other way.  It is equivalent to the sentence <i>If a person is popular, then he is either cool or funny.</i>  And this sentence can be translated directly into Propositional Logic as shown below.</p>
+
+<center><i>p</i> &rArr; <i>c</i> &or; <i>f</i></center>
+
+<p><i>A person is popular if and only if he is either cool or funny.</i>  The use of the phrase <i>if and only if</i> suggests a biconditional, as in the translation shown below.  Note that this is the equivalent to the conjunction of the two implications shown above.  The biconditional captures this conjunction in a more compact form.
+
+<center><i>p</i> &hArr; <i>c</i> &or; <i>f</i></center>
+
+<p>Finally, we have a negative sentence.  <i>There is no one who is both cool and funny.</i>  The word <i>no</i> here suggests a negation.  To make it easier to translate into Propositional Logic, we can first rephrase this as <i>It is not the case that there is a person who is both cool and funny.</i>  This leads directly to the following encoding.</p>
+
+<center>&not;(<i>c</i> &and; <i>f</i>)</center>
+
+<!--<p>If we have a particular truth assignment in mind, we can use the semantics of Propositional Logic to confirm that it satisfies these sentences.  If we do not have a truth assignment in mind, we can use the semantics to find which truth assignments work.  We discuss methods for doing these calculations later in the chapter.</p>-->
+
+<p>Note that, just because we can translate sentences into the language of Propositional Logic does not mean that they are true.  The good news is that we can use our evaluation procedure to determine which sentences are true and which are false.</p>
+
+<p>Suppose we were to imagine a person who is cool and funny and popular, i.e. the proposition constants <i>c</i> and <i>f</i> and <i>p</i> are all true.  Which of our sentences are true and which are false.</p>
+
+<p>Using the evaluation procedure described earlier, we can see that, for this person, the first sentence is true.<p>
+
+<center><i>c</i> &or; <i>f</i> &rArr; <i>p</i><br/>(1 &or; 1) &rArr; 1<br/>1 &rArr; 1<br/>1</center>
+
+<p>The second sentence is also true.<p>
+
+<center><i>p</i> &rArr; <i>c</i> &or; <i>f</i><br/>1 &rArr; (1 &or; 1)<br/>1 &rArr; 1<br/>1</center>
+
+<p>Since the third sentence is really just the conjunction of the first two sentences, it is also true, which we can confirm directly as shown below.<p>
+
+<center><i>p</i> &hArr; <i>c</i> &or; <i>f</i> <br/>1 &hArr; (1 &or; 1)<br/>1 &hArr; 1<br/>1</center>
+
+<p>Unfortunately, the fourth sentence is not true, since the person in this case is both cool and funny.<p>
+
+<center>&not;(<i>c</i> &and; <i>f</i>)<br/>&not;(1 &and; 1)<br/>
+&not;1<br/>
+0
+</center>
+
+<p>In this particular case, three of the sentences are true, while one is false.  The upshot of this is that there is no such person (assuming that the theory expressed in our sentences is correct).  The good news is that there are cases where all four sentences are true, e.g. a person who is cool and popular but not funny or the case of a person who is funny and popular but not cool.  Question to consider: What about a person is neither cool nor funny nor popular?  Is this possible according to our theory?  Which of the sentences would be true and which would be false?</p>
+
+<!--=======================================================================-->
+
+<h3>2.7 <a name='section_02_07'>Example - Digital Circuits</a></h3>
+
+<p>Now let's consider the use of Propositional Logic in modeling a portion of the physical world, in this case, a digital circuit like the ones used in building computers.</p>
+
+<p>The diagram below is a pictorial representation of such a circuit.  There are three input <i>nodes</i>, some internal nodes, and two output nodes.  There are five <i>gates</i> connecting these nodes to each other - two <i>xor</i> gates (the gates on the top), two <i>and</i> gates (the gates on the lower left), and one <oi>or</i> gate (the gate on the lower right).</p>
+
+<center>
+  <svg width='340' height='160'>
+    <path d='M80,20 q20,20 0,40' stroke-width='2' stroke='#000000' fill='#ffffff'/>
+    <path d='M240,30 q20,20 0,40' stroke-width='2' stroke='#000000' fill='#ffffff'/>
+    <text x='0' y='33' style='font-style:italic'>p</text>
+    <rect id='x' x='10' y='25' width='10' height='10' rx='2' ry='2' stroke='black' stroke-width='2' fill='#ffffff' onclick='click(this)'/>
+    <line x1='20' y1='30' x2='87' y2='30' stroke='#000000' stroke-width='2'/>
+
+    <circle cx='60' cy='30' r='4' fill='#000000'/>
+    <line x1='60' y1='30' x2='60' y2='110' stroke='#000000' stroke-width='2'/>
+    <line x1='60' y1='110' x2='80' y2='110' stroke='#000000' stroke-width='2'/>
+
+    <text x='0' y='53' style='font-style:italic'>q</text>
+    <rect id='y' x='10' y='45' width='10' height='10' rx='2' ry='2' stroke='black' stroke-width='2' fill='#ffffff' onclick='click(this)'/>
+    <line x1='20' y1='50' x2='87' y2='50' stroke='#000000' stroke-width='2'/>
+
+    <circle cx='40' cy='50' r='4' fill='#000000'/>
+    <line x1='40' y1='50' x2='40' y2='130' stroke='#000000' stroke-width='2'/>
+    <line x1='40' y1='130' x2='80' y2='130' stroke='#000000' stroke-width='2'/>
+
+    <path id='x1' d='M84,20 l16,0 q20,0 20,20 q0,20 -16,20 l-20,0 q20,-20 0,-40 Z' stroke-width='2' stroke='#000000' fill='#bbbbbb'/>
+    <line x1='120' y1='40' x2='247' y2='40' stroke='#000000' stroke-width='2'/>
+
+    <text x='132' y='30' style='font-style:italic'>o</text>
+    <line x1='135' y1='40' x2='135' y2='100' stroke='#000000' stroke-width='2'/>
+    <rect id='o' x='130' y='35' width='10' height='10' rx='2' ry='2' stroke='black' stroke-width='2' fill='#ffffff'/>
+    <line x1='135' y1='100' x2='160' y2='100' stroke='#000000' stroke-width='2'/>
+
+    <path id='a1' d='M80,100 l20,0 q20,0 20,20 q0,20 -20,20 l-20,0 Z' stroke-width='2' stroke='#000000' fill='#bbbbbb'/>
+    <line x1='120' y1='120' x2='245' y2='120' stroke='#000000' stroke-width='2'/>
+
+    <text x='0' y='83' style='font-style:italic'>r</text>
+    <rect id='z' x='10' y='75' width='10' height='10' rx='2' ry='2' stroke='black' stroke-width='2' fill='#ffffff' onclick='click(this)'/>
+    <line x1='20' y1='80' x2='160' y2='80' stroke='#000000' stroke-width='2'/>
+
+    <circle cx='150' cy='80' r='4' fill='#000000'/>
+    <line x1='150' y1='80' x2='150' y2='60' stroke='#000000' stroke-width='2'/>
+    <line x1='150' y1='60' x2='247' y2='60' stroke='#000000' stroke-width='2'/>
+
+    <path id='a2' d='M160,70 l20,0 q20,0 20,20 q0,20 -20,20 l-20,0 Z' stroke-width='2' stroke='#000000' fill='#bbbbbb'/>
+    <line x1='200' y1='90' x2='245' y2='90' stroke='#000000' stroke-width='2'/>
+
+    <text x='217' y='80' style='font-style:italic'>a</text>
+    <rect id='a' x='215' y='85' width='10' height='10' rx='2' ry='2' stroke='black' stroke-width='2' fill='#ffffff'/>
+
+    <text x='217' y='110' style='font-style:italic'>b</text>
+    <rect id='b' x='215' y='115' width='10' height='10' rx='2' ry='2' stroke='black' stroke-width='2' fill='#ffffff'/>
+
+    <path id='x2' d='M244,30 l16,0 q20,0 20,20 q0,20 -20,20 l-16,0 q20,-20 0,-40 Z' stroke-width='2' stroke='#000000' fill='#bbbbbb'/>
+    <line x1='280' y1='50' x2='320' y2='50' stroke='#000000' stroke-width='2'/>
+
+    <rect id='s' x='320' y='45' width='10' height='10' rx='2' ry='2' stroke='black' stroke-width='2' fill='#ffffff'/>
+    <text x='333' y='53' style='font-style:italic'>s</text>
+
+    <path id='o1' d='M240,85 l20,0 q20,0 20,20 q0,20 -20,20 l-20,0 q20,-20 0,-40 Z' stroke-width='2' stroke='#000000' fill='#bbbbbb'/>
+    <line x1='280' y1='105' x2='320' y2='105' stroke='#000000' stroke-width='2'/>
+
+    <rect id='c' x='320' y='100' width='10' height='10' rx='2' ry='2' stroke='black' stroke-width='2' fill='#ffffff'/>
+    <text x='333' y='108' style='font-style:italic'>c</text>
+  </svg>
+  <div style='color:#888888'>Click on <i>p</i>, <i>q</i>, <i>r</i> to toggle their values.</div>
+</center>
+
+<p>At a given point in time, a node in a circuit can be either <i>on</i> or <i>off</i>.  The input nodes are set from outside the circuit.  A gate sets its output either <i>on</i> or <i>off</i> based on the type of gate and the values of its input nodes.  The output of an <i>and</i> gate is <i>on</i> if and only if both of its inputs are <i>on</i>.  The value of an <i>or</i> node is <i>on</i> if and only if at least one of its inputs is <i>on</i>.  The output of an <i>xor</i> gate is <i>on</i> if and only if its inputs disagree with each other.</p>
+
+<p>Given the Boolean nature of signals on nodes and the deterministic character of gates, it is quite natural to model digital circuits in Propositional Logic.  We can represent each node of a circuit as a proposition constant, with the idea that the node is <i>on</i> if and only if the constant is true.  Using the language of Propositional Logic, we can capture the behavior of gates by writing sentences relating the values of the inputs nodes and out nodes of the gates.</p>
+
+<p>The sentences shown below capture the five gates in the circuit shown above.  Node <i>o</i> must be <i>on</i> if and only if nodes <i>p</i> and <i>q</i> disagree.</p>
+
+<center>(<i>p</i> &and; &not;<i>q</i>) &or; (&not;<i>p</i> &and; <i>q</i>) &hArr; <i>o</i><br/><i>r</i> &and; <i>o</i> &hArr; <i>a</i><br/><i>p</i> &and; <i>q</i> &hArr; <i>b</i><br/>(<i>o</i> &and; &not;<i>r</i>) &or; (&not;<i>o</i> &and; <i>r</i>) &hArr; <i>s</i><br/><i>a</i> &or; <i>b</i> &hArr; <i>c</i><br/></center>
+
+<p>Once we have done this, we can use our formalization to analyze the circuit - to determine if it meets it specification, to test whether a particular instance is operating correctly, and to diagnose the problem in cases here it is not.</p>
+
+<!--=======================================================================-->
+
+<h3>Recap</h3>
+
+<p>The syntax of Propositional Logic begins with a set of <i>proposition constants</i>.  </i>Compound sentences</i> are formed by combining simpler sentences with logical operators.  In the version of Propositional Logic used here, there are five types of compound sentences - negations, conjunctions, disjunctions, implications, and biconditionals.  A <i>truth assignment</i> for Propositional Logic is a mapping that assigns a truth value to each of the proposition constants in the language.  A truth assignment <i>satisfies</i> a sentence if and only if the sentences is <i>true</i> under that truth assignment according to rules defining the logical operators of the language.  <i>Evaluation</i> is the process of determining the truth values of a complex sentence, given a truth assignment for the truth values of proposition constants in that sentence.  <i>Satisfaction</i> is the process of determining whether or not a sentence has a truth assignment that satisfies it.</p>
+
+<!--=======================================================================-->
+
+<h3>Exercises</h3>
+
+<p><a href='../exercises/exercise_02_01.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 2.1:</a> Say whether each of the following expressions is a syntactically legal sentence of Propositional Logic.</p>
+<table>
+  <tr><td width='20'></td><td width='20'>(<i>a</i>)</td><td><i>p</i> &and; &not;<i>p</i></td></tr>
+  <tr><td width='20'></td><td width='20'>(<i>b</i>)</td><td>&not;<i>p</i> &or; &not;<i>p</i></td></tr>
+  <tr><td width='20'></td><td width='20'>(<i>c</i>)</td><td>&not;(<i>q</i> &or; <i>r</i>) &not;<i>q</i> &rArr; &not;&not;<i>p</i></td></tr>
+  <tr><td width='20'></td><td width='20'>(<i>d</i>)</td><td>(<i>p</i> &and; <i>q</i>) &or; (<i>p</i> &not;&and; <i>q</i>)</td></tr>
+  <tr><td width='20'></td><td width='20'>(<i>e</i>)</td><td><i>p</i> &or; &not;<i>q</i> &and; &not;<i>p</i> &or; &not;<i>q</i> &rArr; <i>p</i> &or; <i>q</i></td></tr>
+</table>
+
+<p><a href='../exercises/exercise_02_02.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 2.2:</a> Consider a truth assignment in which <i>p</i> is true, <i>q</i> is false, <i>r</i> is true.  Use this truth assignment to evaluate the following sentences.</p>
+
+<table>
+  <tr><td width='20'></td><td width='20'>(<i>a</i>)</td><td><i>p</i> &rArr; <i>q</i> &and; <i>r</i></td></tr>
+  <tr><td width='20'></td><td width='20'>(<i>b</i>)</td><td><i>p</i> &rArr; <i>q</i> &or; <i>r</i></td></tr>
+  <tr><td width='20'></td><td width='20'>(<i>c</i>)</td><td><i>p</i> &and; <i>q</i> &rArr; <i>r</i> </td></tr>
+  <tr><td width='20'></td><td width='20'>(<i>d</i>)</td><td><i>p</i> &and; <i>q</i> &rArr; &not;<i>r</i> </td></tr>
+  <tr><td width='20'></td><td width='20'>(<i>e</i>)</td><td><i>p</i> &and; <i>q</i> &hArr; <i>q</i> &and; <i>r</i> </td></tr>
+</table>
+
+<p><a href='../exercises/exercise_02_03.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 2.3:</a> A small company makes widgets in a variety of constituent materials (aluminum, copper, iron), colors (red, green, blue, grey), and finishes (matte, textured, coated).  Although there are more than one thousand possible combinations of widget features, the company markets only a subset of the possible combinations. The following sentences are constraints that characterize the possibilities.  Suppose that a customer places an order for a copper widget that is both green and blue with a matte coating.  Your job is to determine which constraints are satisfied and which are violated.</p>
+
+<table>
+    <tr><td width='20'></td><td width='20'>(<i>a</i>)</td><td><i>aluminum</i> &or; <i>copper</i> &or; <i>iron</i></td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>b</i>)</td><td><i>aluminum</i> &rArr; <i>grey</i></td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>c</i>)</td><td><i>copper</i> &and; &not;<i>coated</i> &rArr; <i>red</i></td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>d</i>)</td><td><i>coated</i> &and; &not;<i>copper</i> &rArr; <i>green</i></td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>e</i>)</td><td><i>green</i> &or; <i>blue</i> &hArr; &not;<i>textured</i> &and; &not;<i>iron</i></td></tr>
+  </table>
+
+<p><a href='../exercises/exercise_02_04.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 2.4:</a> Consider the sentences shown below.  There are three proposition constants here, meaning that there are eight possible truth assignments.  How many of these assignments satisfy all of these sentences?</p>
+
+<center>
+  <table id='theory' cellspacing='0' cellpadding='3' bgcolor='#ffffff'>
+    <tr><td width='20'></td><td><i>p</i> &or; <i>q</i> &or; <i>r</i></tt></td></tr>
+    <tr><td width='20'></td><td><i>p</i> &rArr; <i>q</i> &and; <i>r</i></tt></td></tr>
+    <tr><td width='20'></td><td><i>q</i> &rArr; &not;<i>r</i></tt></td></tr>
+  </table>
+</center>
+
+<p><a href='../exercises/exercise_02_05.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 2.5:</a> A small company makes widgets in a variety of constituent materials (aluminum, copper, iron), colors (red, green, blue, grey), and finishes (matte, textured, coated).  Although there are more than one thousand possible combinations of widget features, the company markets only a subset of the possible combinations. The sentences below are some constraints that characterize the possibilities.  Your job here is to select materials, colors, and finishes in such a way that <i>all</i> of the product constraints are satisfied. Note that there are multiple ways this can be done.</p>
+
+<center>
+<table id='theory' cellspacing='0' cellpadding='3' bgcolor='#ffffff'>
+    <tr><td width='20'></td><td><i>aluminum</i> &or; <i>copper</i> &or; <i>iron</i></tt></td></tr>
+    <tr><td width='20'></td><td><i>red</i> &or; <i>green</i> &or; <i>blue</i> &or; <i>grey</i></tt></td></tr>
+    <tr><td width='20'></td><td><i>aluminum</i> &rArr; <i>grey</i></tt></td></tr>
+    <tr><td width='20'></td><td><i>copper</i> &and; &not;<i>coated</i> &rArr; <i>red</i></tt></tr>
+    <tr><td width='20'></td><td><i>iron</i> &rArr; <i>coated</i></tt></td></tr>
+  </table>
+</center>
+
+<p><a href='../exercises/exercise_02_06.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 2.6:</a> Consider a propositional language with three proposition constants - <i>mushroom</i>, <i>purple</i>, and <i>poisonous</i> - each indicating the property suggested by its spelling.  Using these proposition constants, encode the following English sentences as Propositional Logic sentences.</p>
+
+<table>
+    <tr><td width='20'></td><td width='20'>(<i>a</i>)</td><td><i>All purple mushrooms are poisonous.</i></td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>b</i>)</td><td><i>A mushroom is poisonous only if it is purple.</i></td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>c</i>)</td><td><i>A mushroom is not poisonous unless it is purple.</i></td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>d</i>)</td><td><i>No purple mushroom is poisonous.</i></td></tr>
+   </table>
+
+<p><a href='../exercises/exercise_02_07.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 2.7:</a> Consider the digital circuit described in section 2.7.  Suppose we set nodes <i>p</i>, <i>q</i>, and <i>r</i> to be <i>on</i>, and we observe that all of the other nodes are <i>on</i>.  Running our evaluation procedure, we would see that the first sentence in our description of the circuit is not true.  Hence the circuit is malfunctioning.  Is there any combination of inputs <i>p</i>, <i>q</i>, and <i>r</i> that would result in all other nodes being <i>on</i> in a correctly functioning circuit?  Hint: To answer this, you need consider a truth table with just eight rows (the possible values for nodes <i>p</i>, <i>q</i>, and <i>r</i>) since all other nodes are observed to be <i>on</i>.</p>
+
+<!--<p>Once we have done this, we can check whether the circuit is operating correctly by seeing whether it behaves in accordance with our theory.  We can make this determination by applying our evaluation procedure to the sentences above.  If all evaluate to true, then the circuit is okay.  Otherwise, something is broken.</p>
+
+<p>Suppose, for example, we set nodes <i>p</i>, <i>q</i>, and <i>r</i> to be on.  Now, suppose we observed that node <i>o</i> is off; and suppose we observed that all of the other nodes are on.  Running our evaluation procedure, we would see that everything is okay.  On the other hand, if we observed that node <i>o</i> is on.  Running our evaluation procedure, we would see that the first sentence is false.  Hence the circuit is malfunctioning.</p>
+
+<p>Of course, to confirm that the circuit is fully functional, we would need to try all combinations of inputs, for each observing the values of the other nodes and checking that our sentences are true.  It is tedious, but at least there is a simple procedure for doing this test.</p>-->
+
+<!--<p><a href='../exercises/exercise_02_05.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 2.5:</a> Victor has been murdered, and Arthur, Bertram, and Carleton are suspects.  Arthur says he did not do it.  He says that Bertram was the victim's friend but that Carleton hated the victim.  Bertram says he was out of town the day of the murder, and besides he didn't even know the guy.  Carleton says he is innocent and he saw Arthur and Bertram withthe victim just before the murder.  Assuming that everyone (except possibly for the murderer) is telling the truth, use evaluation to solve the crime.</p>-->
+
+<!--=======================================================================-->
+
+        </td>
+      </tr>
+    </table>
+  </center>
+</body>
+
+</html>
+

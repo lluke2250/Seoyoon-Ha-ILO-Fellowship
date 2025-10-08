@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Attempts · Logic Quiz Generator{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h4 class="m-0">Attempts · Quiz #{{ quiz.id }}</h4>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-accent btn-sm" href="{{ url_for('history') }}">Back to History</a>
+    <a class="btn btn-accent btn-sm" href="{{ url_for('solve_quiz', quiz_id=quiz.id) }}">Solve Again</a>
+  </div>
+</div>
+
+<!-- Quiz summary card -->
+<div class="card border-0 rounded-4 shadow-sm mb-3">
+  <div class="card-body">
+    <div class="row g-3 align-items-center">
+      <div class="col-12 col-lg-6">
+        <div class="fw-semibold">{{ quiz.topic }}</div>
+        <div class="tiny-muted">{{ quiz.created_at }}</div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="text-secondary tiny-muted mb-1">Difficulty</div>
+        <span class="badge rounded-pill
+          {{ 'text-bg-success-subtle' if quiz.difficulty=='easy'
+             else ('text-bg-warning-subtle' if quiz.difficulty=='medium'
+                   else 'text-bg-danger-subtle') }}">
+          {{ quiz.difficulty }}
+        </span>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="text-secondary tiny-muted mb-1">Questions</div>
+        <span class="badge rounded-pill text-bg-secondary-subtle">{{ quiz.num_questions }}</span>
+      </div>
+      <div class="col-6 col-lg-1">
+        <div class="text-secondary tiny-muted mb-1">Round</div>
+        <span class="badge rounded-pill text-bg-secondary-subtle">{{ quiz.round_choice }}</span>
+      </div>
+      <div class="col-6 col-lg-1">
+        <div class="text-secondary tiny-muted mb-1">Mode</div>
+        <span class="badge rounded-pill text-bg-secondary-subtle">{{ quiz.mode }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Desktop/table view -->
+<div class="card border-0 rounded-4 shadow-sm d-none d-lg-block">
+  <div class="card-body p-0">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th style="width:80px;">ID</th>
+          <th style="width:220px;">Submitted</th>
+          <th class="text-center" style="width:160px;">Score</th>
+          <th class="text-end" style="width:140px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in attempts %}
+        <tr>
+          <td class="text-secondary">#{{ a.id }}</td>
+          <td class="text-secondary">{{ a.created_at }}</td>
+          <td class="text-center">
+            <div class="mini-meter" title="{{ a.score }}/{{ a.total }}">
+              <div class="mini-fill" style="width: {{ (100 * a.score // a.total) if a.total else 0 }}%"></div>
+            </div>
+            <div class="tiny-muted mt-1">{{ a.score }}/{{ a.total }}</div>
+          </td>
+          <td class="text-end">
+            <a class="btn btn-outline-accent btn-sm" href="{{ url_for('view_attempt', attempt_id=a.id) }}">View</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="4" class="text-center text-secondary p-4">No attempts yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Mobile/card view -->
+<div class="d-lg-none">
+  {% for a in attempts %}
+  <div class="card border-0 shadow-sm rounded-4 mb-3">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-1">
+        <div class="fw-semibold">Attempt #{{ a.id }}</div>
+        <span class="tiny-muted">{{ a.created_at }}</span>
+      </div>
+
+      <div class="mt-2">
+        <div class="tiny-muted mb-1">Score</div>
+        <div class="mini-meter">
+          <div class="mini-fill" style="width: {{ (100 * a.score // a.total) if a.total else 0 }}%"></div>
+        </div>
+        <div class="tiny-muted mt-1">{{ a.score }}/{{ a.total }}</div>
+      </div>
+
+      <div class="d-flex gap-2 mt-3">
+        <a class="btn btn-accent btn-sm" href="{{ url_for('view_attempt', attempt_id=a.id) }}">View</a>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="card border-0 rounded-4 shadow-sm">
+    <div class="card-body text-center text-secondary py-5">
+      No attempts yet.
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

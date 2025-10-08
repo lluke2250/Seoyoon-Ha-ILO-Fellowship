@@ -1,0 +1,448 @@
+<html>
+
+<!--=======================================================================-->
+
+<head>
+<title>Introduction to Logic - Chapter 11</title>
+  <style type="text/css">
+    @media print {table {page-break-inside:avoid}}
+  </style>
+</head>
+
+<!--=======================================================================-->
+
+<body style='background-color:#990000'>
+  <center>
+    <table width='720' cellpadding='40' bgcolor='#ffffff'>
+      <tr>
+        <td>
+
+<!--=======================================================================-->
+
+  <center>
+    <table width='100%' cellspacing='0' cellpadding='0'>
+      <tr><td><br/></td></tr>
+      <tr>
+        <td height='40' align='center'>
+          <span style='font-size:18pt; text-align:center'>C H A P T E R&nbsp;&nbsp;11</span>
+        </td>
+      </tr>
+    </table>
+    <table width='100%' height='60' cellspacing='1' cellpadding='0' bgcolor='#dddddd' border='1'>
+      <tr>
+        <td  height='30' align='center'>
+          <span style='font-size:28pt;text-align:center'>Term Logic</span>
+        </td>
+      </tr>
+    </table>
+    <br/>
+  </center>
+<!--=======================================================================-->
+
+<h3>11.1 Introduction</h3><p>Relational Logic, as defined in Chapter 6, allows us to axiomatize worlds with varying numbers of objects.  The main restriction is that the worlds must be finite (since we have only finitely many constants to refer to these objects).</p>
+
+<p>Often, we want to describe worlds with infinitely many objects.  For example, it would be nice to axiomatize arithmetic over the integers or to talk about sequences of objects of varying lengths.  Unfortunately, this is not possible due to the finiteness restriction of Relational Logic.</p>
+
+<p>One way to get infinitely many terms is to allow our vocabulary to have infinitely many object constants.  While there is nothing wrong with this in principle, it makes the job of axiomatizing things effectively impossible, as we would have to write out infinitely many sentences in many cases.</p>
+
+<p>In this chapter, we explore an alternative to Relational Logic, called Term Logic, in which we can name infinitely many objects with a finite vocabulary.  The trick is to expand our language to include not just object constants but also complex terms that can be built from object constants in infinitely many ways.  By constructing terms in this way, we can get infinitely many names for objects; and, because our vocabulary is still finite, we can finitely axiomatize some things in a way that would not be possible with infinitely many object constants.</p>
+
+<p>In this chapter, we proceed through the same stages as in the introduction to Relational Logic.  We start with syntax and semantics. We then discuss evaluation and satisfaction.  We look at some examples.  And we conclude with a discussion of some of the properties of Term Logic.</p><!--=======================================================================-->
+
+<h3>11.2 Syntax and Semantics</h3>
+
+<p>The syntax of Term Logic is the same as that of Relational Logic except for the addition of <i>function constants</i> and <i>compound terms</i>.</p>
+
+<p>As we shall see, function constants are similar to relation constants in that they are used in forming complex expressions by combining them with an appropriate number of arguments.  Accordingly, each function constant has an associated <i>arity</i>, i.e. the number of arguments with which that function constant can be combined.  A function constant that can combined with a single argument is said to be <i>unary</i>; one that can be combined with two arguments is said to be <i>binary</i>; one that can be combined with three arguments is said to be <i>ternary</i>; more generally, a function constant that can be combined with <i>n</i> arguments is said to be <i>n</i>-ary.</p>
+
+<p>A <i>compound term</i>, or <i>functional term</i>, is an expression formed from an <i>n</i>-ary function constant and <i>n</i> terms enclosed in parentheses and separated by commas.  For example, if <i>f</i> is a binary function constant and if <i>a</i> and <i>y</i> are terms, then <i>f</i>(<i>a</i>,<i>y</i>) is a compound term, as are <i>f</i>(<i>a</i>,<i>a</i>) and <i>f</i>(<i>y</i>,<i>y</i>).</p>
+
+<p>Note that, unlike relational sentences, compound terms can be nested within other compound terms.  For example, if <i>g</i> is a unary function constant and if <i>a</i> is a term, <i>g</i>(<i>a</i>) and <i>g</i>(<i>g</i>(<i>a</i>)) and <i>g</i>(<i>g</i>(<i>g</i>(<i>a</i>))) are all compound terms.</p>
+
+<p>Finally, in Term Logic, we define a <i>term</i> to be a variable or an object constant or a compound term.  The definition here is the same as before except for the  addition of compound terms to this list of possibilities.</p>
+
+<p>And that is all.  Relational sentences, logical sentences, and quantified sentences are defined exactly as for ordinary Relational Logic.  The only difference between the two languages is that Term Logic allows for compound terms inside of sentences whereas ordinary Relational Logic does not.</p>
+
+<p>The semantics of Term Logic is effectively the same as that of Relational Logic.  The key difference is that, in the presence of functions, the Herbrand base for such a language is infinitely large.</p>
+
+<p>As before, we define the <i>Herbrand base</i> for a vocabulary to be the set of all ground relational sentences that can be formed from the constants of the language.  Said another way, it is the set of all sentences of the form <i>r</i>(<i>t</i><sub>1</sub>,...,<i>t</i><sub><i>n</i></sub>), where <i>r</i> is an <i>n</i>-ary relation constant and <i>t</i><sub>1</sub>, ... , <i>t</i><sub><i>n</i></sub> are ground terms.</p>
+
+<p>For a vocabulary with a single object constant <i>a</i> and a single unary function constant <i>f</i> and a single unary relation constant <i>r</i>, the Herbrand base consists of the sentences shown below.</p>
+
+<center>
+{<i>r</i>(<i>a</i>), <i>r</i>(<i>f</i>(<i>a</i>)), <i>r</i>(<i>f</i>(<i>f</i>(<i>a</i>))), ...}
+</center>
+
+<p>A <i>truth assignment</i> for Term Logic is a mapping that gives each ground relational sentence in the Herbrand base a unique truth value.  This is the same as for Relational Logic.  The main difference from Relational Logic is that, in this case, a truth assignment is necessarily infinite, since there are infinitely many elements in the Herbrand base.</p>
+
+<p>Luckily, things are not always so bad.  In some cases, only finitely many elements of the Herbrand base are true.  In such cases, we can describe a truth assignment in finite space by writing out the elements that are true and assuming that all other elements are false.  We shall see some examples of this in the coming sections.</p>
+
+<p>The rules defining the truth of logical sentences in Term Logic are the same as those for logical sentences in Propositional Logic and Relational Logic, and the rules for quantified sentences in Term Logic are exactly the same as those for Relational Logic.</p>
+
+<!--=======================================================================-->
+
+<h3>11.3 Evaluation and Satisfaction</h3>
+
+<p>The concept of evaluation for Term Logic is the same as that for Relational Logic.  Unfortunately, evaluation is usually not practical in this case for two reasons.  First of all, truth assignments are infinite in size and so we cannot always write them down.  Even when we can finitely characterize a truth assignment (e.g. when the set of true sentences is finite), we may not be able to evaluate quantified sentences mechanically in all cases.  In the case of a universally quantified formula, we need to check all instances of the scope, and there are infinitely many possibilities.  In the case of an existentially quantified sentence, we need to enumerate possibilities until we find one that succeeds, and we may never find one if the existentially quantified sentence is false.</p>
+
+<p>Satisfaction has similar difficulties.  The truth tables for Term Logic  are infinitely large and so we cannot write out or check all possibilities.</p>
+
+<p>The good news is that, even though evaluation and satisfaction are not directly computable, there are effective procedures for indirectly determining validity, contingency, unsatisfiability, logical entailment, and so forth that work in many cases even when our usual direct methods fail.  The key is symbolic manipulation of various sorts, e.g. the generation of proofs, which we describe in the next few chapters.  But, first, in order to gain some intuitions about the power of Term Logic, we look at some examples.</p>
+
+<!--=======================================================================-->
+
+<h3>11.4 Example - Peano Arithmetic</h3>
+
+<p>Peano Arithmetic differs from Modular Arithmetic (axiomatized in Section 7.8) in that it applies to all natural numbers (0, 1, 2, 3, ...).  Since there are infinitely many such numbers, we need infinitely many terms.</p>
+
+<p>As mentioned in the introduction, we can get infinitely many terms by expanding our  vocabulary with infinitely many object constants.  Unfortunately, this makes the job of axiomatizing arithmetic effectively impossible, as we would have to write out infinitely many sentences.</p>
+
+<p>An alternative approach is to represent numbers using a single object constant (e.g. 0) and a single unary function constant (e.g. <i>s</i>).  We can then represent every number <i>n</i> by applying the function constant to 0 exactly <i>n</i> times.  In this encoding, <i>s</i>(0) represents 1; <i>s</i>(<i>s</i>(0)) represents 2; and so forth.  With this encoding, we automatically get an infinite universe of terms, and we can write axioms defining addition and multiplication as simple variations on the axioms of Modular Arithmetic.</p>
+
+<p>Unfortunately, even with this representation, axiomatizing Peano Arithmetic is more challenging than axiomatizing Modular Arithmetic.  We cannot just write out ground relational sentences to characterize our relations, because there are infinitely many cases to consider.  For Peano Arithmetic, we must rely on logical sentences and quantified sentences, not just because they are more economical but because they are the only way we can characterize our relations in finite space.</p>
+
+<p>Let's look at the same relation first.  The axioms shown here define the <i>same</i> relation in terms of 0 and <i>s</i>.</p>
+
+<center>
+  <table>
+    <tr><td>&forall;<i>x</i>.<i>same</i>(<i>x</i>,<i>x</i>)</td></tr>
+    <tr><td>&forall;<i>x</i>.(&not;<i>same</i>(0,<i>s</i>(<i>x</i>)) &and; &not;<i>same</i>(<i>s</i>(<i>x</i>),0))</td></tr>
+    <tr><td>&forall;<i>x</i>.&forall;<i>y</i>.(&not;<i>same</i>(<i>x</i>,<i>y</i>) &rArr; &not;<i>same</i>(<i>s</i>(<i>x</i>),<i>s</i>(<i>y</i>)))</td></tr>
+  </table>
+</center>
+
+<p>It is easy to see that these axioms completely characterize the <i>same</i> relation.  By the first axiom, the same relation holds of every term and itself.</p>
+
+<center>
+  <table>
+    <tr><td><i>same</i>(0,0)</td></tr>
+    <tr><td><i>same</i>(<i>s</i>(0),<i>s</i>(0))</td></tr>
+    <tr><td><i>same</i>(<i>s</i>(<i>s</i>(0)),<i>s</i>(<i>s</i>(0)))</td></tr>
+    <tr><td align='center'>...</td></tr>
+  </table>
+</center>
+
+<p>The other two axioms tell us what is not true.  The second axiom tells us that 0 is not the same as any composite term.  The same holds true with the arguments reversed.</p>
+
+<center>
+  <table>
+    <tr><td>&not;<i>same</i>(0,<i>s</i>(0))</td><td width='100'>&nbsp;</td><td>&not;<i>same</i>(<i>s</i>(0),0)</td></tr>
+    <tr><td>&not;<i>same</i>(0,<i>s</i>(<i>s</i>(0)))</td><td width='100'>&nbsp;</td><td>&not;<i>same</i>(<i>s</i>(<i>s</i>(0)),0)</td></tr>
+    <tr><td>&not;<i>same</i>(0,<i>s</i>(<i>s</i>(<i>s</i>(0))))</td><td width='100'>&nbsp;</td><td>&not;<i>same</i>(<i>s</i>(<i>s</i>(<i>s</i>(0))),0)</td></tr>
+    <tr><td align='center'>...</td><td width='100'>&nbsp;</td><td align='center'>...</td></tr>
+  </table>
+</center>
+
+<p>The third axiom builds on these results to  show that non-identical composite terms of arbitrary complexity do not satisfy the same relation.  Viewed the other way around, to see that two non-identical terms are not the same, we just strip away occurrences of s from each term till one of the two terms becomes 0 and the other one is not 0.  By the second axiom, these are not the same, and so the original terms are not the same.</p>
+
+<center>
+  <table>
+    <tr><td>&not;<i>same</i>(<i>s</i>(0),<i>s</i>(<i>s</i>(0)))</td><td width='100'>&nbsp;</td><td>&not;<i>same</i>(<i>s</i>(<i>s</i>(0)),<i>s</i>(0))</td></tr>
+    <tr><td>&not;<i>same</i>(<i>s</i>(0),<i>s</i>(<i>s</i>(<i>s</i>(0))))</td><td width='100'>&nbsp;</td><td>&not;<i>same</i>(<i>s</i>(<i>s</i>(<i>s</i>(0))),<i>s</i>(0))</td></tr>
+    <tr><td>&not;<i>same</i>(<i>s</i>(0),<i>s</i>(<i>s</i>(<i>s</i>(<i>s</i>(0)))))</td><td width='100'>&nbsp;</td><td>&not;<i>same</i>(<i>s</i>(<i>s</i>(<i>s</i>(<i>s</i>(0)))),<i>s</i>(0))</td></tr>
+    <tr><td align='center'>...</td><td width='100'>&nbsp;</td><td align='center'>...</td></tr>
+  </table>
+</center>
+
+<p>Once we have the <i>same</i> relation, we can define the other relations in our arithmetic.  The following axioms define the plus relation in terms of 0, <i>s</i>, and <i>same</i>.  Adding 0 to any number results in that number.  If adding a number <i>x</i> to a number <i>y</i> produces a number <i>z</i>, then adding the successor of <i>x</i> to <i>y</i> produces the successor of <i>z</i>.  Finally, we have a functionality axiom for <i>plus</i>.</p>
+
+<center>
+  <table>
+    <tr><td>&forall;<i>y</i>.<i>plus</i>(0,<i>y</i>,<i>y</i>)</td></tr>
+    <tr><td>&forall;<i>x</i>.&forall;<i>y</i>.&forall;<i>z</i>.(<i>plus</i>(<i>x</i>,<i>y</i>,<i>z</i>) &rArr; <i>plus</i>(<i>s</i>(<i>x</i>),<i>y</i>,<i>s</i>(<i>z</i>)))</td></tr>
+    <tr><td>&forall;<i>x</i>.&forall;<i>y</i>.&forall;<i>z</i>.&forall;<i>w</i>.(<i>plus</i>(<i>x</i>,<i>y</i>,<i>z</i>) &and; &not;<i>same</i>(<i>z</i>,<i>w</i>) &rArr; &not;<i>plus</i>(<i>x</i>,<i>y</i>,<i>w</i>))</td></tr>
+  </table>
+</center>
+
+<p>The axiomatization of multiplication is analogous.  Multiplying any number by 0 produces 0.  If a number <i>z</i> is the product of <i>x</i> and <i>y</i> and <i>w</i> is the sum of <i>y</i> and <i>z</i>, then <i>w</i> is the product of the successor of <i>x</i> and <i>y</i>.   As before, we have a functionality axiom.</p>
+
+<center>
+  <table>
+    <tr><td>&forall;<i>y</i>.<i>times</i>(0,<i>y</i>,0)</td></tr>
+    <tr><td>&forall;<i>x</i>.&forall;<i>y</i>.&forall;<i>z</i>.&forall;<i>w</i>.(<i>times</i>(<i>x</i>,<i>y</i>,<i>z</i>) &and; <i>plus</i>(<i>y</i>,<i>z</i>,<i>w</i>) &rArr; <i>times</i>(<i>s</i>(<i>x</i>),<i>y</i>,<i>w</i>))</td></tr>
+    <tr><td>&forall;<i>x</i>.&forall;<i>y</i>.&forall;<i>z</i>.&forall;<i>w</i>.(<i>times</i>(<i>x</i>,<i>y</i>,<i>z</i>) &and; &not;<i>same</i>(<i>z</i>,<i>w</i>) &rArr; &not;<i>times</i>(<i>x</i>,<i>y</i>,<i>w</i>))</td></tr>
+  </table>
+</center>
+
+<p>That's all we need - just three axioms for <i>same</i> and three axioms for each arithmetic function.</p>
+
+<p>Before we leave our discussion of Peano arithmetic, it is worthwhile to look at the concept of Diophantine equations.  A <i>polynomial equation</i> is a sentence composed using only addition, multiplication, and exponentiation with fixed exponents (that is numbers not variables).  For example, the expression shown below in traditional math notation is a polynomial equation.</p>
+
+<center>
+<i>x</i><sup>2</sup> + 2<i>y</i> = 4<i>z</i>
+</center>
+
+<p>A <i>natural Diophantine equation</i> is a polynomial equation in which the variables are restricted to the natural numbers.  For example, the polynomial equation here is also a Diophantine equation and happens to have a solution in the natural numbers, viz. <i>x</i>=4 and <i>y</i>=8 and <i>z</i>=8.</p>
+
+<p>Diophantine equations can be readily expressed as sentences in Peano Arithmetic.   For example, we can represent the Diophantine equation above with the sentence shown below.</p>
+
+<center>
+&exist;<i>x</i>.&exist;<i>y</i>.&exist;<i>z</i>.&forall;<i>u</i>.&forall;<i>v</i>.&forall;<i>w</i>.(<i>times</i>(<i>x</i>,<i>x</i>,<i>u</i>) &and; <i>times</i>(2,<i>y</i>,<i>v</i>) &and; <i>plus</i>(<i>u</i>,<i>v</i>,<i>w</i>) &rArr; <i>times</i>(4,<i>z</i>,<i>w</i>))
+</center>
+
+<p>This is a little messy, but it is doable.  And we can always clean things up by adding a little syntactic sugar to our notation to make it look like traditional math notation.</p>
+
+<p>Once this mapping is done, we can use the tools of logic to work with these sentences.  In some cases, we can find solutions; and, in some cases, we can prove that solutions do not exist.  This has practical value in some situations, but it also has significant theoretical value in establishing important properties of Term Logic, a topic that we discuss in a later section.</p>
+
+<!--=======================================================================-->
+
+<h3>11.5 Example - Linked Lists</h3>
+<p>A list is a finite sequence of objects.  Lists can be flat, e.g. [<i>a</i>, <i>b</i>, <i>c</i>].   Lists can also be nested within other lists,  e.g. [<i>a</i>, [<i>b</i>, <i>c</i>], <i>d</i>].</p><p>A linked list is a way of representing nested lists of variable length and depth.  Each element is represented by a cell containing a value and a pointer to the remainder of the list.  <!--For example, the structure shown here is a linked list representation of our nested list.-->  Our goal in this example is to formalize linked lists and define some useful relations.</p><p>To talk about lists of arbitrary length and depth, we use the binary function constant <i>cons</i>, and we use the object constant <i>nil</i> to refer to the empty list.  In particular, a term of the form <i>cons</i>(&tau;<sub>1</sub>, &tau;<sub>2</sub>) designates a sequence in which &tau;<sub>1</sub> denotes the first element and &tau;<sub>2</sub> denotes the rest of the list.  With this function constant, we can encode the list [<i>a</i>, <i>b</i>, <i>c</i>] as follows.</p><center><i>cons</i>(<i>a</i>, <i>cons</i>(<i>b</i>, <i>cons</i>(<i>c</i>, <i>nil</i>)))</center><p>The advantage of this representation is that it allows us to describe functions and relations on lists without regard to length or depth.</p><p>As an example, consider the definition of the binary relation <i>member</i>, which holds of an object and a list if the object is a top-level member of the list.  Using the function constant <i>cons</i>, we can characterize the <i>member</i> relation as shown below.  Obviously, an object is a member of a list if it is the first element; however, it is also a member if it is member of the rest of the list.</p><center><table><tr><td>&forall;<i>x</i>.&forall;<i>y</i>.<i>member</i>(<i>x</i>, <i>cons</i>(<i>x</i>, <i>y</i>))<br/>&forall;<i>x</i>.&forall;<i>y</i>.&forall;<i>z</i>.(<i>member</i>(<i>x</i>, <i>z</i>) &rArr; <i>member</i>(<i>x</i>, <i>cons</i>(<i>y</i>, <i>z</i>)))</td></tr></table></center><!--<p>Unfortunately, these sentences alone are not sufficient to characterize the <i>member</i> relation uniquely.  While they tell us what sentences must be true, they do not say what must not be true.  In fact, as given, they could be satisfied by a relation that is true of <i>all</i> pairs of objects.</p>
+
+<p>In order to uniquely characterize <i>member</i>, we must also say what is not true.  The following sentences serve the purpose.  (For the sake of simplicity, we have decreased the set of object constants to just two - <i>a</i> and <i>nil</i>.)  The first two sentences state that no object is a member of a primitive object.  For our language, this means that no object is a member of <i>a</i> or <i>nil</i>.  The next three sentences state that, if an object is not in a list <i>z</i>, then it is not a member of a <i>cons</i> object with any other primitive object or a <i>cons</i> object as its first argument and <i>z</i> as its second argument.</p>
+
+<center>
+  <table>
+    <tr><td>&forall;<i>x</i>.&not;<i>member</i>(<i>x</i>,<i>a</i>)</td></tr>
+    <tr><td>&forall;<i>x</i>.&not;<i>member</i>(<i>x</i>,<i>nil</i>)</td></tr>
+    <tr><td>&forall;<i>z</i>.(&not;<i>member</i>(<i>a</i>,<i>z</i>) &rArr; &not;<i>member</i>(<i>a</i>,<i>cons</i>(<i>nil</i>,<i>z</i>)))</td></tr>
+    <tr><td>&forall;<i>z</i>.(&not;<i>member</i>(<i>nil</i>,<i>z</i>) &rArr; &not;<i>member</i>(<i>nil</i>,<i>cons</i>(<i>a</i>,<i>z</i>)))</td></tr>
+    <tr><td>&forall;<i>x</i>.&forall;<i>z</i>.(&not;<i>member</i>(<i>x</i>,<i>z</i>) &rArr; &forall;<i>u</i>.&forall;<i>v</i>.&not;<i>member</i>(<i>x</i>,<i>cons</i>(<i>cons</i>(<i>u</i>,<i>v</i>),<i>z</i>)))</td></tr>
+  </table>
+</center>-->
+
+<p>In similar fashion, we can define functions to manipulate lists in different ways.  For example, the following axioms define a relation called <i>append</i>.  The value of <i>append</i> (its last argument) is a list consisting of the elements in the list supplied as its first argument followed by the elements in the list supplied as its second.  For example, we would have <i>append</i>(<i>cons</i>(<i>a</i>,<i>nil</i>), <i>cons</i>(<i>b</i>, <i>cons</i>(<i>c</i>, <i>nil</i>)), <i>cons</i>(<i>a</i>, <i>cons</i>(<i>b</i>, <i>cons</i>(<i>c</i>, <i>nil</i>)))).  And, of course, we need negative axioms as well (omitted here).</p><center><table><tr><td>&forall;<i>z</i>.<i>append</i>(<i>nil</i>, <i>z</i>, <i>z</i>)<br/>&forall;<i>x</i>.&forall;<i>y</i>.&forall;<i>z</i>.&forall;<i>w</i>.(<i>append</i>(<i>y</i>, <i>z</i>, <i>w</i>) &rArr; <i>append</i>(<i>cons</i>(<i>x</i>, <i>y</i>), <i>z</i>, <i>cons</i>(<i>x</i>,<i>w</i>)))</td></tr></table></center><p>We can also define relations that depend on the structure of the elements of a list.  For example, the <i>among</i> relation is true of an object and a list if the object is a member of the list, if it is a member of a list that is itself a member of the list, and so on.  (And, once again, we need negative axioms.)</p><center><table><tr><td>&forall;<i>x</i>.<i>among</i>(<i>x</i>, <i>x</i>)<br/>&forall;<i>x</i>.&forall;<i>y</i>.&forall;<i>z</i>.(<i>among</i>(<i>x</i>, <i>y</i>) &or; <i>among</i>(<i>x</i>, <i>z</i>) &rArr; <i>among</i>(<i>x</i>, <i>cons</i>(<i>y</i>, <i>z</i>)))</td></tr></table></center><p>Lists are an extremely versatile representational device, and the reader is encouraged to become as familiar as possible with the techniques of writing definitions for functions and relations on lists.  As is true of many tasks, practice is the best approach to gaining skill.</p>
+
+<!--=======================================================================-->
+
+<h3>11.6 Example - Pseudo English</h3>
+
+<p>Pseudo English is a formal language that is intended to approximate the syntax of the English language.  One way to define the syntax of Pseudo English is to write grammatical rules in Backus Naur Form (BNF).  The rules shown below illustrate this approach for a small subset of Pseudo English.  A sentence is a noun phrase followed by a verb phrase.  A noun phrase is either a noun or two nouns separated by the word <i>and</i>. A verb phrase is a verb followed by a noun phrase.  A noun is either the word <i>Mary</i> or the word <i>Pat</i> or the word <i>Quincy</i>.  A verb is either <i>like</i> or <i>likes</i>.</p>
+
+<center>
+  <table>
+    <tr><td>&lt;sentence&gt; ::= &lt;np&gt; &lt;vp&gt;</td></tr>    <tr><td>&lt;np&gt; ::= &lt;noun&gt;</td></tr>    <tr><td>&lt;np&gt; ::= &lt;noun&gt; "and" &lt;noun></td></tr>    <tr><td>&lt;vp&gt; ::= &lt;verb&gt; &lt;np&gt;</td></tr>    <tr><td>&lt;noun&gt; ::= "mary" | "pat" | "quincy"</td></tr>    <tr><td>&lt;verb&gt; ::= "like" | "likes"</td></tr>
+  </table>
+</center>
+
+<p>Alternatively, we can use Term Logic to formalize the syntax of Pseudo English.  The sentences shown below express the grammar described in the BNF rules above.  (We have dropped the universal quantifiers here to make the rules a little more readable.)  Here, we are using the <i>append</i> relation defined in the section of lists.</p>
+
+<center>
+  <table>
+    <tr><td><i>np</i>(<i>x</i>) &and; <i>vp</i>(<i>y</i>) &and; <i>append</i>(<i>x</i>,<i>y</i>,<i>z</i>) &rArr; <i>sentence</i>(<i>z</i>)</td></tr>    <tr><td><i>noun</i>(<i>x</i>) &rArr; <i>np</i>(<i>x</i>)</td></tr>    <tr><td><i>noun</i>(<i>x</i>) &and; <i>noun</i>(<i>y</i>) &and; <i>append</i>(<i>x</i>,and,<i>z</i>) &and; <i>append</i>(<i>z</i>,<i>y</i>,<i>w</i>) &rArr; <i>np</i>(<i>w</i>)</td></tr>    <tr><td><i>verb</i>(<i>x</i>) &and; <i>np</i>(<i>y</i>) &and; <i>append</i>(<i>x</i>,<i>y</i>,<i>z</i>) &rArr; <i>vp</i>(<i>z</i>)</td></tr>    <tr><td><i>noun</i>(<i>mary</i>)</td></tr>    <tr><td><i>noun</i>(<i>pat</i>)</td></tr>    <tr><td><i>noun</i>(<i>quincy</i>)</td></tr>    <tr><td><i>verb</i>(<i>like</i>)</td></tr>    <tr><td><i>verb</i>(<i>likes</i>)</td></tr>  </table>
+</center>
+
+<p>Using these sentences, we can test whether a given sequence of words is a syntactically legal sentence in Pseudo English and we can use our logical entailment procedures to enumerate syntactically legal sentences, like those shown below.</p>
+
+<center>
+  <table>
+    <tr><td><i>mary likes pat</i></td></tr>    <tr><td><i>pat and quincy like mary</i></td></tr>    <tr><td><i>mary likes pat and quincy</i></td></tr>  </table>
+</center>
+
+<p>One weakness of our BNF and the corresponding axiomatization is that there is no concern for agreement in number between subjects and verbs.  Hence, with these rules, we can get the following expressions, which in Natural English are ungrammatical.</p>
+
+<center>
+  <table>
+    <tr><td>&times; <i>mary like pat</i></td></tr>    <tr><td>&times; <i>pat and quincy likes mary</i></td></tr>  </table>
+</center>
+
+<p>Fortunately, we can fix this problem by elaborating our rules just a bit.  In particular, we add an argument to some of our relations to indicate whether the expression is singular or plural.  Here, 0 means singular, and 1 means plural.  We then use this to block sequences of words where the numbers do not agree.</p>
+
+<center>
+  <table>
+    <tr><td><i>np</i>(<i>x</i>,<i>w</i>) &and; <i>vp</i>(<i>y</i>,<i>w</i>) &and; <i>append</i>(<i>x</i>,<i>y</i>,<i>z</i>) &rArr; <i>sentence</i>(<i>z</i>)</td></tr>    <tr><td><i>noun</i>(<i>x</i>) &rArr; <i>np</i>(<i>x</i>,0)</td></tr>    <tr><td><i>noun</i>(<i>x</i>) &and; <i>noun</i>(<i>y</i>) &and; <i>append</i>(<i>x</i>,and,<i>z</i>) &and; <i>append</i>(<i>z</i>,<i>y</i>,<i>w</i>) &rArr; <i>np</i>(<i>w</i>,1)</td></tr>    <tr><td><i>verb</i>(<i>x</i>,<i>w</i>) &and; <i>np</i>(<i>y</i>,<i>v</i>) &and; <i>append</i>(<i>x</i>,<i>y</i>,<i>z</i>) &rArr; <i>vp</i>(<i>z</i>,<i>w</i>)</td></tr>    <tr><td><i>noun</i>(<i>mary</i>)</td></tr>    <tr><td><i>noun</i>(<i>pat</i>)</td></tr>    <tr><td><i>noun</i>(<i>quincy</i>)</td></tr>    <tr><td><i>verb</i>(<i>like</i>,1)</td></tr>    <tr><td><i>verb</i>(<i>likes</i>,0)</td></tr>  </table>
+</center>
+
+<p>With these rules, the syntactically correct sentences shown above are still guaranteed to be sentences, but the ungrammatical sequences are blocked.  Other grammatical features can be formalized in similar fashion, e.g. gender agreement in pronouns (<i>he</i> versus <i>she</i>), possessive adjectives (<i>his</i> versus <i>her</i>), reflexives (like <i>himself</i> and <i>herself</i>), and so forth.</p>
+
+<!--=======================================================================-->
+
+<h3>11.7 Example - Metalevel Logic</h3>
+
+<p>Throughout this book, we have been writing sentences in English about sentences in Logic, and we have been writing informal proofs in English about formal proofs in Logic.  A natural question to ask is whether it is possible formalize Logic within Logic.  The answer is yes.  The limits of what can be done are very interesting.  In this section, we look at a small subset of this problem, viz. using Term Logic to formalize information about Propositional Logic.</p>
+
+<p>The first step in formalizing Propositional Logic in Term Logic is to represent the syntactic components of Propositional Logic.</p>
+
+<p>In what follows, we make each proposition constant in our Propositional Logic language an object constant in our Term Logic formalization.  For example, if our Propositional Logic language has proposition constants <i>p</i>, <i>q</i>, and <i>r</i>, then <i>p</i>, <i>q</i>, and <i>r</i> are object constants in our formalization.</p>
+
+<p>Next, we introduce function constants to represent constructors of complex sentences.  There is one function constant for each logical operator - <i>not</i> for &not;, <i>and</i> for &and;, <i>or</i> for &or;, <i>if</i> for &rArr;, and <i>iff</i> for &hArr;.   Using these function constants, we represent Propositional Logic sentences as terms in our language.  For example, we use the term <i>and</i>(<i>p</i>,<i>q</i>) to represent the Propositional Logic sentence <nobr>(<i>p</i> &and; <i>q</i>)</nobr>; and we use the term <i>if</i>(<i>and</i>(<i>p</i>,<i>q</i>),<i>r</i>) to represent the Propositional Logic sentence <nobr>(<i>p</i> &and; <i>q</i> &rArr; <i>r</i>)</nobr>.</p>
+
+<p>Finally, we introduce a selection of relation constants to express the types of various expressions in our Propositional Logic language.  We use the unary relation constant <i>proposition</i> to assert that an expression is a proposition constant.  We use the unary relation constant <i>negation</i> to assert that an expression is a negation.  We use the unary relation constant <i>conjunction</i> to assert that an expression is a conjunction.  We use the unary relation constant <i>disjunction</i> to assert that an expression is a disjunction.  We use the unary relation constant <i>implication</i> to assert that an expression is an implication.  We use the unary relation constant <i>biconditional</i> to assert that an expression is a biconditional.  And we use the unary relation constant <i>sentence</i> to assert that an expression is a sentence.</p>
+
+<p>With this vocabulary, we can characterize the syntax of our language as follows.  We start with declarations of our proposition constants.</p>
+
+<center>
+  <table>
+    <tr><td><i>proposition</i>(<i>p</i>)</td></tr>
+    <tr><td><i>proposition</i>(<i>q</i>)</td></tr>
+    <tr><td><i>proposition</i>(<i>r</i>)</td></tr>
+  </table>
+</center>
+
+<p>Next, we define the types of expressions involving our various logical operators.</p>
+
+<center>
+  <table>
+    <tr><td>&forall;<i>x</i>.(<i>sentence</i>(<i>x</i>) &rArr; <i>negation</i>(<i>not</i>(<i>x</i>)))</td></tr>
+    <tr><td>&forall;<i>x</i>.&forall;<i>y</i>.(<i>sentence</i>(<i>x</i>) &and; <i>sentence</i>(<i>y</i>) &rArr; <i>conjunction</i>(<i>and</i>(<i>x</i>,<i>y</i>)))</td></tr>
+    <tr><td>&forall;<i>x</i>.&forall;<i>y</i>.(<i>sentence</i>(<i>x</i>) &and; <i>sentence</i>(<i>y</i>) &rArr; <i>disjunction</i>(<i>or</i>(<i>x</i>,<i>y</i>)))</td></tr>
+    <tr><td>&forall;<i>x</i>.&forall;<i>y</i>.(<i>sentence</i>(<i>x</i>) &and; <i>sentence</i>(<i>y</i>) &rArr; <i>implication</i>(<i>if</i>(<i>x</i>,<i>y</i>)))</td></tr>
+    <tr><td>&forall;<i>x</i>.&forall;<i>y</i>.(<i>sentence</i>(<i>x</i>) &and; <i>sentence</i>(<i>y</i>) &rArr; <i>biconditional</i>(<i>iff</i>(<i>x</i>,<i>y</i>)))</td></tr>
+  </table>
+</center>
+
+<p>Finally, we define sentences as expressions of these types.</p>
+
+<center>
+  <table>
+    <tr><td>&forall;<i>x</i>.(<i>proposition</i>(<i>x</i>) &rArr; <i>sentence</i>(<i>x</i>))</td></tr>
+    <tr><td>&forall;<i>x</i>.(<i>negation</i>(<i>x</i>) &rArr; <i>sentence</i>(<i>x</i>))</td></tr>
+    <tr><td>&forall;<i>x</i>.(<i>conjunction</i>(<i>x</i>) &rArr; <i>sentence</i>(<i>x</i>))</td></tr>
+    <tr><td>&forall;<i>x</i>.(<i>disjunction</i>(<i>x</i>) &rArr; <i>sentence</i>(<i>x</i>))</td></tr>
+    <tr><td>&forall;<i>x</i>.(<i>implication</i>(<i>x</i>) &rArr; <i>sentence</i>(<i>x</i>))</td></tr>
+    <tr><td>&forall;<i>x</i>.(<i>biconditional</i>(<i>x</i>) &rArr; <i>sentence</i>(<i>x</i>))</td></tr>
+  </table>
+</center>
+
+<p>Note that these sentences constrain the types of various expressions but do not define them completely.  For example, we have not said that <i>not</i>(<i>p</i>) is <i>not</i> a conjunction.  It is possible to make our definitions more complete by writing negative sentences.  However, they are a little messy, and we do not need them for the purposes of this section.</p>
+
+<p>With a solid characterization of syntax, we can formalize our rules of inference.  We start by representing each rule of inference as a relation constant.  For example, we use the ternary relation constant <i>ai</i> to represent And Introduction, and we use the binary relation constant <i>ae</i> to represent And Elimination.  With this vocabulary, we can define these relations as shown below.</p>
+
+<center>
+  <table>
+    <tr><td>&forall;<i>x</i>.&forall;<i>y</i>.(<i>sentence</i>(<i>x</i>) &and; <i>sentence</i>(<i>y</i>) &rArr; <i>ai</i>(<i>x</i>,<i>y</i>,<i>and</i>(<i>x</i>,<i>y</i>)))</td></tr>
+    <tr><td>&forall;<i>x</i>.&forall;<i>y</i>.(<i>sentence</i>(<i>x</i>) &and; <i>sentence</i>(<i>y</i>) &rArr; <i>ae</i>(<i>and</i>(<i>x</i>,<i>y</i>),<i>x</i>))</td></tr>
+    <tr><td>&forall;<i>x</i>.&forall;<i>y</i>.(<i>sentence</i>(<i>x</i>) &and; <i>sentence</i>(<i>y</i>) &rArr; <i>ae</i>(<i>and</i>(<i>x</i>,<i>y</i>),<i>y</i>))</td></tr>
+  </table>
+</center>
+
+<p>In similar fashion, we can define proofs - both linear and structured.  We can even define truth assignments, satisfaction, and the properties of validity, satisfiability, and so forth.  Having done all of this, we can use the proof methods discussed in the next chapters to prove our metatheorems about Propositional Logic.</p>
+
+<p>We can use a similar approach to formalizing Term Logic within Term Logic.  However, in that case, we need to be very careful.  If done incorrectly, we can write paradoxical sentences, i.e. sentences that are neither true nor false.  For example, a careless formalization leads to formal versions of sentences like <i>This sentence is false</i>, which is self-contradictory, i.e. it cannot be true and cannot be false.  Fortunately, with care it is possible to avoid such paradoxes and thereby get useful work done.</p>
+
+<!--<p>Finally, we define a linear proof as shown below.</p>
+
+<center>
+  <table>
+    <tr><td>&forall;<i>x</i>.(<i>sentence</i>(<i>x</i>) &and; <i>sentence</i>(<i>y</i>) &rArr; <i>proof</i>(<i>x</i>,<i>y</i>,<i>and</i>(<i>x</i>,<i>y</i>)))</td></tr>
+  </table>
+</center>-->
+
+<!--=======================================================================-->
+
+<h3>Recap</h3>
+
+<p><i>Term Logic</i> is an extended version of Relational Logic that includes <i>compound terms</i>.  Since compound terms can be composed with each other in infinitely many ways, the Herbrand base for Term Logic is infinite, allowing us to axiomatize infinite relations with a finite vocabulary.  Other than the addition of compound terms, the syntax and semantics of Term Logic is the same as that of Relational Logic.  Questions of unsatisfiability and logical entailment can sometimes be computed in Term Logic, though in general those questions are not effectively computable.</p>
+
+<!--=======================================================================-->
+
+<h3>Exercises</h3>
+
+<p><a href='../exercises/exercise_11_01.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 11.1:</a> Say whether each of the following expressions is a syntactically legal sentence of Term Logic.  Assume that <i>a</i> and <i>b</i> are object constants, <i>f</i> is a unary function constant, and <i>p</i> is a unary relation constant.</p>
+
+  <table>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>a</i>)</td>
+      <td><i>p</i>(<i>a</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>b</i>)</td>
+      <td><i>p</i>(<i>f</i>(<i>a</i>))</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>c</i>)</td>
+      <td><i>f</i>(<i>f</i>(<i>a</i>))</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>d</i>)</td>
+      <td><i>p</i>(<i>f</i>(<i>f</i>(<i>a</i>)))</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>e</i>)</td>
+      <td><i>p</i>(<i>f</i>(<i>p</i>(<i>a</i>)))</td>
+    </tr>
+  </table>
+
+<p><a href='../exercises/exercise_11_02.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 11.2:</a> Say whether each of the following sentences is logically entailed by the sentences in Section 9.4.</p>
+
+  <table>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>a</i>)</td>
+      <td><i>same</i>(<i>s</i>(0),<i>s</i>(<i>s</i>(<i>s</i>(0))))</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>b</i>)</td>
+      <td><i>plus</i>(<i>s</i>(<i>s</i>(0)),<i>s</i>(<i>s</i>(<i>s</i>(0))),<i>s</i>(<i>s</i>(<i>s</i>(<i>s</i>(<i>s</i>(0))))))</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>c</i>)</td>
+      <td><i>times</i>(<i>s</i>(<i>s</i>(0)),<i>s</i>(<i>s</i>(<i>s</i>(0))),<i>s</i>(<i>s</i>(<i>s</i>(<i>s</i>(<i>s</i>(0))))))</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>d</i>)</td>
+      <td><i>times</i>(<i>s</i>(0),<i>s</i>(<i>s</i>(<i>s</i>(0))),<i>s</i>(<i>s</i>(<i>s</i>(0))))</td>
+    </tr>
+  </table></p>
+<p><a href='../exercises/exercise_11_03.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 11.3:</a> Say whether each of the following sentences is logically entailed by the sentences in Section 11.5.</p>
+
+  <table>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>a</i>)</td>
+      <td><i>append</i>(<i>nil</i>, <i>nil</i>, <i>nil</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>b</i>)</td>
+      <td><i>append</i>(<i>cons</i>(<i>a</i>, <i>nil</i>), <i>nil</i>, <i>cons</i>(<i>a</i>, <i>nil</i>))</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>c</i>)</td>
+      <td><i>append</i>(<i>cons</i>(<i>a</i>, <i>nil</i>), <i>cons</i>(<i>b</i>, <i>nil</i>), <i>cons</i>(<i>a</i>, <i>b</i>))</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>d</i>)</td>
+      <td><i>append</i>(<i>cons</i>(<i>cons</i>(<i>a</i>, <i>nil</i>), <i>nil</i>), <i>cons</i>(<i>b</i>, <i>nil</i>), <i>cons</i>(<i>a</i>, <i>cons</i>(<i>b</i>, <i>nil</i>)))</td>
+    </tr>
+  </table></p>
+<p><a href='../exercises/exercise_11_04.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 11.4:</a> Say whether each of the following sentences is a grammatical sentence of Pseudo English according to the enhanced grammar presented at the end of Section 11.6.</p>
+
+  <table>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>a</i>)</td>
+      <td><i>Mary likes Pat and Quincy.</i></td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>b</i>)</td>
+      <td><i>Mary likes Pat and Mary likes Quincy.</i></td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>c</i>)</td>
+      <td><i>Mary likes Mary.</i></td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>d</i>)</td>
+      <td><i>Mary likes herself.</i></td>
+    </tr>
+  </table></p>
+
+<p><a href='../exercises/exercise_11_05.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 11.5:</a> Say whether each of the following sentences is logically entailed by the sentences in Section 11.7.</p>
+
+  <table>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>a</i>)</td>
+      <td><i>conjunction</i>(<i>and</i>(<i>not</i>(<i>p</i>), <i>not</i>(<i>q</i>)))</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>b</i>)</td>
+      <td><i>conjunction</i>(<i>not</i>(<i>or</i>(<i>not</i>(<i>p</i>), <i>not</i>(<i>q</i>))))</td> 
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>c</i>)</td>
+      <td><i>ae</i>(<i>and</i>(<i>p</i>, <i>or</i>(<i>p</i>, <i>q</i>)), <i>or</i>(<i>p</i>, <i>q</i>))</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>d</i>)</td>
+      <td><i>ae</i>(<i>and</i>(<i>p</i>, <i>or</i>(<i>p</i>, <i>q</i>)), <i>and</i>(<i>p</i>, <i>q</i>))</td>
+    </tr>
+  </table></p>
+
+<!--=======================================================================-->
+
+        </td>
+      </tr>
+    </table>
+  </center>
+</body>
+
+<!--=======================================================================-->
+
+</html>

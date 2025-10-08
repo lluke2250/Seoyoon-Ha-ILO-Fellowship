@@ -1,0 +1,967 @@
+<html>
+
+<!--=======================================================================-->
+
+<head>
+<title>Introduction to Logic - Chapter 7</title>
+  <style type="text/css">
+    @media print {table {page-break-inside:avoid}}
+  </style>
+</head>
+
+<!--=======================================================================-->
+
+<body style='background-color:#990000'>
+  <center>
+    <table width='720' cellpadding='40' bgcolor='#ffffff'>
+      <tr>
+        <td>
+
+<!--=======================================================================-->
+
+  <center>
+    <table width='100%' cellspacing='0' cellpadding='0'>
+      <tr><td><br/></td></tr>
+      <tr>
+        <td height='40' align='center'>
+          <span style='font-size:18pt; text-align:center'>C H A P T E R&nbsp;&nbsp;7</span>
+        </td>
+      </tr>
+    </table>
+    <table width='100%' height='60' cellspacing='1' cellpadding='0' bgcolor='#dddddd' border='1'>
+      <tr>
+        <td  height='30' align='center'>
+          <span style='font-size:28pt;text-align:center'>Relational Logic</span>
+        </td>
+      </tr>
+    </table>
+    <br/>
+  </center>
+<!--=======================================================================-->
+
+<h3>7.1 Introduction</h3><p>Propositional Logic allows us to talk about relationships among individual propositions, and it gives us the machinery to derive logical conclusions based on these relationships.  Suppose, for example, we believe that, if Jack knows Jill, then Jill knows Jack.  Suppose we also believe that Jack knows Jill.  From these two facts, we can conclude that Jill knows Jack using a simple application of Implication Elimination.</p><p>Unfortunately, when we want to say things more generally, we find that Propositional Logic is inadequate.  Suppose, for example, that we wanted to say that, in general, if one person knows a second person, then the second person knows the first.  Suppose, as before, that we believe that Jack knows Jill.  How do we express the general fact in a way that allows us to conclude that Jill knows Jack?  Here, Propositional Logic is inadequate; it gives us no way of succinctly encoding this more general belief in a form that captures its full meaning and allows us to derive such conclusions.</p><p><i>Relational Logic</i> is an alternative to Propositional Logic that solves this problem.  The trick is to augment our language with two new linguistic features, viz. <i>variables</i> and <i>quantifiers</i>.  With these new features, we can express information about multiple objects without enumerating those objects; and we can express the existence of objects that satisfy specified conditions without saying which objects they are.</p>
+
+<p>In this chapter, we proceed through the same stages as in the introduction to Propositional Logic.  We start with syntax and semantics.  We then discuss evaluation and satisfaction.  We look at some examples.  Then, we talk about properties of Relational Logic sentences and logical entailment for Relational Logic.  Finally, we say a few words about the equivalence of Relational Logic and Propositional Logic and its decidability.</p><!--=======================================================================-->
+
+<h3>7.2 Syntax</h3>
+
+<p>In Propositional Logic, sentences are constructed from a basic vocabulary of propositional constants.  In Relational Logic, there are no propositional constants; instead we have <i>object constants</i>, <i>relation constants</i>, and <i>variables</i>.</p>
+
+<p>In our examples here, we write both variables and constants as strings of letters, digits, and a few non-alphanumeric characters (e.g. "_").  By convention, variables begin with letters from the end of the alphabet (viz. <i>u</i>, <i>v</i>, <i>w</i>, <i>x</i>, <i>y</i>, <i>z</i>).  Examples include <i>x</i>, <i>ya</i>, and <i>z</i>_2.  By convention, all constants begin with either alphabetic letters (other than <i>u</i>, <i>v</i>, <i>w</i>, <i>x</i>, <i>y</i>, <i>z</i>) or digits.  Examples include <i>a</i>, <i>b</i>, 123, <i>comp</i>225, and <i>barack_obama</i>.</p>
+
+<p>Note that there is no distinction in spelling between object constants and relation constants.  The type of each such word is determined by its usage or, in some cases, in an explicit specification.</p>
+
+<p>As we shall see, relation constants are used in forming complex expressions by combining them with an appropriate number of arguments.  Accordingly, each relation constant has an associated <i>arity</i>, i.e. the number of arguments with which that relation constant can be combined.  A relation constant that can combined with a single argument is said to be <i>unary</i>; one that can be combined with two arguments is said to be <i>binary</i>; one that can be combined with three arguments is said to be <i>ternary</i>; more generally, a relation constant that can be combined with <i>n</i> arguments is said to be <i>n</i>-ary.</p>
+
+<p>A <i>vocabulary</i> consists of a finite, non-empty set of object constants, a finite, non-empty set of relation constants, and an assignment of arities for each of the relation constants in the vocabulary.  (Note that this definition here is slightly non-traditional.  In many textbooks, a vocabulary (sometimes called a <i>signature</i>) includes a specification of relation constants but not object constants, whereas our definition here includes both types of constants.)</p>
+
+<p>A <i>term</i> is defined to be a variable or an object constant.  Terms typically denote objects presumed or hypothesized to exist in the world; and, as such, they are analogous to noun phrases in natural language, e.g. <i>Joe</i> or <i>someone</i>.</p>
+
+<p>There are three types of <i>sentences</i> in Relational Logic, viz. relational sentences (the analog of propositions in Propositional Logic), logical sentences (analogous to the logical sentences in Propositional Logic), and quantified sentences (which have no analog in Propositional Logic).</p>
+
+<p>A <i>relational sentence</i> is an expression formed from an <i>n</i>-ary relation constant and <i>n</i> terms.  For example, if <i>q</i> is a relation constant with arity 2 and if <i>a</i> and <i>y</i> are terms, then the expression shown below is a syntactically legal relational sentence.  Relational sentences are sometimes called <i>atoms</i> to distinguish them from logical and quantified sentences.</p>
+
+<center><i>q</i>(<i>a</i>, <i>y</i>)</center><p><i>Logical sentences</i> are defined as in Propositional Logic.  There are negations, conjunctions, disjunctions, implications, and equivalences.  See below for examples.</p>
+
+<center>
+  <table>
+    <tr><td>Negation:</td><td width='20'>&nbsp;</td><td>(&not;<i>p</i>(<i>a</i>))</td></tr>
+    <tr><td>Conjunction:</td><td width='20'>&nbsp;</td><td>(<i>p</i>(<i>a</i>) &and; <i>q</i>(<i>b</i>, <i>c</i>))</td></tr>
+    <tr><td>Disjunction:</td><td width='20'>&nbsp;</td><td>(<i>p</i>(<i>a</i>) &or; <i>q</i>(<i>b</i>, <i>c</i>))</td></tr>
+    <tr><td>Implication:</td><td width='20'>&nbsp;</td><td>(<i>p</i>(<i>a</i>) &rArr; <i>q</i>(<i>b</i>, <i>c</i>))</td></tr>
+    <tr><td>Biconditional:</td><td width='20'>&nbsp;</td><td>(<i>p</i>(<i>a</i>) &hArr; <i>q</i>(<i>b</i>, <i>c</i>))</td></tr>
+  </table>
+</center>
+
+<p>Note that the syntax here is exactly the same as in Propositional Logic except that the elementary components are relational sentences rather than proposition constants.</p>
+<p><i>Quantified sentences </i>are formed from a <i>quantifier</i>, a variable, and an embedded sentence.  The embedded sentence is called the <i>scope</i> of the quantifier.  There are two types of quantified sentences in Relational Logic, viz. universally quantified sentences and existentially quantified sentences.</p><p>A <i>universally quantified sentence</i> is used to assert that all objects have a certain property.  For example, the following expression is a universally quantified sentence asserting that, if <i>p</i> holds of an object, then <i>q</i> holds of that object and itself.</p><center>(&forall;<i>x</i>.(<i>p</i>(<i>x</i>) &rArr; <i>q</i>(<i>x</i>,<i>x</i>)))</center><p>An <i>existentially quantified sentence</i> is used to assert that some object has a certain property.  For example, the following expression is an existentially quantified sentence asserting that there is an object that satisfies <i>p</i> and, when paired with itself, satisfies <i>q</i> as well.</p><center>(&exist;<i>x</i>.(<i>p</i>(<i>x</i>) &and; <i>q</i>(<i>x</i>,<i>x</i>)))</center>
+
+<p>Note that quantified sentences can be nested within other sentences.  For example, in the first sentence below, we have quantified sentences inside of a disjunction.  In the second sentence, we have a quantified sentence nested inside of another quantified sentence.</p>
+
+<center>((&forall;<i>x</i>.<i>p</i>(<i>x</i>)) &or; (&exist;<i>x</i>.<i>q</i>(<i>x</i>,<i>x</i>)))<br/>(&forall;<i>x</i>.(&exist;<i>y</i>.<i>q</i>(<i>x</i>,<i>y</i>)))</center>
+
+<p>As with Propositional Logic, we can drop unneeded parentheses in Relational Logic, relying on precedence to disambiguate the structure of unparenthesized sentences.  In Relational Logic, the precedence relations of the logical operators are the same as in Propositional Logic, and quantifiers have higher precedence than logical operators.</p>
+
+<p>The following examples show how to parenthesize sentences with both quantifiers and logical operators.  The sentences on the right are partially parenthesized versions of the sentences on the left.  (To be fully parenthesized, we would need to add parentheses around each of the sentences as a whole.)</p><center>  <table>    <tr>
+      <td>&forall;<i>x</i>.<i>p</i>(<i>x</i>) &rArr; <i>q</i>(<i>x</i>)</td>
+      <td width='20'></td>
+      <td>(&forall;<i>x</i>.<i>p</i>(<i>x</i>)) &rArr; <i>q</i>(<i>x</i>)</td>
+    </tr>    <tr>
+      <td>&exist;<i>x</i>.<i>p</i>(<i>x</i>) &and; <i>q</i>(<i>x</i>)</td>
+      <td width='20'></td>
+      <td>(&exist;<i>x</i>.<i>p</i>(<i>x</i>)) &and; <i>q</i>(<i>x</i>)</td>
+    </tr>    </tr>  </table></center>
+
+<p>Notice that, in each of these examples, the quantifier does <i>not</i> apply to the second relational sentence, even though, in each case, that sentence contains an occurrence of the variable being quantified.  If we want to apply the quantifier to a logical sentence, we must enclose that sentence in parentheses, as in the following examples.</p>
+<center>  <table>    <tr>
+      <td>&forall;<i>x</i>.(<i>p</i>(<i>x</i>) &rArr; <i>q</i>(<i>x</i>))</td>
+    </tr>    <tr>
+      <td>&exist;<i>x</i>.(<i>p</i>(<i>x</i>) &and; <i>q</i>(<i>x</i>))</td>
+    </tr>    </tr>  </table></center>
+
+<p>An expression in Relational Logic is <i>ground</i> if and only if it contains no variables.  For example, the sentence <i>p</i>(<i>a</i>) is ground, whereas the sentence &forall;<i>x</i>.<i>p</i>(<i>x</i>) is not.</p><p>An occurrence of a variable is <i>free</i> if and only if it is not in the scope of a quantifier of that variable.  Otherwise, it is <i>bound</i>.  For example, <i>y</i> is free and <i>x</i> is bound in the following sentence.</p><center>&exist;<i>x</i>.<i>q</i>(<i>x</i>,<i>y</i>)</center><p>A sentence is <i>open</i> if and only if it has free variables.  Otherwise, it is <i>closed</i>.  For example, the first sentence below is open and the second is closed.</p><center><i>p</i>(<i>y</i>) &rArr; &exist;<i>x</i>.<i>q</i>(<i>x</i>,<i>y</i>)<br/>&forall;<i>y</i>.(<i>p</i>(<i>y</i>) &rArr; &exist;<i>x</i>.<i>q</i>(<i>x</i>,<i>y</i>))</center>
+<!--=======================================================================-->
+
+<h3>7.3 Semantics</h3>
+
+<p>The semantics of Relational Logic presented here is termed <i>Herbrand semantics</i>.  It is named after the logician Herbrand, who developed some of its key concepts.  As Herbrand is French, it should properly be pronounced "air-brahn".  However, most people resort to the Anglicization of this, instead pronouncing it "her-brand".  (One exception is Stanley Peters, who has been known at times to pronounce it "hare-brained".)</p>
+
+<p>The <i>Herbrand base</i> for a vocabulary is the set of all ground relational sentences that can be formed from the constants of the language.  Said another way, it is the set of all sentences of the form <i>r</i>(<i>t</i><sub>1</sub>,...,<i>t</i><sub><i>n</i></sub>), where <i>r</i> is an <i>n</i>-ary relation constant and <i>t</i><sub>1</sub>, ... , <i>t</i><sub><i>n</i></sub> are object constants.</p>
+
+<p>For a vocabulary with object constants <i>a</i> and <i>b</i> and relation constants <i>p</i> and <i>q</i> where <i>p</i> has arity 1 and <i>q</i> has arity 2, the Herbrand base is shown below.</p>
+
+<center>
+{<i>p</i>(<i>a</i>), <i>p</i>(<i>b</i>), <i>q</i>(<i>a</i>,<i>a</i>), <i>q</i>(<i>a</i>,<i>b</i>), <i>q</i>(<i>b</i>,<i>a</i>), <i>q</i>(<i>b</i>,<i>b</i>)}
+</center>
+
+<p>It is worthwhile to note that, for a given relation constant and a finite set of object constants, there is an upper bound on the number of ground relational sentences that can be formed using that relation constant.  In particular, for a set of object constants of size <i>b</i>, there are <i>b<sup>n</sup></i> distinct <i>n</i>-tuples of object constants; and hence there are <i>b<sup>n</sup></i> ground relational sentences for each <i>n</i>-ary relation constant.  Since the number of relation constants in a vocabulary is finite, this means that the Herbrand base is also finite.</p>
+
+<p>A <i>truth assignment</i> for a Relational Logic language is a function that maps each ground relational sentence in the Herbrand base to a truth value.  As in Propositional Logic, we use the digit 1 as a synonym for true and 0 as a synonym for false; and we refer to the value assigned to a ground relational sentence by writing the relational sentence with the name of the truth assignment as a superscript.  For example, the truth assignment shown below is an example for the case of the language mentioned a few paragraphs above.</p><center>
+  <table>
+    <tr><td><i>p</i>(<i>a</i>)</td><td>&rarr;</td><td>1</td></tr>    <tr><td><i>p</i>(<i>b</i>)</td><td>&rarr;</td><td>0</td></tr>    <tr><td><i>q</i>(<i>a</i>,<i>a</i>)</td><td>&rarr;</td><td>1</td></tr>    <tr><td><i>q</i>(<i>a</i>,<i>b</i>)</td><td>&rarr;</td><td>0</td></tr>    <tr><td><i>q</i>(<i>b</i>,<i>a</i>)</td><td>&rarr;</td><td>1</td></tr>    <tr><td><i>q</i>(<i>b</i>,<i>b</i>)</td><td>&rarr;</td><td>0</td></tr>  </table>
+</center>
+
+<p>As with Propositional Logic, once we have a truth assignment for the ground relational sentences of a language, the semantics of our operators prescribes a unique extension of that assignment to the complex sentences of the language.</p>
+
+<p>The rules for logical sentences in Relational Logic are the same as those for logical sentences in Propositional Logic.  A truth assignment satisfies a negation &not;&phi; if and only if it does not satisfy &phi;.  A truth assignment satisfies a conjunction (&phi;<sub>1</sub> &and; ... &and; &phi;<sub><i>n</i></sub>) if and only if it satisfies every &phi;<sub><i>i</i></sub>.  A truth assignment satisfies a disjunction (&phi;<sub>1</sub> &or; ... &or; &phi;<sub><i>n</i></sub>) if and only if it satisfies at least one &phi;<sub><i>i</i></sub>.  A truth assignment satisfies an implication (&phi; &rArr; &psi;) if and only if it does not satisfy &phi; or does satisfy &psi;.  A truth assignment satisfies an equivalence (&phi; &hArr; &psi;) if and only if it satisfies both &phi; and &psi; or it satisfies neither &phi; nor &psi;.</p>
+
+<p>In order to define satisfaction of quantified sentences, we need the notion of instances.  An <i>instance</i> of an expression is an expression in which all free variables have been consistently replaced by ground terms.  Consistent replacement here means that, if one occurrence of a variable is replaced by a ground term, then all occurrences of that variable are replaced by the same ground term.</p>
+
+<p>A universally quantified sentence is true for a truth assignment if and only if <i>every</i> instance of the scope of the quantified sentence is true for that assignment.  An existentially quantified sentence is true for a truth assignment if and only if <i>some</i> instance of the scope of the quantified sentence is true for that assignment.</p>
+
+<p>A truth assignment <i>satisfies</i> a sentence with free variables if and only if it satisfies every instance of that sentence.  A truth assignment <i>satisfies</i> a set of sentences if and only if it satisfies every sentence in the set.</p>
+
+<!--=======================================================================-->
+
+<h3>7.4 Evaluation</h3>
+
+<p>Evaluation for Relational Logic is similar to evaluation for Propositional Logic.  The only difference is that we need to deal with quantifiers.  In order to evaluate a universally quantified sentence, we check that all instances of the scope are true.  (We are in effect treating it as the conjunction of all those instances.)  In order to evaluate an existentially quantified sentence, we check that at least one instance of the scope is true.  (We are in effect treating it as the disjunction of those instances.)</p>
+
+<p>Once again, assume we have a language with a unary relation constant <i>p</i>, a binary relation constant <i>q</i>, and object constants <i>a</i> and <i>b</i>; and consider our truth assignment from the last section.</p>
+
+<p>What is the truth value of the sentence &forall;<i>x</i>.(<i>p</i>(<i>x</i>) &rArr; <i>q</i>(<i>x</i>,<i>x</i>)) under this assignment?  There are two instances of the scope of this sentence.  See below.</p>
+
+<center>
+  <table>
+    <tr><td><i>p</i>(<i>a</i>) &rArr; <i>q</i>(<i>a</i>,<i>a</i>)</td></tr>
+    <tr><td><i>p</i>(<i>b</i>) &rArr; <i>q</i>(<i>b</i>,<i>b</i>)</td></tr>
+  </table>
+</center>
+
+<p>We know that <i>p</i>(<i>a</i>) is true and <i>q</i>(<i>a</i>,<i>a</i>) is true, so the first instance is true.  <i>q</i>(<i>b</i>,<i>b</i>) is false, but so is <i>p</i>(<i>b</i>) so the second instance is true as well.</p>
+
+<center>
+  <table>
+    <tr><td>(<i>p</i>(<i>a</i>) &rArr; <i>q</i>(<i>a</i>,<i>a</i>))</td><td>&rarr;</td><td>1</td></tr>
+    <tr><td>(<i>p</i>(<i>b</i>) &rArr; <i>q</i>(<i>b</i>,<i>b</i>))</td><td>&rarr;</td><td>1</td></tr>
+  </table>
+</center>
+
+<p>Since both instances are true, the original quantified sentence is true as well.</p>
+
+<center>
+&forall;<i>x</i>.(<i>p</i>(<i>x</i>) &rArr; <i>q</i>(<i>x</i>,<i>x</i>)) &rarr; 1
+</center>
+
+<p>Now let's consider a case with nested quantifiers.  Is &forall;<i>x</i>.&exist;<i>y</i>.<i>q</i>(<i>x</i>,<i>y</i>) true or false for the truth assignment shown above?  As before, we know that this sentence is true if every instance of its scope is true.  The two possible instances are shown below.</p>
+
+<center>
+  <table>
+    <tr><td>&exist;<i>y</i>.<i>q</i>(<i>a</i>,<i>y</i>)</td></tr>
+    <tr><td>&exist;<i>y</i>.<i>q</i>(<i>b</i>,<i>y</i>)</td></tr>
+  </table>
+</center>
+
+<p>To determine the truth of &exist;<i>y</i>.<i>q</i>(<i>a</i>,<i>y</i>), we must find at least one instance of <i>q</i>(<i>a</i>,<i>y</i>) that is true.  The possibilities are shown below.</p>
+
+<center>
+  <table>
+    <tr><td><i>q</i>(<i>a</i>,<i>a</i>)</td></tr>
+    <tr><td><i>q</i>(<i>a</i>,<i>b</i>)</td></tr>
+  </table>
+</center>
+
+<p>Looking at our truth assignment, we see that the first of these is true and the second is false.</p>
+
+<center>
+  <table>
+    <tr><td><i>q</i>(<i>a</i>,<i>a</i>)</td><td>&rarr;</td><td>1</td></tr>
+    <tr><td><i>q</i>(<i>a</i>,<i>b</i>)</td><td>&rarr;</td><td>0</td></tr>
+  </table>
+</center>
+
+<p>Since one of these instances is true, the existential sentence as a whole is true.</p>
+
+<center>
+&exist;<i>y</i>.<i>q</i>(<i>a</i>,<i>y</i>) &rarr; 1
+</center>
+
+
+<p>Now, we do the same for the second existentially quantified.  The possible instances in this case are shown below.</p>
+
+<center>
+  <table>
+    <tr><td><i>q</i>(<i>b</i>,<i>a</i>)</td></tr>
+    <tr><td><i>q</i>(<i>b</i>,<i>b</i>)</td></tr>
+  </table>
+</center>
+
+<p>Of these, the first is true, and the second is false.</p>
+
+<center>
+  <table>
+    <tr><td><i>q</i>(<i>b</i>,<i>a</i>)</td><td>&rarr;</td><td>1</td></tr>
+    <tr><td><i>q</i>(<i>b</i>,<i>b</i>)</td><td>&rarr;</td><td>0</td></tr>
+  </table>
+</center>
+
+<p>Again, since one of these instances is true, the existential sentence as a whole is true.</p>
+
+<center>
+&exist;<i>y</i>.<i>q</i>(<i>b</i>,<i>y</i>) &rarr; 1
+</center>
+
+<p>At this point, we have truth values for our two existential sentences.  Since both instances of the scope of our original universal sentence are true, the sentence as a whole must be true as well.</p>
+
+<center>
+&forall;<i>x</i>.&exist;<i>y</i>.<i>q</i>(<i>x</i>,<i>y</i>) &rarr; 1
+</center>
+
+<!--=======================================================================-->
+
+<h3>7.5 Satisfaction</h3>
+
+<p>As in Propositional Logic, it is in principle possible to build a truth table for any set of sentences in Relational Logic.  This truth table can then be used to determine which truth assignments satisfy a given set of sentences.</p>
+
+<p>As an example, let us assume we have a language with just two object constants <i>a</i> and <i>b</i> and two unary relation constants <i>p</i> and <i>q</i>.  Now consider the sentences shown below, and assume our job is to find a truth assignment that satisfies these sentences.</p>
+
+<center>
+  <table>
+    <tr><td><i>p</i>(<i>a</i>) &or; <i>p</i>(<i>b</i>)</td></tr>
+    <tr><td>&forall;<i>x</i>.(<i>p</i>(<i>x</i>) &rArr; <i>q</i>(<i>x</i>))</td></tr>
+    <tr><td>&exist;<i>x</i>.<i>q</i>(<i>x</i>)</td></tr>
+  </table>
+</center>
+
+<p>A truth table for this problem is shown below.  Each of the four columns on the left represents one of the elements of the Herbrand base for this language.  The three columns on the right represent our sentences.</p>
+
+<center>  <table cellpadding='2'cellspacing='0' border='0'>    <tr>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>p</i>(<i>a</i>)</th>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>p</i>(<i>b</i>)</th>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>q</i>(<i>a</i>)</th>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>q</i>(<i>b</i>)</th>
+      <th width='80' style='border:solid 0 #000000;border-left-width:2px;border-bottom-width:2px'><i>p</i>(<i>a</i>) &or; <i>p</i>(<i>b</i>)</th>
+      <th width='120' style='border:solid 0 #000000;border-bottom-width:2px'>&forall;<i>x</i>.(<i>p</i>(<i>x</i>) &rArr; <i>q</i>(<i>x</i>))</th>
+      <th width='60' style='border:solid 0 #000000;border-bottom-width:2px'>&exist;<i>x</i>.<i>q</i>(<i>x</i>)</th>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+    </tr>  </table></center>
+
+<p>Looking at the table, we see that there are twelve truth assignments that make the first sentence true, nine that make the second sentence true, twelve that make the third sentence true, and five that make them all true (rows 1, 5, 6, 9, and 11).</p>
+
+<!--=======================================================================-->
+
+<h3>7.6 Example - Sorority World</h3>
+
+<p>Consider the interpersonal relations of a small sorority.  There are just four members - Abby, Bess, Cody, and Dana.  Some of the girls like each other, but some do not.  Our goal is to represent information about who likes whom.</p>
+
+<p>The table below shows one set of possibilities.  The checkmark in the first row here means that Abby likes Cody, while the absence of a checkmark means that Abby does not like the other girls (including herself).  Bess likes Cody too.  Cody likes everyone but herself.  And Dana also likes the popular Cody.</p>
+
+<center>
+      <table cellspacing='0' border='1' style='font-size:10pt'>
+        <tr height='40' bgcolor='#dddddd'>
+          <td width='40' align='center'>&nbsp;</td>
+          <td width='40' align='center'><b>Abby</b></td>
+          <td width='40' align='center'><b>Bess</b></td>
+          <td width='40' align='center'><b>Cody</b></td>
+          <td width='40' align='center'><b>Dana</b></td>
+        </tr>
+        <tr height='40'>
+          <td align='center' bgcolor='#dddddd'><b>Abby</b></td>
+          <td align='center'>&nbsp;</td>
+          <td align='center'>&nbsp;</td>
+          <td align='center'><img src='../images/check20x20.jpg' height='16'/></td>
+          <td align='center'>&nbsp;</td>
+        </tr>
+        <tr height='40'>
+          <td align='center' bgcolor='#dddddd'><b>Bess</b></td>
+          <td align='center'>&nbsp;</td>
+          <td align='center'>&nbsp;</td>
+          <td align='center'><img src='../images/check20x20.jpg' height='16'/></td>
+          <td align='center'>&nbsp;</td>
+        </tr>
+        <tr height='40'>
+          <td align='center' bgcolor='#dddddd'><b>Cody</b></td>
+          <td align='center'><img src='../images/check20x20.jpg' height='16'/></td>
+          <td align='center'><img src='../images/check20x20.jpg' height='16'/></td>
+          <td align='center'>&nbsp;</td>
+          <td align='center'><img src='../images/check20x20.jpg' height='16'/></td>
+        </tr>
+        <tr height='40'>
+          <td align='center' bgcolor='#dddddd'><b>Dana</b></td>
+          <td align='center'>&nbsp;</td>
+          <td align='center'>&nbsp;</td>
+          <td align='center'><img src='../images/check20x20.jpg' height='16'/></td>
+          <td align='center'>&nbsp;</td>
+        </tr>
+      </table></center>
+
+<p>In order to encode this information in Relational Logic, we adopt a vocabulary with four object constants (<i>abby</i>, <i>bess</i>, <i>cody</i>, <i>dana</i>) and one binary relation constant (<i>likes</i>).</p>
+
+<p>If we had complete information about the likes and dislikes of the girls, we could completely characterize the state of affairs as a set of ground relational sentences or negations of ground relational sentences, like the ones shown below, with one sentence for each member of the Herbrand base.  (In our example here, we have written the positive literals in black and the negative literals in grey in order to distinguish the two more easily.)</p>
+
+<center>
+  <table cellspacing='0' cellpadding='0'>
+    <tr>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>likes</i>(<i>abby</i>,<i>abby</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>likes</i>(<i>abby</i>,<i>bess</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#000000'></td><td style='color:#000000'><i>likes</i>(<i>abby</i>,<i>cody</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>likes</i>(<i>abby</i>,<i>dana</i>)</td>
+    </tr>
+    <tr>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>likes</i>(<i>bess</i>,<i>abby</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>likes</i>(<i>bess</i>,<i>bess</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#000000'></td><td style='color:#000000'><i>likes</i>(<i>bess</i>,<i>cody</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>likes</i>(<i>bess</i>,<i>dana</i>)</td>
+    </tr>
+    <tr>
+      <td style='color:#000000'></td><td style='color:#000000'><i>likes</i>(<i>cody</i>,<i>abby</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#000000'></td><td style='color:#000000'><i>likes</i>(<i>cody</i>,<i>bess</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>likes</i>(<i>cody</i>,<i>cody</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td></td><td><i>likes</i>(<i>cody</i>,<i>dana</i>)</td>
+    </tr>
+    <tr>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>likes</i>(<i>dana</i>,<i>abby</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>likes</i>(<i>dana</i>,<i>bess</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#000000'></td><td style='color:#000000'><i>likes</i>(<i>dana</i>,<i>cody</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>likes</i>(<i>dana</i>,<i>dana</i>)</td>
+    </tr>
+  </table>
+</center>
+
+<p>To make things more interesting, let's assume that we do <i>not</i> have complete information, only fragments of information about the girls' likes and dislikes.  Let's see how we can encode such fragments in Relational Logic.</p>
+
+<p>Let's start with a simple disjunction.  <i>Bess likes Cody or Dana.</i>  Encoding a sentence with a disjunctive noun phrase (such as <i>Cody or Dana</i>) is facilitated by first rewriting the sentence as a disjunction of simple sentences.  <i>Bess likes Cody or Bess likes Dana.</i>  In Relational Logic, we can express this fact as a simple disjunction with the two possibilities as disjuncts.</p>
+
+<center><i>likes</i>(<i>bess</i>,<i>cody</i>) &or; <i>likes</i>(<i>bess</i>,<i>dana</i>)</center>
+
+<p><i>Abby likes everyone Bess likes.</i>  Again, paraphrasing helps translate.  <i>If Bess likes a girl, then Abby also likes her.</i>  Since this is a fact about everyone, we use a universal quantifier.</p>
+
+<center>&forall;<i>y</i>.(<i>likes</i>(<i>bess</i>,<i>y</i>) &rArr; <i>likes</i>(<i>abby</i>,<i>y</i>))</center>
+
+<p><i>Cody likes everyone who likes her.</i>  In other words, <i>if some girl likes Cody, then Cody likes that girl.</i>  Again, we use a universal quantifier.</p>
+
+<center>&forall;<i>y</i>.(<i>likes</i>(<i>y</i>,<i>cody</i>) &rArr; <i>likes</i>(<i>cody</i>,<i>y</i>))</center>
+
+<p><i>Bess likes somebody who likes her.</i>  The word <i>somebody</i> here is a tip-off that we need to use an existential quantifier.</p>
+
+<center>&exist;<i>y</i>.(<i>likes</i>(<i>bess</i>,<i>y</i>) &and; <i>likes</i>(<i>y</i>,<i>bess</i>))</center>
+
+<p><i>Nobody likes herself.</i>  The use of the word <i>nobody</i> here suggests a negation.  A good technique in such cases is to rewrite the English sentence as the negation of a positive version of the sentence before translating to Relational Logic.</p>
+
+<center>&not;&exist;<i>x</i>.<i>likes</i>(<i>x</i>,<i>x</i>)</center>
+
+<p><i>Everybody likes somebody.</i>  Here we have a case requiring two quantifiers, one universal and one existential.  The key to this case is getting the quantifiers in the right order.  Reversing them leads to a very different statement.</p>
+
+<center>&forall;<i>x</i>.&exist;<i>y</i>.<i>likes</i>(<i>x</i>,<i>y</i>)</center>
+
+<p><i>There is someone everyone likes.</i>  The preceding sentence tells us that everyone likes someone, but that someone can be different for different people.  This sentence tells us that everybody likes the same person.</p>
+
+<center>&exist;<i>y</i>.&forall;<i>x</i>.<i>likes</i>(<i>x</i>,<i>y</i>)
+</center>
+
+<!--=======================================================================-->
+
+<h3>7.7 Example - Blocks World</h3>
+
+<p>The Blocks World is a popular application area for illustrating ideas in the field of Artificial Intelligence.  A typical Blocks World scene is shown in Figure 1.</p>
+<center>
+<table width='250' cellspacing='0' cellpadding='0'>
+  <tr>
+    <td width='75'>
+    <td width='50'>
+      <table width='50' height='50' cellspacing='0' border='2'>
+        <tr><td align='center' valign='center' bgcolor='#dddddd' style='font-size:24pt'>A</td></tr>
+      </table>
+    </td>
+    <td width='50'>
+    <td width='50'>
+    <td width='75'>
+  </tr>
+  <tr>
+    <td width='75'>
+    <td width='50'>
+      <table width='50' height='50' cellspacing='0' border='2'>
+        <tr><td align='center' valign='center' bgcolor='#dddddd' style='font-size:24pt'>B</td></tr>
+      </table>
+    </td>
+    <td width='50'>
+    <td width='50'>
+      <table width='50' height='50' cellspacing='0' border='2'>
+        <tr><td align='center' valign='center' bgcolor='#dddddd' style='font-size:24pt'>D</td></tr>
+      </table>
+    </td>
+    <td width='75'>
+  </tr>
+  <tr>
+    <td width='75'>
+    <td width='50'>
+      <table width='50' height='50' cellspacing='0' border='2'>
+        <tr><td align='center' valign='center' bgcolor='#dddddd' style='font-size:24pt'>C</td></tr>
+      </table>
+    </td>
+    <td width='50'>
+    <td width='50'>
+      <table width='50' height='50' cellspacing='0' border='2'>
+        <tr><td align='center' valign='center' bgcolor='#dddddd' style='font-size:24pt'>E</td></tr>
+      </table>
+    </td>
+    <td width='75'>
+  </tr>
+    <tr>
+      <td colspan='5'>
+      <table width='300' height='10' cellspacing='0' bgcolor='#444444' border='1'><tr><td></td></tr></table>
+      </td>
+    </tr>
+    <tr><td colspan='5'>&nbsp;</td></tr>
+    <tr><td colspan='5' align='center'>Figure 1 - One state of Blocks World.</td></tr>
+  </table>
+</center>
+
+<p>Most people looking at this figure interpret it as a configuration of five toy blocks.  Some people conceptualize the table on which the blocks are resting as an object as well; but, for simplicity, we ignore it here.</p>
+
+<p>In order to describe this scene, we adopt a vocabulary with five object constants, as shown below, with one object constant for each of the five blocks in the scene.  The intent here is for each of these object constants to represent the block marked with the corresponding capital letter in the scene.</p>
+
+<center>
+{<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>}
+</center>
+
+<p>In a spatial conceptualization of the Blocks World, there are numerous meaningful relations.  For example, it makes sense to think about the relation that holds between two blocks if and only if one is resting on the other.  In what follows, we use the relation constant <i>on</i> to refer to this relation.  We might also think about the relation that holds between two blocks if and only if one is anywhere above the other, i.e. the first is resting on the second or is resting on a block that is resting on the second, and so forth.  In what follows, we use the relation constant <i>above</i> to talk about this relation.  There is the relation that holds of three blocks that are stacked one on top of the other.  We use the relation constant <i>stack</i> as a name for this relation.  We use the relation constant <i>clear</i> to denote the relation that holds of a block if and only if there is no block on top of it.  We use the relation constant <i>table</i> to denote the relation that holds of a block if and only if that block is resting on the table.  The set of relation constants corresponding to this conceptualization is shown below.</p>
+
+<center>
+{<i>on</i>, <i>above</i>, <i>stack</i>, <i>clear</i>, <i>table</i>}
+</center>
+
+<p>The arities of these relation constants are determined by their intended use.  Since <i>on</i> is intended to denote a relation between two blocks, it has arity 2.  Similarly, <i>above</i> has arity 2.  The <i>stack</i> relation constant has arity 3.  Relation constants <i>clear</i> and <i>table</i> each have arity 1.</p>
+
+<p>Given this vocabulary, we can describe the scene in Figure 1 by writing ground literals that state which relations hold of which objects or groups of objects.  Let's start with <i>on</i>.  The following sentences tell us directly for each ground relational sentence whether it is true or false.  (Once again, we have written the positive literals in black and the negative literals in grey in order to distinguish the two more easily.)</p>
+
+<center>
+  <table cellspacing='0' cellpadding='0'>
+    <tr>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>a</i>,<i>a</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td></td><td><i>on</i>(<i>a</i>,<i>b</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>a</i>,<i>c</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>a</i>,<i>d</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>a</i>,<i>e</i>)</td>
+    </tr>
+    <tr>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>b</i>,<i>a</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>b</i>,<i>b</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td></td><td><i>on</i>(<i>b</i>,<i>c</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>b</i>,<i>d</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>b</i>,<i>e</i>)</td>
+    </tr>
+    <tr>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>c</i>,<i>a</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>c</i>,<i>b</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>c</i>,<i>c</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>c</i>,<i>d</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>c</i>,<i>e</i>)</td>
+    </tr>
+    <tr>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>d</i>,<i>a</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>d</i>,<i>b</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>d</i>,<i>c</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>d</i>,<i>d</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td></td><td><i>on</i>(<i>d</i>,<i>e</i>)</td>
+    </tr>
+    <tr>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>e</i>,<i>a</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>e</i>,<i>b</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>e</i>,<i>c</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>e</i>,<i>d</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>e</i>,<i>e</i>)</td>
+    </tr>
+  </table>
+</center>
+
+<p>We can do the same for the other relations.  However, there is an easier way.  Each of the remaining relations can be defined in terms of <i>on</i>.  These definitions together with our facts about the <i>on</i> relation logically entail every other ground relational sentence or its negation.  Hence, given these definitions, we do not need to write out any additional data.</p>
+
+<p>A block satisfies the <i>clear</i> relation if and only if there is nothing on it.</p>
+
+<center>
+&forall;<i>y</i>.(<i>clear</i>(<i>y</i>) &hArr; &not;&exist;<i>x</i>.<i>on</i>(<i>x</i>,<i>y</i>))
+</center>
+
+<p>A block satisfies the <i>table</i> relation if and only if it is not on some block.</p>
+
+<center>
+&forall;<i>x</i>.(<i>table</i>(<i>x</i>) &hArr; &not;&exist;<i>y</i>.<i>on</i>(<i>x</i>,<i>y</i>))
+</center>
+
+<p>Three blocks satisfy the <i>stack</i> relation if and only if the first is on the second and the second is on the third.</p>
+
+<center>
+&forall;<i>x</i>.&forall;<i>y</i>.&forall;<i>z</i>.(<i>stack</i>(<i>x</i>,<i>y</i>,<i>z</i>) &hArr; <i>on</i>(<i>x</i>,<i>y</i>) &and; <i>on</i>(<i>y</i>,<i>z</i>))
+</center><p>The <i>above</i> relation is a bit tricky to define correctly.  One block is above another block if and only if the first block is on the second block or it is on another block that is above the second block.  Given a complete definition for the <i>on</i> relation, this axiom determines a unique <i>above</i> relation.</p>
+
+<center>
+&forall;<i>x</i>.&forall;<i>z</i>.(<i>above</i>(<i>x</i>,<i>z</i>) &hArr; <i>on</i>(<i>x</i>,<i>z</i>) &or; &exist;<i>y</i>.(<i>on</i>(<i>x</i>,<i>y</i>) &and; <i>above</i>(<i>y</i>,<i>z</i>)))<br/>
+</center><p>One advantage to defining relations in terms of other relations is economy.  If we record <i>on</i> information for every object and encode the relationship between the <i>on</i> relation and these other relations, there is no need to record any ground relational sentences for those relations.</p><p>Another advantage is that these general sentences apply to Blocks World scenes other than the one pictured here.  It is possible to create a Blocks World scene in which none of the <i>on</i> sentences we have listed is true, but these general definitions are still correct.</p>
+
+<!--=======================================================================-->
+
+<h3>7.8 Example - Modular Arithmetic</h3>
+
+<p>In this example, we show how to characterize Modular Arithmetic in Relational Logic.  In Modular Arithmetic, there are only finitely many objects.  For example, in Modular Arithmetic with modulus 4, we would have just four integers - 0, 1, 2, 3 - and that's all.  Our goal here to define the addition relation.  Admittedly, this is a modest goal; but, once we see how to do this; we can use the same approach to define other arithmetic relations.</p>
+
+<p>Let's start with the <i>same</i> relation, which is true of every number and itself and is false for numbers that are different.  We can completely characterize the <i>same</i> relation by writing ground relational sentences, one positive sentence for each number and itself and negative sentences for all of the other cases.</p>
+
+<center>
+  <table cellspacing='0' cellpadding='0'>
+    <tr>
+      <td style='color:#000000'></td><td style='color:#000000'><i>same</i>(<i>0</i>,<i>0</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>same</i>(<i>0</i>,<i>1</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>same</i>(<i>0</i>,<i>2</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>same</i>(<i>0</i>,<i>3</i>)</td>
+    </tr>
+    <tr>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>same</i>(<i>1</i>,<i>0</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#000000'></td><td style='color:#000000'><i>same</i>(<i>1</i>,<i>1</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>same</i>(<i>1</i>,<i>2</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>same</i>(<i>1</i>,<i>3</i>)</td>
+    </tr>
+    <tr>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>same</i>(<i>2</i>,<i>0</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>same</i>(<i>2</i>,<i>1</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#000000'></td><td style='color:#000000'><i>same</i>(<i>2</i>,<i>2</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>same</i>(<i>2</i>,<i>3</i>)</td>
+    </tr>
+    <tr>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>same</i>(<i>3</i>,<i>0</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>same</i>(<i>3</i>,<i>1</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>same</i>(<i>3</i>,<i>2</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#000000'></td><td style='color:#000000'><i>same</i>(<i>3</i>,<i>3</i>)</td>
+    </tr>
+  </table>
+</center>
+
+<p>Now, let's axiomatize the <i>next</i> relation, which, for each number, gives the next larger number, wrapping back to 0 after we reach 3.</p>
+
+<center>
+  <table>
+    <tr><td><i>next</i>(0,1)</td></tr>
+    <tr><td><i>next</i>(1,2)</td></tr>
+    <tr><td><i>next</i>(2,3)</td></tr>
+    <tr><td><i>next</i>(3,0)</td></tr>
+  </table>
+</center>
+
+<p>Properly, we should write out the negative literals as well.  However, we can save that work by writing a single axiom asserting that <i>next</i> is a functional relation, i.e., for each member of the Herbrand base, there is just one successor.</p>
+
+<center>
+&forall;<i>x</i>.&forall;<i>y</i>.&forall;<i>z</i>.(<i>next</i>(<i>x</i>,<i>y</i>) &and; <i>next</i>(<i>x</i>,<i>z</i>) &rArr; <i>same</i>(<i>y</i>,<i>z</i>))</center>
+
+<p>In order to see why this saves us the work of writing out the negative literals, we can write this axiom in the equivalent form  shown below.</p>
+
+<center>
+&forall;<i>x</i>.&forall;<i>y</i>.&forall;<i>z</i>.(<i>next</i>(<i>x</i>,<i>y</i>) &and; &not;<i>same</i>(<i>y</i>,<i>z</i>) &rArr; &not;<i>next</i>(<i>x</i>,<i>z</i>))</center>
+
+<p>The addition table for Modular Arithmetic is the usual addition table for arbitrary numbers except that we wrap around whenever we get past 3.  For such a small arithmetic, it is easy to write out the ground relational sentences for addition, as shown below.</p>
+
+<center>
+  <table>
+    <tr>
+      <td><i>plus</i>(0,0,0)</td>
+      <td width='20pt'>&nbsp;</td>
+      <td><i>plus</i>(1,0,1)</td>
+      <td width='20pt'>&nbsp;</td>
+      <td><i>plus</i>(2,0,2)</td>
+      <td width='20pt'>&nbsp;</td>
+      <td><i>plus</i>(3,0,3)</td>
+    </tr>
+    <tr>
+      <td><i>plus</i>(0,1,1)</td>
+      <td width='20pt'>&nbsp;</td>
+      <td><i>plus</i>(1,1,2)</td>
+      <td width='20pt'>&nbsp;</td>
+      <td><i>plus</i>(2,1,3)</td>
+      <td width='20pt'>&nbsp;</td>
+      <td><i>plus</i>(3,1,0)</td>
+    </tr>
+    <tr>
+      <td><i>plus</i>(0,2,2)</td>
+      <td width='20pt'>&nbsp;</td>
+      <td><i>plus</i>(1,2,3)</td>
+      <td width='20pt'>&nbsp;</td>
+      <td><i>plus</i>(2,2,0)</td>
+      <td width='20pt'>&nbsp;</td>
+      <td><i>plus</i>(3,2,1)</td>
+    </tr>
+    <tr>
+      <td><i>plus</i>(0,3,3)</td>
+      <td width='20pt'>&nbsp;</td>
+      <td><i>plus</i>(1,3,0)</td>
+      <td width='20pt'>&nbsp;</td>
+      <td><i>plus</i>(2,3,1)</td>
+      <td width='20pt'>&nbsp;</td>
+      <td><i>plus</i>(3,3,2)</td>
+    </tr>
+  </table>
+</center>
+
+<p>As with <i>next</i>, we avoid writing out the negative literals by writing a suitable functionality axiom for <i>plus</i>.</p>
+
+<center>
+&forall;<i>x</i>.&forall;<i>y</i>.&forall;<i>z</i>.&forall;<i>w</i>.(<i>plus</i>(<i>x</i>,<i>y</i>,<i>z</i>) &and; &not;<i>same</i>(<i>z</i>,<i>w</i>) &rArr; &not;<i>plus</i>(<i>x</i>,<i>y</i>,<i>w</i>))
+</center>
+
+<p>That's one way to do things, but we can do better.  Rather than writing out all of those relational sentences, we can use Relational Logic to define <i>plus</i> in terms of <i>same</i> and <i>next</i> and use that axiomatization to deduce the ground relational sentences.  The definition is shown below.  First, we have an identity axiom.  Adding 0 to any number results in the same number.  Second we have a successor axiom.  If <i>z</i> is the sum of <i>x</i> and <i>y</i>, then the sum of the successor of <i>x</i> and <i>y</i> is the successor of <i>z</i>.  Finally, we have our functionality axiom once again.<p>
+
+<center>
+  <table>
+    <tr><td>&forall;<i>y</i>.<i>plus</i>(0,<i>y</i>,<i>y</i>)</td></tr>
+    <tr><td>&forall;<i>x</i>.&forall;<i>y</i>.&forall;<i>z</i>.&forall;<i>x</i>2.&forall;<i>z</i>2.(<i>plus</i>(<i>x</i>,<i>y</i>,<i>z</i>) &and; <i>next</i>(<i>x</i>,<i>x</i>2) &and; <i>next</i>(<i>z</i>,<i>z</i>2) &rArr; <i>plus</i>(<i>x</i>2,<i>y</i>,<i>z</i>2))</td></tr>
+    <tr><td>&forall;<i>x</i>.&forall;<i>y</i>.&forall;<i>z</i>.&forall;<i>w</i>.(<i>plus</i>(<i>x</i>,<i>y</i>,<i>z</i>) &and; &not;<i>same</i>(<i>z</i>,<i>w</i>) &rArr; &not;<i>plus</i>(<i>x</i>,<i>y</i>,<i>w</i>))</td></tr>
+  </table>
+</center>
+
+<p>One advantage of doing things this way is economy.  With these sentences, we do not need the ground relational sentences about <i>plus</i> given above.  They are all logically entailed by our sentences about <i>next</i> and the definitional sentences.   A second advantage is versatility.  Our sentences define <i>plus</i> in terms of <i>next</i> for arithmetic with any modulus, not just modulus 4.</p>
+
+<!--=======================================================================-->
+
+<h3>Recap</h3>
+
+<p><i>Relational Logic</i> is an alternative to Propositional Logic that includes some linguistic features, viz. constants and variables and quantifiers.  In Relational Logic, simple sentences have more structure than in Propositional Logic.  Furthermore, using variables and quantifiers, we can express information about multiple objects without enumerating those objects; and we can express the existence of objects that satisfy specified conditions without saying which objects they are.  The syntax of Relational Logic begins with object constants and relation constants.  <i>Relational sentences</i> are the atomic elements from which more complex sentences are built.  <i>Logical sentences</i> are formed by combining simpler sentences with logical operators.  In the version of Relational Logic used here, there are five types of logical sentences - negations, conjunctions, disjunctions, implications, and equivalences.  There are two types of <i>quantified sentences</i>, viz. <i>universal sentences</i> and <i>existential sentences</i>.  The <i>Herbrand base</i> for a Relational Logic language is the set of all ground relational sentences in the language.  A <i>truth assignment</i> for a Relational Logic language is a mapping that assigns a truth value to each element of it Herbrand base.  The truth or falsity of compound sentences is determined from a truth assignment using rules based on the five logical operators of the language.  A truth assignment <i>satisfies</i> a sentence if and only if the sentences is <i>true</i> under that truth assignment.</p>
+
+<!--=======================================================================-->
+
+<h3>Exercises</h3><p><a href='../exercises/exercise_07_01.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 7.1:</a> Say whether each of the following expressions is a syntactically legal sentence of Relational Logic.  Assume that <i>jim</i> and <i>molly</i> are object constants; assume that <i>person</i> is a unary relation constant; and assume that <i>parent</i> is a binary relation constant.</p>
+
+  <table>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>a</i>)</td>
+      <td><i>parent</i>(<i>jim</i>, <i>molly</i>)</td>
+    </tr>
+    <tr>
+       <td width='20'></td><td width='20'>(<i>b</i>)</td>
+      <td><i>parent</i>(<i>molly</i>, <i>molly</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>c</i>)</td>
+      <td>&not;<i>person</i>(<i>jim</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>d</i>)</td>
+      <td><i>person</i>(<i>jim</i>, <i>molly</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>e</i>)</td>
+      <td><i>parent</i>(<i>molly</i>, <i>z</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>f</i>)</td>
+      <td>&exist;<i>x</i>.<i>parent</i>(<i>molly</i>, <i>x</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>g</i>)</td>
+      <td>&exist;<i>y</i>.<i>parent</i>(<i>molly</i>, <i>jim</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>h</i>)</td>
+      <td>&forall;<i>z</i>.(<i>z</i>(<i>jim</i>, <i>molly</i>) &rArr; <i>z</i>(<i>molly</i>, <i>jim</i>))</td>
+    </tr>
+  </table></p><p><a href='../exercises/exercise_07_02.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 7.2:</a> Consider a language with <i>n</i> object constants and a single binary relation constant.
+  <table>
+    <tr>
+      <td width='20'></td><td width='20' valign='bottom'>(<i>a</i>)</td>
+      <td>How many ground terms are there in this language - <i>n</i>, <i>n</i><sup>2</sup>, <i>2</i><sup><i>n</i></sup>, <i>2</i><sup><i>n</i><sup><i>2</i></sup></sup>, <i>2</i><sup>2<sup><i>n</i></sup></sup>?</td>
+    </tr> 
+    <tr>
+      <td width='20'></td><td width='20' valign='bottom'>(<i>b</i>)</td>
+      <td>How many ground atomic sentences are there in this language  - <i>n</i>, <i>n</i><sup>2</sup>, <i>2</i><sup><i>n</i></sup>, <i>2</i><sup><i>n</i><sup><i>2</i></sup></sup>, <i>2</i><sup>2<sup><i>n</i></sup></sup>?</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20' valign='bottom'>(<i>c</i>)</td>
+      <td>How many distinct truth assignments are possible for this language - <i>n</i>, <i>n</i><sup>2</sup>, <i>2</i><sup><i>n</i></sup>, <i>2</i><sup><i>n</i><sup><i>2</i></sup></sup>, <i>2</i><sup>2<sup><i>n</i></sup></sup>?</td>
+    </tr>
+  </table></p>
+<p><a href='../exercises/exercise_07_03.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 7.3:</a> Consider a language with object constants <i>a</i> and <i>b</i> and relation constants <i>p</i> and <i>q</i> where <i>p</i> has arity 1 and <i>q</i> has arity 2.  Imagine a truth assignment that makes <i>p</i>(<i>a</i>), <i>q</i>(<i>a</i>,<i>b</i>), <i>q</i>(<i>b</i>,<i>a</i>) true and all other ground atoms false.  Say whether each of the following sentences is true or false under this truth assignment.</p>
+
+  <table>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>a</i>)</td>
+      <td>&forall;<i>x</i>.(<i>p</i>(<i>x</i>) &rArr; <i>q</i>(<i>x</i>,<i>x</i>))</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>b</i>)</td>
+      <td>&forall;<i>x</i>.&exist;<i>y</i>.<i>q</i>(<i>x</i>,<i>y</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>c</i>)</td>
+      <td>&exist;<i>y</i>.&forall;<i>x</i>.<i>q</i>(<i>x</i>,<i>y</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>d</i>)</td>
+      <td>&forall;<i>x</i>.(<i>p</i>(<i>x</i>) &rArr; &exist;<i>y</i>.<i>q</i>(<i>x</i>,<i>y</i>))</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>e</i>)</td>
+      <td>&forall;<i>x</i>.<i>p</i>(<i>x</i>) &rArr; &exist;<i>y</i>.<i>q</i>(<i>y</i>,<i>y</i>)</td>
+    </tr>
+  </table></p>
+
+<p><a href='../exercises/exercise_07_04.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 7.4:</a> Consider a state of the Sorority World that satisfies the following sentences.</p>
+
+<center>
+  <table cellspacing='0' cellpadding='0'>
+    <tr>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>likes</i>(<i>abby</i>,<i>abby</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#000000'></td><td style='color:#000000'><i>likes</i>(<i>abby</i>,<i>bess</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>likes</i>(<i>abby</i>,<i>cody</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#000000'></td><td style='color:#000000'><i>likes</i>(<i>abby</i>,<i>dana</i>)</td>
+    </tr>
+    <tr>
+      <td style='color:#000000'></td><td style='color:#000000'><i>likes</i>(<i>bess</i>,<i>abby</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>likes</i>(<i>bess</i>,<i>bess</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#000000'></td><td style='color:#000000'><i>likes</i>(<i>bess</i>,<i>cody</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>likes</i>(<i>bess</i>,<i>dana</i>)</td>
+    </tr>
+    <tr>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>likes</i>(<i>cody</i>,<i>abby</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#000000'></td><td style='color:#000000'><i>likes</i>(<i>cody</i>,<i>bess</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>likes</i>(<i>cody</i>,<i>cody</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#000000'></td><td style='color:#000000'><i>likes</i>(<i>cody</i>,<i>dana</i>)</td>
+    </tr>
+    <tr>
+      <td style='color:#000000'></td><td style='color:#000000'><i>likes</i>(<i>dana</i>,<i>abby</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>likes</i>(<i>dana</i>,<i>bess</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#000000'></td><td style='color:#000000'><i>likes</i>(<i>dana</i>,<i>cody</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>likes</i>(<i>dana</i>,<i>dana</i>)</td>
+    </tr>
+  </table>
+</center>
+
+<p>Say which of the following sentences is satisfied by this state of the world.</p>
+
+<table>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>a</i>)</td>
+      <td><i>likes</i>(<i>dana</i>,<i>cody</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>b</i>)</td>
+      <td>&not;<i>likes</i>(<i>abby</i>,<i>dana</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>c</i>)</td>
+      <td><i>likes</i>(<i>bess</i>,<i>cody</i>) &or; <i>likes</i>(<i>bess</i>,<i>dana</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>d</i>)</td>
+      <td>&forall;<i>y</i>.(<i>likes</i>(<i>bess</i>,<i>y</i>) => <i>likes</i>(<i>abby</i>,<i>y</i>))</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>e</i>)</td>
+      <td>&forall;<i>y</i>.(<i>likes</i>(<i>y</i>,<i>cody</i>) &rArr; <i>likes</i>(<i>cody</i>,<i>y</i>))</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>f</i>)</td>
+      <td>&forall;<i>x</i>.&not;<i>likes</i>(<i>x</i>,<i>x</i>)</td>
+    </tr>
+  </table></p>
+
+<!--=======================================================================-->
+
+        </td>
+      </tr>
+    </table>
+  </center>
+</body>
+
+<!--=======================================================================-->
+
+</html>

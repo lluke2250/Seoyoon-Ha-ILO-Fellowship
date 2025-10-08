@@ -1,0 +1,481 @@
+<html>
+
+<!--=======================================================================-->
+
+<head>
+  <title>Introduction to Logic - Chapter 3</title>  <style type="text/css">
+    @media print {table {page-break-inside:avoid}}
+  </style>
+</head>
+
+<!--=======================================================================-->
+
+<body style='background-color:#990000'>
+  <center>
+    <table width='720' cellpadding='40' bgcolor='#ffffff'>
+      <tr>
+        <td>
+
+<!--=======================================================================-->
+
+  <center>
+    <table width='100%' cellspacing='0' cellpadding='0'>
+      <tr><td><br/></td></tr>
+      <tr>
+        <td height='40' align='center'>
+          <span style='font-size:18pt; text-align:center'>C H A P T E R&nbsp;&nbsp;3</span>
+        </td>
+      </tr>
+    </table>
+    <table width='100%' height='60' cellspacing='1' cellpadding='0' bgcolor='#dddddd' border='1'>
+      <tr>
+        <td  height='30' align='center'>
+          <span style='font-size:28pt;text-align:center'>Propositional Analysis</span>
+        </td>
+      </tr>
+    </table>
+    <br/>
+  </center>
+
+<!--=======================================================================-->
+
+<h3>3.1 <a name='section_03_01'>Introduction</a></h3>
+
+<!--<p>Validity, satisfiability, falsifiability, and unsatisfiability are properties of individual sentences or sets on sentences.  In Logic, we are sometimes more concerned with relationships between sentences.  In this chapter, we look at three such relationships - logical entailment, logical equivalence, and logical consistency.  We conclude with a look at the relationship between these logical relationships and the notion of satisfiability.</p>
+<p>Satisfaction is a relationship between specific sentences and specific truth assignments.  In Logic, we are sometimes more interested in the properties of sentences that hold across truth assignments.  In particular, the notion of satisfaction imposes a classification of sentences in a language based on whether there are truth assignments that satisfy that sentence.</p>-->
+
+<p>Satisfaction is a relationship between specific sentences and specific truth assignments.  In Logic, we are usually more interested in properties and relationships of sentences that hold across all truth assignments.  We begin this chapter with a look at logical properties of individual sentences (as opposed to relationships among sentences) - validity, contingency, and unsatisfiability.  We then look at three types of logical relationship between sentences - logical entailment, logical equivalence, and logical consistency.  We conclude with a discussion of the connections between the logical properties of individual sentences and logical relationships between sentences.</p><!--=======================================================================-->
+
+<h3>3.2 <a name='section_03_02'>Logical Properties</a></h3><p>In the preceding chapter, we saw that some sentences are true in some truth assignments and false in others.  However, this is not always the case.  There are sentences that are always true and sentences that are always false as well as sentences that are sometimes true and sometimes false.  This leads to a partition of sentences into three disjoint categories.</p>
+
+<p>A sentence is <i>valid</i> if and only if it is satisfied by <i>every</i> truth assignment.  For example, the sentence (<i>p</i> &or; &not;<i>p</i>) is valid.  If a truth assignment makes <i>p</i> true, then the first disjunct is true and the disjunction as a whole true.  If a truth assignment makes <i>p</i> false, then the second disjunct is true and the disjunction as a whole is true.</p><p>A sentence is <i>unsatisfiable</i> if and only if it is not satisfied by any truth assignment.  For example, the sentence (<i>p</i> &and; &not;<i>p</i>) is unsatisfiable.  No matter what truth assignment we take, the sentence is always false.  The argument is analogous to the argument in the preceding paragraph.</p><p>Finally, a sentence is <i>contingent</i> if and only if there is some truth assignment that satisfies it and some truth assignment that falsifies it.  For example, the sentence (<i>p</i> &and; <i>q</i>) is contingent.  If <i>p</i> and <i>q</i> are both true, it is true.  If <i>p</i> and <i>q</i> are both false, it is false.</p>
+
+<p>In one sense, valid sentences and unsatisfiable sentences are useless.  Valid sentences do not rule out any possible truth assignments, and unsatisfiable sentences rule out all truth assignments.  Thus, they tell us nothing about the world.  In this regard, contingent sentences are the most useful.  On the other hand, from a logical perspective, valid and unsatisfiable sentences are useful in that, as we shall see, they serve as the basis for legal transformations that we can perform on other logical sentences.</p>
+
+<p>For many purposes, it is useful to group validity, contingency, and unsatisfiability into two groups.  We say that a sentence is <i>satisfiable</i> if and only if it is valid or contingent.  In other words the sentence is satisfied by at least one truth assignment.  We say that a sentence is <i>falsifiable</i> if and only if it is unsatisfiable or contingent.  In other words, the sentence is falsified by at least one truth assignment.</p><!--=======================================================================-->
+
+<h3>3.3 <a name='section_03_03'>Logical Equivalence</a></h3>
+
+<p>Intuitively, we think of two sentences as being equivalent if they say the same thing, i.e. they are true in exactly the same worlds.  More formally, we say that a sentence &phi; is <i>logically equivalent</i> to a sentence &psi; if and only if every truth assignment that satisfies &phi; satisfies &psi; <i>and</i> every truth assignment that satisfies &psi; satisfies &phi;.</p>
+
+<p>The sentence &not;(<i>p</i> &or; <i>q</i>) is logically equivalent to the sentence (&not;<i>p</i> &and; &not;<i>q</i>).  If <i>p</i> and <i>q</i> are both true, then both sentences are false.  If either <i>p</i> is true or <i>q</i> is true, then the disjunction in the first sentence is true and the sentence as a whole false.  Similarly, if either <i>p</i> is true or <i>q</i> is true, then one of the conjuncts in the second sentence is false and so the sentence as a whole is false.  Since both sentences are satisfied by the same truth assignments, they are logically equivalent.</p>
+
+<p>By contrast, the sentences (<i>p</i> &and; <i>q</i>) and (<i>p</i> &or; <i>q</i>) are not logically equivalent.  The first is false when <i>p</i> is true and <i>q</i> is false, while in this situation the disjunction is true.  Hence, they are not logically equivalent.</p><p>One way of determining whether or not two sentences are logically equivalent is to check the truth table for the proposition constants in the language. This is called the truth table method. (1) First, we form a truth table for the proposition constants and add a column for each of the sentences. (2) We then evaluate the two expressions.  (3) Finally, we compare the results.  If the values for the two sentences are the same in every case, then the two sentences are logically equivalent; otherwise, they are not.</p>
+
+<p>As an example, let's use this method to show that &not;(<i>p</i> &or; <i>q</i>) is logically equivalent to (&not;<i>p</i> &and; &not;<i>q</i>).  We set up our truth table, add a column for each of our two sentences, and evaluate them for each truth assignment.  Having done so, we notice that every row that satisfies the first sentence also satisfies the second.  Hence, the sentences are logically equivalent.</p>
+
+<center>  <table cellpadding='2'cellspacing='0' border='0'>    <tr>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>p</i></th>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>q</i></th>
+      <th width='80' style='border:solid 0 #000000;border-left-width:2px;border-bottom-width:2px'>&not;(<i>p</i> &or; <i>q</i>)</th>
+      <th width='80' style='border:solid 0 #000000;border-left-width:2px;border-bottom-width:2px'>&not;<i>p</i> &and; &not;<i>q</i></th>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>  </table></center>
+
+<p>Now, let's do the same for (<i>p</i> &and; <i>q</i>) and (<i>p</i> &or; <i>q</i>).  We set up our table as before and evaluate our sentences.  In this case, there is only one row that satisfies first sentence while three rows satisfy the second.  Consequently, they are not logically equivalent.</p>
+
+<center>  <table cellpadding='2'cellspacing='0' border='0'>    <tr>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>p</i></th>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>q</i></th>
+      <th width='80' style='border:solid 0 #000000;border-left-width:2px;border-bottom-width:2px'><i>p</i> &and; <i>q</i></th>
+      <th width='80' style='border:solid 0 #000000;border-left-width:2px;border-bottom-width:2px'><i>p</i> &or; <i>q</i></th>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>  </table></center>
+
+<p>One of the interesting properties of logical equivalence is substitutability.  If a sentence &phi; is logically equivalent to a sentence &psi;, then we can substitute &phi; for &psi; in any Propositional Logic sentence and the result will be logically equivalent to the original sentence.  (Note that this is not quite true in Relational Logic, as we shall see when we cover that logic.)</p>
+
+<!--=======================================================================-->
+
+<h3>3.4 <a name='section_03_04'>Logical Entailment</a></h3><p>We say that a sentence &phi; <i>logically entails</i> a sentence &psi; (written &phi; &#8872; &psi;) if and only if every truth assignment that satisfies &phi; also satisfies &psi;.  More generally, we say that a set of sentences &Delta; <i>logically entails</i> a sentence &psi; (written &Delta; &#8872; &psi;) if and only if every truth assignment that satisfies all of the sentences in &Delta; also satisfies &psi;.</p><p>For example, the sentence <i>p</i> logically entails the sentence (<i>p</i> &or; <i>q</i>).  Since a disjunction is true whenever one of its disjuncts is true, then (<i>p</i> &or; <i>q</i>) must be true whenever <i>p</i> is true.  On the other hand, the sentence <i>p</i> does </span><i>not</i> logically entail (<i>p</i> &and; <i>q</i>).  Aconjunction is true if and only if <i>both</i> of its conjuncts are true, and <i>q</i> may be false.  Of course, any set of sentences containing both <i>p</i> and <i>q</i> does logically entail (<i>p</i> &and; <i>q</i>).</p><p>Note that the relationship of logical entailment is a purely logical one.  Even if the premises of a problem do not logically entail the conclusion, this does not mean that the conclusion is necessarily false, even if the premises are true.  It just means that it is <i>possible</i> that the conclusion is false.</p><p>Once again, consider the case of (<i>p</i> &and; <i>q</i>).  Although <i>p</i> does not logically entail this sentence, it is <i>possible</i> that both <i>p</i> and <i>q</i> are true and, therefore, (<i>p</i> &and; <i>q</i>) is true.  However, the logical entailment does not hold because it is also possible that <i>q</i> is false and, therefore, (<i>p</i> &and; <i>q</i>) is false.</p>
+
+<p>Note also that logical entailment is not the same as logical equivalence.  The sentence <i>p</i> logically entails (<i>p</i> &or; <i>q</i>), but (<i>p</i> &or; <i>q</i>) does not logically entail <i>p</i>.  Logical entailment is not analogous to arithmetic equality; it is closer to arithmetic inequality.</p>
+
+<p>As with logical equivalence, we can use truth tables to determine whether or not a set of premises logically entails a possible conclusion by checking the truth table for the proposition constants in the language.  (1) We form a truth table for the proposition constants and add a column for the premises and a column for the conclusion. (2) We then evaluate the premises.  (3) We evaluate the conclusion.  (4) Finally, we compare the results.  If every row that satisfies the premises also satisfies the conclusion, then the premises logically entail the conclusion.</p>
+
+<p>As an example, let's use this method to show that <i>p</i> logically entails (<i>p</i> &or; <i>q</i>).  We set up our truth table and add a column for our premise and a column for our conclusion.  In this case the premise is just p and so evaluation is straightforward; we just copy the column.    The conclusion is true if and only if <i>p</i> is true or <i>q</i> is true.  Finally, we notice that every row that satisfies the premise also satisfies the conclusion.</p>
+
+<center>  <table cellpadding='2'cellspacing='0' border='0'>    <tr>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>p</i></th>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>q</i></th>
+      <th width='40' style='border:solid 0 #000000;border-left-width:2px;border-bottom-width:2px'><i>p</i>
+      <th width='60' style='border:solid 0 #000000;border-left-width:2px;border-bottom-width:2px'><i>p</i> &or; <i>q</i></i></th>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>  </table></center>
+
+<p>Now, let's do the same for the premise <i>p</i> and the conclusion (<i>p</i> &and; <i>q</i>).  We set up our table as before and evaluate our premise.  In this case, there is only one row that satisfies our conclusion.  Finally, we notice that the assignment in the second row satisfies our premise but does not satisfy our conclusion; so logical entailment does not hold.
+
+<center>  <table cellpadding='2'cellspacing='0' border='0'>    <tr>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>p</i></th>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>q</i></th>
+      <th width='40' style='border:solid 0 #000000;border-left-width:2px;border-bottom-width:2px'><i>p</i>
+      <th width='60' style='border:solid 0 #000000;border-left-width:2px;border-bottom-width:2px'><i>p</i> &and; <i>q</i></i></th>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>  </table></center>
+
+<p>Now, let's look at the problem of determining whether the set of propositions {<i>p</i>, <i>q</i>} logically entails (<i>p</i> &and; <i>q</i>).  Here we set up our table as before, but this time we have two premises to satisfy.  Only one truth assignment satisfies both premises, and this truth assignment also satisfies the conclusion; hence in this case logical entailment does hold.</p>
+
+<center>  <table cellpadding='2'cellspacing='0' border='0'>    <tr>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>p</i></th>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>q</i></th>
+      <th width='40' style='border:solid 0 #000000;border-left-width:2px;border-bottom-width:2px'><i>p</i>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>q</i></th>
+      <th width='60' style='border:solid 0 #000000;border-left-width:2px;border-bottom-width:2px'><i>p</i> &and; <i>q</i></i></th>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>  </table></center>
+
+<p>As a final example, let's return to the love life of the fickle Mary.   Here is the problem from the course introduction.  We know (<i>p</i> &rArr; <i>q</i>), i.e. if Mary loves Pat, then Mary loves Quincy.  We know (<i>m</i> &rArr; <i>p</i> &or; <i>q</i>), i.e. if it is Monday, then Mary loves Pat or Quincy.  Let's confirm that, if it is Monday, then Mary loves Quincy.  We set up our table and evaluate our premises and our conclusion.  Both premises are satisfied by the truth assignments on rows 1, 3, 5, 7, and 8; and we notice that those truth assignments make the conclusion true.  Hence, the logical entailment holds.</p>
+
+<center>  <table cellpadding='2'cellspacing='0' border='0'>    <tr>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>m</i></th>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>p</i></th>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>q</i></th>
+      <th width='80' style='border:solid 0 #000000;border-left-width:2px;border-bottom-width:2px'><i>m</i> &rArr; <i>p</i> &or; <i>q</i></th>
+      <th width='60' style='border:solid 0 #000000;border-bottom-width:2px'><i>p</i> &rArr; <i>q</i></th>
+      <th width='60' style='border:solid 0 #000000;border-left-width:2px;border-bottom-width:2px'><i>m</i> &rArr; <i>q</i></i></th>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>  </table></center>
+
+<!--=======================================================================-->
+
+<h3>3.5 <a name='section_03_05'>Logical Consistency</a></h3><p>A sentence &phi; is <i>consistent with</i> a sentence &psi; if and only if there is a truth assignment that satisfies both &phi; and &psi;.  A sentence &psi; is <i>consistent with</i> a set of sentences &Delta; if and only if there is a truth assignment that satisfies both &Delta; and &psi;.</p>
+
+<p>For example, the sentence (<i>p</i> &or; <i>q</i>) is consistent with the sentence (&not;<i>p</i> &or; &not;<i>q</i>).  However, it is <i>not</i> consistent with (&not;<i>p</i> &and; &not;<i>q</i>).</p>
+
+<p>As with logical equivalence and logical entailment, we can use the truth table method to determine logical consistency.  The following truth table shows all truth assignments for the propositional constants in the examples just mentioned.  The third column shows the truth values for the first sentence; the fourth column shows the truth values for the second sentence, and the fifth column shows the truth values for the third sentence.  The second and third truth assignments here make (<i>p</i> &or; <i>q</i>) true and also (&not;<i>p</i> &or; &not;<i>q</i>); hence (<i>p</i> &or; <i>q</i>) and (&not;<i>p</i> &or; &not;<i>q</i>) are consistent.  By contrast, none of the truth assignments that makes (<i>p</i> &or; <i>q</i>) true makes (&not;<i>p</i> &and; &not;<i>q</i>) true; hence, they are not consistent.</p>
+
+<center>  <table cellpadding='2'cellspacing='0' border='0'>    <tr>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>p</i></th>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>q</i></th>
+      <th width='80' style='border:solid 0 #000000;border-left-width:2px;border-bottom-width:2px'><i>p</i> &or; <i>q</i></th>
+      <th width='80' style='border:solid 0 #000000;border-bottom-width:2px'>&not;<i>p</i> &or; &not;<i>q</i></th>
+      <th width='80' style='border:solid 0 #000000;border-bottom-width:2px'>&not;<i>p</i> &and; &not;<i>q</i></th>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+    </tr>  </table></center>
+
+<p>The distinction between entailment and consistency is a subtle one and deserves some attention.  Just because two sentences are consistent does not mean that they are logically equivalent or that either sentence logically entails the other.</p>
+
+<p>Consider the sentences in the previous example.  As we have seen, the first sentence and the second sentence are logically consistent, but they are clearly not logically equivalent and neither sentence logically entails the other.</p>
+
+<p>Conversely, if one sentence logically entails another this does not necessarily mean that the sentences are consistent.  This situation occurs when one of the sentences is unsatisfiable.  If a sentence is unsatisfiable, there are no truth assignments that satisfy it.  So, by definition, every truth assignment that satisfies the sentence (there are none) trivially satisfies the other sentence.</p>
+
+<p>An interesting consequence of this fact is that any unsatisfiable sentence or set of sentences logically entails <i>everything</i>.  Weird fact, but it follows directly from our definitions.  And it makes clear why we want to avoid unsatisfiable sets of sentences in logical reasoning.</p>
+
+<!--=======================================================================-->
+
+<h3>3.6 <a name='section_03_06'>Connections Between Properties and Relationships</a></h3>
+<p>Before we end this chapter, it is worth noting that there are some strong connections between logical properties like validity and satisfiability and the logical relationships introduced in the preceding three sections.</p>
+
+<p>First of all, there is a connection between the logical equivalence of two sentences and the validity of the biconditional sentence built from the two sentences.  In particular, we have the following theorem expressing this connection.</p>
+
+<p><i>Equivalence Theorem</i>: A sentence &phi; and a sentence &psi; are logically equivalent if and only if the sentence (&phi; &hArr; &psi;) is valid.</p>
+
+<p>Why is this true?  Consider the definition of logical equivalence.  Two sentences are logically equivalent if and only if they are satisfied by the same set of truth assignments.  Now recall the semantics of sentences involving the biconditional operator.  A biconditional is true if and only if the truth values of the conditional sentences are the same.  Clearly, if two sentences are logically equivalent, they are satisfied by the same truth assignments, and so the corresponding biconditional must be valid.  Conversely, if a biconditional is valid, the two component sentences must be satisfied by the same truth assignments and so they are logically equivalent.
+
+<p>There is a similar connection between logical entailment between two sentences and the validity of the corresponding implication.  And there is a natural extension to cases of logical entailment involving finite sets of sentences.  The following theorem summarizes these results.</p>
+
+<p><i>Deduction Theorem</i>: A sentence &phi; logically entails a sentence &psi; if and only if (&phi; &rArr; &psi;) is valid.  More generally, a finite set of sentences {&phi;<sub>1</sub>, ... , &phi;<sub><i>n</i></sub>} logically entails &phi; if and only if the compound sentence (&phi;<sub>1</sub> &and; ... &and; &phi;<sub><i>n</i></sub> &rArr; &phi;) is valid.</p>
+
+<p>If a sentence &phi; logically entails a sentence &psi;, it means that any truth assignment that satisfies &phi; also satisfies &psi;.  Looking at the semantics of implications, we see that an implication is true if and only if every truth assignment that makes the antecedent true also makes the consequent true.  Consequently, logical entailment holds exactly when the corresponding implication is valid.</p>
+
+<p>There is also a connection between logical entailment and unsatisfiability.  In particular, if a set &Delta; of sentences logically entails a sentence &phi;, then &Delta; together with the negation of &phi; must be unsatisfiable.  The reverse is also true.</p>
+
+<p><i>Unsatisfiability Theorem</i>: A set &Delta; of sentences logically entails a sentence &phi; if and only if the set of sentences &Delta; &cup; {&not;&phi;} is unsatisfiable.</p>
+
+<p>Suppose that  &Delta; logically entails &phi;.  If a truth assignment satisfies &Delta;, then it must also satisfy &phi;.  But then it cannot satisfy &not;&phi;.  Therefore, &Delta; &cup; {&not;&phi;} is unsatisfiable.  Suppose that &Delta;&cup;{&not;&phi;} is unsatisfiable.  Then every truth assignment that satisfies &Delta; must fail to satisfy &not;&phi;, i.e. it must satisfy &phi;.  Therefore, &Delta; must logically entail &phi;.</p>
+
+<p> An interesting consequence of this result is that we can determine logical entailment by checking for unsatisfiability.  This turns out to be useful in various logical proof methods, as described in the following chapters.</p>
+
+<p>Finally, consider the definition of logical consistency.  A sentence &phi; is logically consistent with a sentence &psi; if and only if there is a truth assignment that satisfies both &phi; and &psi;.  This is equivalent to saying that the sentence (&phi; &and; &psi;) is satisfiable.</p>
+
+<p><i>Consistency Theorem</i>: A sentence &phi; is logically consistent with a sentence &psi; if and only if the sentence (&phi; &and; &psi;) is satisfiable.  More generally, a sentence &phi; is logically consistent with a finite set of sentences {&phi;<sub>1</sub>, ... , &phi;<sub><i>n</i></sub>} if and only if the compound sentence (&phi;<sub>1</sub> &and; ... &and; &phi;<sub><i>n</i></sub> &and; &phi;) is satisfiable.</p>
+
+<p>In thinking about these various connections, the main thing to keep in mind is that logical properties and logical relationships are metalevel.  They are things we assert in talking <i>about</i> logical sentences; they are not sentences <i>within</i> our formal language.  By contrast, implications and biconditionals and conjunctions are statements <i>within</i> our formal language; they are not metalevel statements.  What the preceding paragraphs tell us is that we can <i>implicitly</i> express some logical relationships within our formal language by writing the corresponding biconditionals and implications and conjunctions and checking for the logical properties of these sentences.</p>
+
+<!--=======================================================================-->
+
+<h3>3.7 <a name='section_03_07'>Equivalence Rewritings</a></h3>
+
+<p>The connections described in the preceding section are useful in solving logical problems because they allow us to transform problems of one type into problems of another type.  For example, if we needed to determine the validity of a sentence of the form (&phi; => &psi;), the deduction theorem tells us that we could instead solve the equivalent problem of determining whether &phi; logically entails &psi;.  In making this determination, we need to consider only those interpretations that make &phi; true and we can ignore all of the other interpretations.  The upshot is that solving the equivalent problem can be easier than solving the original.</p>
+
+<p>The idea of problem transformation can also be used to transform problems of one type into equivalent problems of the same type.  The trick is to rewrite the sentences involved in the problem into logically equivalent sentences.  Suppose we wanted to know whether a complex sentence like ((&not;<i>p</i> &or; <i>q</i>) &rArr; (<i>p</i> &rArr; <i>q</i>)) &and; <i>q</i> is valid, contingent, or unsatisfiable.  Since (&not;<i>p</i> &or; <i>q</i>) is logically equivalent to (<i>p</i> &rArr; <i>q</i>), we can rewrite the given sentence as  ((<i>p</i> &rArr; <i>q</i>) &rArr; (<i>p</i> &rArr; <i>q</i>)) &and; <i>q</i>.  The first conjunct is clearly valid; the second is contingent; and so the sentence as  whole must be contingent.</p>
+
+<p>The following is a list of logical equivalences that can be used in rewriting sentences as logically equivalent sentences.</p>
+
+<center>
+  <table>
+   <tr><td>&not;&not;&phi; &hArr; &phi;</td></tr>
+   <tr><td>&not;(&phi; &and; &psi;) &hArr; (&not;&phi; &or; &not;&psi;)</td></tr>
+   <tr><td>&not;(&phi; &or; &psi;) &hArr; (&not;&phi; &and; &not;&psi;)</td></tr>
+   <tr><td>(&phi; &rArr; &psi;) &hArr; (&not;&phi; &or; &psi;)</td></tr>
+   <tr><td>(&phi; &hArr; &psi;) &hArr; (&phi; &rArr; &psi;) &and; (&psi; &rArr; &phi;)</td></tr>
+  </table>
+</center>
+
+<p>Of course, there are many more such equivalences.  In fact, there are infinitely many.  The ones listed here are the most common and the simplest to apply.  Moreover, as we shall see later, they are also the basis for the conversion of sentences to <i>clausal form</i>.</p>
+
+<p>The idea of rewriting sentences as logically equivalent sentences can also be applied to sets.  We can transform the individual sentences in the sets; and, in some cases, we can add or delete sentences.  For example, we can replace the set {<i>p</i>, <i>p</i> &rArr; <i>q</i>} with the set {<i>p</i>, <i>q</i>}, since they are logically equivalent.</p>
+
+<p>As we shall see in the next two chapters, proofs are, in a way, a special case of this idea (one where we add sentences but do not delete sentences).  For example, to prove a conclusion in the Fitch system (described in the next chapter), we start with our set of premises and incrementally add logical consequences until we produce a set containing the desired conclusion.  The resolution method (described later) is analogous; to show that a set of sentences is unsatisfiable, we start with a set of premises and add conclusions until we obtain a direct contradiction.</p><!--=======================================================================-->
+
+<h3>Recap</h3>
+
+<p>A sentence is <i>valid</i> if and only if it is satisfied by <i>every</i> truth assignment.  A sentence is <i>unsatisfiable</i> if and only if it is not satisfied by any truth assignment.  A sentence is <i>contingent</i> if and only if it is both satisfiable and falsifiable, i.e. it is neither valid nor unsatisfiable.  A sentence is <i>satisfiable</i> if and only if it is either valid or contingent.  A sentence is <i>falsifiable</i> if and only if it is unsatisfiable or contingent.  A sentence &phi; is <i>logically equivalent</i> to a sentence &psi; if and only if every truth assignment that satisfies &phi; satisfies &psi; <i>and</i> every truth assignment that satisfies &psi; satisfies &phi;.  A set of sentences &Delta; <i>logically entails</i> a sentence &phi; (written &Delta; &#8872; &phi;) if and only if every truth assignment that satisfies &Delta; also satisfies &phi;.  A sentence &phi; is <i>consistent with</i> a set of sentences &Delta; if and only if there is a truth assignment that satisfies both &Delta; and &phi;.  The <i>Equivalence Theorem</i> states that sentence &phi; and a sentence &psi; are logically equivalent if and only the sentence (&phi; &hArr; &psi;) is valid.  The <i>Deduction Theorem</i> states that a sentence &phi; logically entails a sentence &psi; if and only the sentence (&phi; &rArr; &psi;) is valid.  More generally, a finite set of sentences {&phi;<sub>1</sub>, ... , &phi;<sub><i>n</i></sub>} logically entails &phi; if and only if the compound sentence (&phi;<sub>1</sub> &and; ... &and; &phi;<sub>1</sub> &rArr; &phi;) is valid.  The <i>Unsatisfiability Theorem</i> states that a set &Delta; of sentences logically entails a sentence &phi; if and only if the set of sentences &Delta; &cup; {&not;&phi;} is unsatisfiable.  The <i>Consistency Theorem</i> states that a sentence &phi; is consistent with a set of sentences &Delta; if and only if the set of sentences &Delta; &cup; {&phi;} is satisfiable.  A sentence &phi; is consistent with a set of sentences {&phi;<sub>1</sub>, ... , &phi;<sub><i>n</i></sub>} if and only if the compound sentence (&phi;<sub>1</sub> &and; ... &and; &phi;<sub>1</sub> &and; &phi;) is satisfiable.  Finally, a consequence of our definitions - any unsatisfiable set of sentences logically entails everything.</p>
+
+<!--=======================================================================-->
+
+<h3>Exercises</h3>
+
+<p><a href='../exercises/exercise_03_01.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 3.1:</a> Say whether each of the following sentences is valid, contingent, or unsatisfiable.</a></p>
+
+<table>
+  <tr><td width='20'></td><td width='20'>(<i>a</i>)</td><td>(<i>p</i> &rArr; <i>q</i>) &or; (<i>q</i> &rArr; <i>p</i>)</td></tr>
+  <tr><td width='20'></td><td width='20'>(<i>b</i>)</td><td><i>p</i> &and; (<i>p</i> &rArr; &not;<i>q</i>) &and; <i>q</td></tr>
+  <tr><td width='20'></td><td width='20'>(<i>c</i>)</td><td>(<i>p</i> &rArr; (<i>q</i> &and; <i>r</i>)) &hArr; (<i>p</i> &rArr; <i>q</i>) &and; (<i>p</i> &rArr; <i>r</i>)</td></tr>
+  <tr><td width='20'></td><td width='20'>(<i>d</i>)</td><td>(<i>p</i> &rArr; (<i>q</i> &rArr; <i>r</i>)) &rArr; ((<i>p</i> &and; <i>q</i>) &rArr; <i>r</i>)</td></tr>
+  <tr><td width='20'></td><td width='20'>(<i>e</i>)</td><td>(<i>p</i> &rArr; <i>q</i>) &and; (<i>p</i> &rArr; &not;<i>q</i>)</td></tr>
+  <tr><td width='20'></td><td width='20'>(<i>f</i>)</td><td>(&not;<i>p</i> &or; &not;<i>q</i>) &rArr; &not;(<i>p</i> &and; <i>q</i>)</td></tr>
+  <tr><td width='20'></td><td width='20'>(<i>g</i>)</td><td>((&not;<i>p</i> &rArr; <i>q</i>) &rArr; (&not;<i>q</i> &rArr; <i>p</i>)) &and; (<i>p</i> &or; <i>q</i>)</td></tr>
+  <tr><td width='20'></td><td width='20'>(<i>h</i>)</td><td>(&not;<i>p</i> &or; <i>q</i>) &rArr; (<i>q</i> &and; (<i>p</i> &hArr; <i>q</i>))</td></tr>
+  <tr><td width='20'></td><td width='20'>(<i>i</i>)</td><td>((&not;<i>r</i> &rArr; &not;<i>p</i> &and; &not;<i>q</i>) &or; <i>s</i>) &hArr; (<i>p</i> &or; <i>q</i> &rArr; <i>r</i> &or; <i>s</i>)</td></tr>
+  <tr><td width='20'></td><td width='20'>(<i>j</i>)</td><td>(<i>p</i> &and; (<i>q</i> &rArr; <i>r</i>)) &hArr; ((&not;<i>p</i> &or; <i>q</i>) &rArr; (<i>p</i> &and; <i>r</i>))</td></tr>
+  </table>
+
+<p><a href='../exercises/exercise_03_02.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 3.2:</a> For each of the following pairs of sentences, determine whether or not the sentences are logically equivalent.</p>
+
+  <table>
+    <tr><td width='20'></td><td width='20'>(<i>a</i>)</td><td>(<i>p</i> &rArr; <i>q</i> &or; <i>r</i>) and (<i>p</i> &and; <i>q</i> &rArr; <i>r</i>)</td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>b</i>)</td><td>(<i>p</i> &rArr; (<i>q</i> &rArr; <i>r</i>)) and (<i>p</i> &and; <i>q</i> &rArr; <i>r</i>)</td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>c</i>)</td><td>(<i>p</i> &and; <i>q</i> &rArr; <i>r</i>) and (<i>p</i> &and; <i>r</i> &rArr; <i>q</i>)</td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>d</i>)</td><td>((<i>p</i> &rArr; <i>q</i> &or; <i>r</i>) &and; (<i>p</i> &rArr; <i>r</i>)) and (<i>q</i> &rArr; <i>r</i>)</td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>e</i>)</td><td>((<i>p</i> &rArr; <i>q</i>) &or; (<i>q</i> &rArr; <i>r</i>)) and (<i>p</i> &or; &not;<i>p</i>)</td></tr>
+  </table>
+
+<p><a href='../exercises/exercise_03_03.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 3.3:</a> Use the Truth Table Method to answer the following questions about logical entailment.</p>
+
+  <table>
+    <tr><td width='20'></td><td width='20'>(<i>a</i>)</td><td>{<i>p</i> &rArr; <i>q</i> &or; <i>r</i>} &#8872; (<i>p</i> &rArr; <i>r</i>)</td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>b</i>)</td><td>{<i>p</i> &rArr; <i>r</i>} &#8872; (<i>p</i> &rArr; <i>q</i> &or; <i>r</i>)</td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>c</i>)</td><td>{<i>q</i> &rArr; <i>r</i>} &#8872; (<i>p</i> &rArr; <i>q</i> &or; <i>r</i>)</td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>d</i>)</td><td>{<i>p</i> &rArr; <i>q</i> &or; <i>r</i>, <i>p</i> &rArr; <i>r</i>} &#8872; (<i>q</i> &rArr; <i>r</i>)</td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>e</i>)</td><td>{<i>p</i> &rArr; <i>q</i> &or; <i>r</i>, <i>q</i> &rArr; <i>r</i>} &#8872; (<i>p</i> &rArr; <i>r</i>)</td></tr>
+  </table>
+
+<p><a href='../exercises/exercise_03_04.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 3.4:</a> Let &Gamma; and &Delta; be sets of sentences in Propositional Logic, and let &phi; and &psi; be individual sentences in Propositional Logic.  State whether each of the following statements is true or false.</p>
+
+  <table>
+    <tr><td width='20'></td><td width='20'>(<i>a</i>)</td><td>If &Gamma; &#8872; &phi; and &Delta; &#8872; &phi;, then &Gamma; &cap; &Delta; &#8872; &phi;.</td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>b</i>)</td><td>If &Gamma; &#8872; &phi; and &Delta; &#8872; &phi;, then &Gamma; &cup; &Delta; &#8872; &phi;.</td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>c</i>)</td><td>If &Gamma; &#8872; &phi; and &Delta; &#x22ad; &phi;, then &Gamma; &cup; &Delta; &#8872; &phi;.</td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>d</i>)</td><td>If &Gamma; &#x22ad; &psi;, then &Gamma; &#8872; &not;&psi;.</td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>e</i>)</td><td>If &Gamma; &#8872; &not;&psi;, then &Gamma; &#x22ad; &psi;.</td></tr>
+  </table>
+
+<p><a href='../exercises/exercise_03_05.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 3.5:</a> In each of the following cases, determine whether the given individual sentence is consistent with the given set of sentences.</p>
+
+  <table>
+    <tr><td width='20'></td><td width='20'>(<i>a</i>)</td><td>{<i>p</i> &or; <i>q</i>,  <i>p</i> &or; &not;<i>q</i>, &not;<i>p</i> &or; <i>q</i>} and (&not;<i>p</i> &or; &not;<i>q</i>)</td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>b</i>)</td><td>{<i>p</i> &rArr; <i>r</i>,  <i>q</i> &rArr; <i>r</i>, <i>p</i> &or; <i>q</i>} and <i>r</i></td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>c</i>)</td><td>{<i>p</i> &rArr; <i>r</i>,  <i>q</i> &rArr; <i>r</i>, <i>p</i> &or; <i>q</i>} and &not;<i>r</i></td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>d</i>)</td><td>{<i>p</i> &rArr; <i>q</i> &or; <i>r</i>, <i>q</i> &rArr; <i>r</i>} and <i>p</i> &and; <i>q</i></td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>e</i>)</td><td>{<i>p</i> &rArr; <i>q</i> &or; <i>r</i>, <i>q</i> &rArr; <i>r</i>} and <i>q</i> &and; <i>r</i></td></tr>
+  </table>
+
+<p><a href='../exercises/exercise_03_06.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 3.6:</a> Logical equivalence, logical entailment, and logical consistency are related to each other in interesting ways, but they are not identical.  Answer the following true or false questions about the relationships between these concepts.</p>
+
+  <table>
+    <tr><td width='20'></td><td width='20'>(<i>a</i>)</td><td>If &phi; is equivalent to &psi;, then &phi; entails &psi;.</td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>b</i>)</td><td>If &phi; is equivalent to &psi;, then &phi; is consistent with &psi;.</tr>
+    <tr><td width='20'></td><td width='20'>(<i>c</i>)</td><td>If &phi; entails &psi;, then &phi; is equivalent to &psi;.</td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>d</i>)</td><td>If &phi; entails &psi;, then &phi; is consistent with &psi;.</td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>e</i>)</td><td>If &phi; is consistent with &psi;, then &phi; is equivalent to &psi;.</td></tr>
+    <tr><td width='20'></td><td width='20'>(<i>f</i>)</td><td>If &phi; is consistent with &psi;, then &phi; entails &psi;.</td></tr>
+  </table>
+
+<!--=======================================================================-->
+
+        </td>
+      </tr>
+    </table>
+  </center>
+</body>
+
+<!--=======================================================================-->
+
+</html>

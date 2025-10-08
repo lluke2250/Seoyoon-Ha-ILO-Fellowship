@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h4 class="m-0">Results</h4>
+  <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('index') }}">New Run</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-12">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-12 col-md-4"><strong>Topic:</strong> {{ topic }}</div>
+          <div class="col-12 col-md-2"><strong>Difficulty:</strong> {{ difficulty }}</div>
+          <div class="col-12 col-md-2"><strong>#:</strong> {{ n }}</div>
+          <div class="col-12 col-md-2"><strong>Mode:</strong> {{ mode }}</div>
+          <div class="col-12 col-md-2"><strong>Time:</strong> {{ ts }}</div>
+          <div class="col-12"><strong>Source path:</strong>
+            {% if used_vector %}<span class="badge text-bg-info">Vector Store</span>{% else %}<span class="badge text-bg-secondary">Attached file_ids</span>{% endif %}
+          </div>
+          {% if used_files and not used_vector %}
+            <div class="col-12"><code>{{ used_files|join(", ") }}</code></div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if parsed %}
+  <div class="col-12">
+    <div class="card shadow-sm">
+      <div class="card-header"><h6 class="m-0">Parsed JSON (pretty)</h6></div>
+      <div class="card-body">
+        <pre class="small m-0">{{ parsed | tojson(indent=2) }}</pre>
+      </div>
+    </div>
+  </div>
+
+  {% if parsed.questions %}
+  <div class="col-12">
+    <div class="card shadow-sm">
+      <div class="card-header"><h6 class="m-0">Questions (Readable)</h6></div>
+      <div class="card-body">
+        <ol class="m-0">
+          {% for q in parsed.questions %}
+          <li class="mb-3">
+            <div class="fw-semibold">{{ q.question }}</div>
+            {% if q.type == 'true_false' %}
+              <div class="text-secondary">Type: T/F — Answer: <span class="badge text-bg-primary">{{ q.answer }}</span></div>
+            {% else %}
+              <div class="text-secondary">Type: MCQ</div>
+              {% if q.options %}
+                <ul class="mb-1">
+                  {% for opt in q.options %}
+                    <li>{{ opt }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+              <div>Answer: <span class="badge text-bg-primary">{{ q.answer }}</span></div>
+            {% endif %}
+            <div class="mt-1"><em>Why:</em> {{ q.explanation }}</div>
+            {% if q.sources %}
+              <div class="small text-secondary">Sources: {{ q.sources|join("; ") }}</div>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  {% endif %}
+
+  <div class="col-12">
+    <div class="card shadow-sm">
+      <div class="card-header"><h6 class="m-0">Raw Model Output</h6></div>
+      <div class="card-body">
+        <pre class="small m-0">{{ raw }}</pre>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,843 @@
+<html>
+
+<!--=======================================================================-->
+
+<head>
+  <title>Introduction to Logic - Chapter 9</title>
+  <style type="text/css">
+    @media print {table {page-break-inside:avoid}}
+  </style>
+</head>
+
+<!--=======================================================================-->
+
+<body style='background-color:#990000'>
+  <center>
+    <table width='720' cellpadding='40' bgcolor='#ffffff'>
+      <tr>
+        <td>
+
+<!--=======================================================================-->
+
+  <center>
+    <table width='100%' cellspacing='0' cellpadding='0'>
+      <tr><td><br/></td></tr>
+      <tr>
+        <td height='40' align='center'>
+          <span style='font-size:18pt; text-align:center'>C H A P T E R&nbsp;&nbsp;9</span>
+        </td>
+      </tr>
+    </table>
+    <table width='100%' height='60' cellspacing='1' cellpadding='0' bgcolor='#dddddd' border='1'>
+      <tr>
+        <td  height='30' align='center'>
+          <span style='font-size:28pt;text-align:center'>Model Checking</span>
+        </td>
+      </tr>
+    </table>
+    <br/>
+  </center>
+<!--=======================================================================-->
+
+<a name='section_09_01'/>
+<h3>9.1 Introduction</h3><p>In Relational Logic, it is possible to analyze the properties of sentences in much the same way as in Propositional Logic.  Given a sentence, we can determine its validity, satisfiability, and so forth by looking at possible truth assignments.  And we can confirm logical entailment or logical equivalence of sentences by comparing the truth assignments that satisfy them and those that don't.</p>
+
+<p>The main problem in doing this sort of analysis for Relational Logic is that the number of possibilities is even larger than in Propositional Logic.  For a language with <i>n</i> object constants and <i>m</i> relation constants of arity <i>k</i>, the Herbrand base has <i>m</i>*<i>n</i><sup><i>k</i></sup> elements; and consequently, there are 2<sup><i>m</i>*<i>n</i><sup><i>k</i></sup></sup> possible truth assignments to consider.  If we have 10 objects and 5 relation constants of arity 2, this means 2<sup>500</sup> possibilities.</p>
+
+<p>Fortunately, as with Propositional Logic, there are some shortcuts that allow us to analyze sentences in Relational Logic without examining all of these possibilities.  In this chapter, we start with the truth table method and then look at some of these more efficient <i>relational model checking</i> methods.</p>
+
+<!--=======================================================================-->
+
+<a name='section_09_02'/>
+<h3>9.2 Truth Tables</h3>
+
+<p>As in Propositional Logic, it is in principle possible to build a truth table for any set of sentences in Relational Logic.  This truth table can then be used to determine validity, satisfiability, and so forth or to determine logical entailment and logical equivalence.</p>
+
+<p>As an example, let us assume we have a language with just two object constants <i>a</i> and <i>b</i> and two relation constants <i>p</i> and <i>q</i>.  Now consider the sentences shown below, and assume we want to know whether these sentences logically entail &exist;<i>x</i>.<i>q</i>(<i>x</i>).</p>
+
+<center>
+  <table>
+    <tr><td><i>p</i>(<i>a</i>) &or; <i>p</i>(<i>b</i>)</td></tr>
+    <tr><td>&forall;<i>x</i>.(<i>p</i>(<i>x</i>) &rArr; <i>q</i>(<i>x</i>))</td></tr>
+  </table>
+</center>
+
+<p>A truth table for this problem is shown below.  Each of the first four columns represents one of the elements of the Herbrand base for this language.  The two middle columns represent our premises, and the final column represents the conclusion.</p>
+
+<center>  <table cellpadding='2'cellspacing='0' border='0'>    <tr>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>p</i>(<i>a</i>)</th>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>p</i>(<i>b</i>)</th>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>q</i>(<i>a</i>)</th>
+      <th width='40' style='border:solid 0 #000000;border-bottom-width:2px'><i>q</i>(<i>b</i>)</th>
+      <th width='80' style='border:solid 0 #000000;border-left-width:2px;border-bottom-width:2px'><i>p</i>(<i>a</i>) &or; <i>p</i>(<i>b</i>)</th>
+      <th width='120' style='border:solid 0 #000000;border-bottom-width:2px'>&forall;<i>x</i>.(<i>p</i>(<i>x</i>) &rArr; <i>q</i>(<i>x</i>))</th>
+      <th width='60' style='border:solid 0 #000000;border-left-width:2px;border-bottom-width:2px'>&exist;<i>x</i>.<i>q</i>(<i>x</i>)</th>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>1</td>
+    </tr>    <tr>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center'>0</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+      <td align='center'>1</td>
+      <td align='center' style='border:solid 0 #000000;border-left-width:2px'>0</td>
+    </tr>  </table></center>
+
+<p>Looking at the table, we see that there are 12 truth assignments that make the first premise true and nine that make the second premise true and five that make them both true (rows 1, 5, 6, 9, and 11).  Note that every truth assignment that makes both premises true also makes the conclusion true.  Hence, the premises logically entail the conclusion.</p>
+
+<!-- iterative construction of table may save time in some cases. --><!--=======================================================================-->
+<a name='section_09_03'/>
+<h3>9.3 Boolean Models</h3>
+
+<p>A truth table is a good way of explicitly representing multiple models for a set of sentences.  In some cases, there is just one model; and in that case we can do better.</p>
+
+<p>In this approach, we write out an empty table for each relation and then fill in values based on the constraints of the problem.  For example, for any unit constraint, we can immediately enter the corresponding truth value in the appropriate box.  Given these partial assignments, we then simplify the constraints, possibly leading to new unit constraints.  We continue until there are no more unit constraints.</p>
+
+<p>As an example, consider the Sorority problem introduced in Chapter 1.  We are given the constraints shown below, and we want to know whether Dana likes everyone that Bess likes.  In other words, we want to confirm that, in every model that satisfies these sentences, Dana likes everyone that Bess likes.</p> 
+
+<center>
+  <table id='theory' cellspacing='0' cellpadding='3' border='0' bgcolor='#ffffff'>
+    <tr><td><i>Dana likes Cody.</i></td></tr>    <tr><td><i>Abby does not like Dana.</td></tr>
+    <tr><td><i>Dana does not like Abby.</td></tr>
+    <tr><td><i>Abby likes everyone that Bess likes.</i></td></tr>    <tr><td><i>Bess likes Cody or Dana.</i></td></tr>
+    <tr><td><i>Abby and Dana both dislike Bess.</i></td></tr>
+    <tr><td><i>Cody likes everyone who likes her.</i></td></tr>    <tr><td><i>Nobody likes herself.</i></td></tr>  </table>
+</center>
+
+<p>In this particular case, it turns out that there is just one model that satisfies all of these sentences.  The first step in creating this model is to create an empty table for the <i>likes</i> relation.</p>
+
+<center>
+  <table cellspacing='0' border='1' bgcolor='#ffffff'>
+    <tr height='50' style='background-color:#dddddd'>
+      <th width='50'>&nbsp;</th>
+      <th width='50'>Abby</th>
+      <th width='50'>Bess</th>
+      <th width='50'>Cody</th>
+      <th width='50'>Dana</th>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Abby</th>
+      <td id='aa' align='center' valign='center'>&nbsp;</td>
+      <td id='ab' align='center' valign='center'>&nbsp;</td>
+      <td id='ac' align='center' valign='center'>&nbsp;</td>
+      <td id='ad' align='center' valign='center'>&nbsp;</td>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Bess</th>
+      <td id='ba' align='center' valign='center'>&nbsp;</td>
+      <td id='bb' align='center' valign='center'>&nbsp;</td>
+      <td id='bc' align='center' valign='center'>&nbsp;</td>
+      <td id='bd' align='center' valign='center'>&nbsp;</td>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Cody</th>
+      <td id='ca' align='center' valign='center'>&nbsp;</td>
+      <td id='cb' align='center' valign='center'>&nbsp;</td>
+      <td id='cc' align='center' valign='center'>&nbsp;</td>
+      <td id='cd' align='center' valign='center'>&nbsp;</td>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Dana</th>
+      <td id='da' align='center' valign='center'>&nbsp;</td>
+      <td id='db' align='center' valign='center'>&nbsp;</td>
+      <td id='dc' align='center' valign='center'>&nbsp;</td>
+      <td id='dd' align='center' valign='center'>&nbsp;</td>
+    </tr>
+  </table>
+</center>
+
+<p>The data we are given has three units - the fact that Dana likes Cody and the facts that Abby does not like Dana and Dana does not like Abby.  Using this information we can refine our model by putting a one into the third box in the fourth row and putting zeros in the fourth box of the first row and the first box of the fourth row.</p><center>
+  <table cellspacing='0' border='1' bgcolor='#ffffff'>
+    <tr height='50' style='background-color:#dddddd'>
+      <th width='50'>&nbsp;</th>
+      <th width='50'>Abby</th>
+      <th width='50'>Bess</th>
+      <th width='50'>Cody</th>
+      <th width='50'>Dana</th>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Abby</th>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</th>
+      <th style='font-family:helvetica'>&nbsp;</th>
+      <th style='font-family:helvetica'>0</th>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Bess</th>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</td>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Cody</th>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</td>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Dana</th>
+      <th style='font-family:helvetica'>0</td>
+      <th style='font-family:helvetica'>&nbsp;</th>
+      <th style='font-family:helvetica'>1</th>
+      <th style='font-family:helvetica'>&nbsp;</th>
+    </tr>
+  </table>
+</center>
+<p>Now, we know that Abby likes everyone that Bess likes.  If Bess likes Dana, then we could conclude that Abby likes Dana as well.  We already know that Abby does not like Dana, so Bess must not like Dana either.</p><center>
+  <table cellspacing='0' border='1' bgcolor='#ffffff'>
+    <tr height='50' style='background-color:#dddddd'>
+      <th width='50'>&nbsp;</th>
+      <th width='50'>Abby</th>
+      <th width='50'>Bess</th>
+      <th width='50'>Cody</th>
+      <th width='50'>Dana</th>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Abby</th>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</th>
+      <th style='font-family:helvetica'>&nbsp;</th>
+      <th style='font-family:helvetica'>0</th>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Bess</th>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>0</td>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Cody</th>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</td>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Dana</th>
+      <th style='font-family:helvetica'>0</td>
+      <th style='font-family:helvetica'>&nbsp;</th>
+      <th style='font-family:helvetica'>1</th>
+      <th style='font-family:helvetica'>&nbsp;</th>
+    </tr>
+  </table>
+</center>
+<p>At the same time, we know that Bess likes Cody or Dana.  Since Bess does not like Dana, she must like Cody.  Once again using the fact that Abby likes everyone whom Bess likes, we know that Abby also likes Cody.</p><center>
+  <table cellspacing='0' border='1' bgcolor='#ffffff'>
+    <tr height='50' style='background-color:#dddddd'>
+      <th width='50'>&nbsp;</th>
+      <th width='50'>Abby</th>
+      <th width='50'>Bess</th>
+      <th width='50'>Cody</th>
+      <th width='50'>Dana</th>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Abby</th>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</th>
+      <th style='font-family:helvetica'>1</th>
+      <th style='font-family:helvetica'>0</th>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Bess</th>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>1</td>
+      <th style='font-family:helvetica'>0</td>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Cody</th>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</td>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Dana</th>
+      <th style='font-family:helvetica'>0</td>
+      <th style='font-family:helvetica'>&nbsp;</th>
+      <th style='font-family:helvetica'>1</th>
+      <th style='font-family:helvetica'>&nbsp;</th>
+    </tr>
+  </table>
+</center>
+<p>Abby and Dana both dislike Bess.  Using this fact we can add 0s to the first and last cells of the second column.</p><center>
+  <table cellspacing='0' border='1' bgcolor='#ffffff'>
+    <tr height='50' style='background-color:#dddddd'>
+      <th width='50'>&nbsp;</th>
+      <th width='50'>Abby</th>
+      <th width='50'>Bess</th>
+      <th width='50'>Cody</th>
+      <th width='50'>Dana</th>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Abby</th>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>0</th>
+      <th style='font-family:helvetica'>1</th>
+      <th style='font-family:helvetica'>0</th>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Bess</th>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>1</td>
+      <th style='font-family:helvetica'>0</td>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Cody</th>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</td>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Dana</th>
+      <th style='font-family:helvetica'>0</td>
+      <th style='font-family:helvetica'>0</th>
+      <th style='font-family:helvetica'>1</th>
+      <th style='font-family:helvetica'>&nbsp;</th>
+    </tr>
+  </table>
+</center>
+<p>On the other hand, Cody likes everyone who likes her.  This allows us to put a 1 in every column of the third row where there is a 1 in the corresponding rows of the third column.</p><center>
+  <table cellspacing='0' border='1' bgcolor='#ffffff'>
+    <tr height='50' style='background-color:#dddddd'>
+      <th width='50'>&nbsp;</th>
+      <th width='50'>Abby</th>
+      <th width='50'>Bess</th>
+      <th width='50'>Cody</th>
+      <th width='50'>Dana</th>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Abby</th>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>0</th>
+      <th style='font-family:helvetica'>1</th>
+      <th style='font-family:helvetica'>0</th>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Bess</th>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>1</td>
+      <th style='font-family:helvetica'>0</td>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Cody</th>
+      <th style='font-family:helvetica'>1</td>
+      <th style='font-family:helvetica'>1</td>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>1</td>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Dana</th>
+      <th style='font-family:helvetica'>0</td>
+      <th style='font-family:helvetica'>0</th>
+      <th style='font-family:helvetica'>1</th>
+      <th style='font-family:helvetica'>&nbsp;</th>
+    </tr>
+  </table>
+</center>
+<p>Since nobody likes herself, we can put a 0 in each cell on the diagonal.</p><center>
+  <table cellspacing='0' border='1' bgcolor='#ffffff'>
+    <tr height='50' style='background-color:#dddddd'>
+      <th width='50'>&nbsp;</th>
+      <th width='50'>Abby</th>
+      <th width='50'>Bess</th>
+      <th width='50'>Cody</th>
+      <th width='50'>Dana</th>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Abby</th>
+      <th style='font-family:helvetica'>0</td>
+      <th style='font-family:helvetica'>0</th>
+      <th style='font-family:helvetica'>1</th>
+      <th style='font-family:helvetica'>0</th>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Bess</th>
+      <th style='font-family:helvetica'>&nbsp;</td>
+      <th style='font-family:helvetica'>0</td>
+      <th style='font-family:helvetica'>1</td>
+      <th style='font-family:helvetica'>0</td>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Cody</th>
+      <th style='font-family:helvetica'>1</td>
+      <th style='font-family:helvetica'>1</td>
+      <th style='font-family:helvetica'>0</td>
+      <th style='font-family:helvetica'>1</td>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Dana</th>
+      <th style='font-family:helvetica'>0</td>
+      <th style='font-family:helvetica'>0</th>
+      <th style='font-family:helvetica'>1</th>
+      <th style='font-family:helvetica'>0</th>
+    </tr>
+  </table>
+</center>
+<p>Finally, using the fact that Abby likes everyone that Bess likes, we conclude that Bess does not like Abby.  (If she did then Abby would like herself, and we know that that is false.)</p><center>
+  <table cellspacing='0' border='1' bgcolor='#ffffff'>
+    <tr height='50' style='background-color:#dddddd'>
+      <th width='50'>&nbsp;</th>
+      <th width='50'>Abby</th>
+      <th width='50'>Bess</th>
+      <th width='50'>Cody</th>
+      <th width='50'>Dana</th>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Abby</th>
+      <th style='font-family:helvetica'>0</td>
+      <th style='font-family:helvetica'>0</th>
+      <th style='font-family:helvetica'>1</th>
+      <th style='font-family:helvetica'>0</th>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Bess</th>
+      <th style='font-family:helvetica'>0</td>
+      <th style='font-family:helvetica'>0</th>
+      <th style='font-family:helvetica'>1</th>
+      <th style='font-family:helvetica'>0</th>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Cody</th>
+      <th style='font-family:helvetica'>1</td>
+      <th style='font-family:helvetica'>1</th>
+      <th style='font-family:helvetica'>0</th>
+      <th style='font-family:helvetica'>1</th>
+    </tr>
+    <tr height='50'>
+      <th style='background-color:#dddddd'>Dana</th>
+      <th style='font-family:helvetica'>0</td>
+      <th style='font-family:helvetica'>0</th>
+      <th style='font-family:helvetica'>1</th>
+      <th style='font-family:helvetica'>0</th>
+    </tr>
+  </table>
+</center>
+
+<p>At this point, we have a complete model, and we can check our conclusion to see that this model satisfies the desired conclusion.  In this case, it is easy to see that Dana indeed does like everyone that Bess likes.</p>
+
+<p>We motivated this method by talking about cases where the given sentences have a unique model, as in this case.  However, the method can also be of value even when there are multiple possible models.  For example, if we had left out the belief that Cody likes everyone who likes her, we would still have eight models (corresponding to the eight possible combinations of feelings Cody has for Abby, Bess, and Dana).  Yet, even with this ambiguity, it would be possible to determine whether Dana likes everyone Bess likes using just the portion of the table already filled in.</p>
+<!--=======================================================================-->
+
+<a name='section_09_04'/>
+<h3>9.4 Non-Boolean Models</h3>
+
+<p>A model in Relational Logic is an assignment of truth values to the ground atoms of our language.  We treat each ground atom in our language as a variable and assign it a single truth value (1 or 0).  In general, this is a good way to proceed.  However, we can sometimes do better.</p>
+
+<p>Consider, for example, a theory with four object constants and two unary relation constants.  In this case, there would be eight elements in the Herbrand base and 2<sup>8</sup> (256) possible truth assignments.  Now, suppose we had the constraint that each relation is true of one and only one object.  Most of these assignments would not satisfy the single value constraint and thus considering them is wasteful.</p>
+
+<p>Luckily, in cases like this, there is a representation for truth assignments that allows us to eliminate such possibilities and thereby save work.  Rather than treating each <i>ground atom</i> as a separate variable with its own Boolean value, we can think of each <i>relation</i> as a variable with 4 possible values.  In order to analyze sentences in such a theory, we would need to consider only 4<sup>2</sup> (16) possibilities.</p>
+
+<p>Even if we search the entire space of assignments, this a significant saving over the pure truth table method.  Moreover, we can combine this representation with the techniques described earlier to find assignments for these non-Boolean variables in an even more efficient manner.</p>
+
+<p>The game of Sukoshi illustrates this technique and its benefits.  (Sukoshi is similar to Sudoku, but it is smaller and simpler.)  A typical Sukoshi puzzle is played on a 4x4 board.  In a typical instance of Sukoshi, several of the squares are already filled, as in the example below.  The goal of the game is to place the numerals 1 through 4 in the remaining squares of the board in such a way that no numeral is repeated in any row or column.</p>
+
+<center>
+  <table cellspacing='0' cellpadding=0' border='1' style='font-family:helvetica'>
+    <tr height='30'><th width='30'>&nbsp;</th><th width='30'>4</th><th width='30'>&nbsp;</th><th width='30'>1</th></tr>
+    <tr height='30'><th width='30'>2</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th></tr>
+    <tr height='30'><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>3</th></tr>
+    <tr height='30'><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>4</th><th width='30'>&nbsp;</th></tr>
+  </table>
+</center>
+
+<p>We can formalize the rules of this puzzle in the language of Logic.  Once we have done that, we can use the techniques described here to find a solution.</p>
+
+<p>In our formalization, we use the expression <i>cell</i>(1,2,3) to express the fact that the cell in the first row and the second column contains the numeral 3.  For example, we can describe the initial board shown above with the following sentences.</p>
+
+<center>
+  <table>
+    <tr><td><i>cell</i>(1,2,4)</td></tr>
+    <tr><td><i>cell</i>(1,4,1)</td></tr>
+    <tr><td><i>cell</i>(2,1,2)</td></tr>
+    <tr><td><i>cell</i>(3,4,3)</td></tr>
+    <tr><td><i>cell</i>(4,3,4)</td></tr>
+  </table>
+</center>
+
+<p>We use the expression <i>same</i>(<i>x</i>,<i>y</i>) to say that <i>x</i> is the same as <i>y</i>.  We can axiomatize <i>same</i> by simply stating when it is true and where it is false.  An abbreviated axiomatization is shown below.</p>
+
+<center>
+  <table>
+    <tr>
+      <td width='100' align='right'><i>same</i>(1,1)</td>
+      <td width='100' align='right'>&not;<i>same</i>(2,1)</td>
+      <td width='100' align='right'>&not;<i>same</i>(3,1)</td>
+      <td width='100' align='right'>&not;<i>same</i>(4,1)</td>
+    </tr>
+    <tr>
+      <td width='100' align='right'>&not;<i>same</i>(1,2)</td>
+      <td width='100' align='right'><i>same</i>(2,2)</td>
+      <td width='100' align='right'>&not;<i>same</i>(3,2)</td>
+      <td width='100' align='right'>&not;<i>same</i>(4,2)</td>
+    </tr>
+    <tr>
+      <td width='100' align='right'>&not;<i>same</i>(1,3)</td>
+      <td width='100' align='right'>&not;<i>same</i>(2,3)</td>
+      <td width='100' align='right'><i>same</i>(3,3)</td>
+      <td width='100' align='right'>&not;<i>same</i>(4,3)</td>
+    </tr>
+    <tr>
+      <td width='100' align='right'>&not;<i>same</i>(1,4)</td>
+      <td width='100' align='right'>&not;<i>same</i>(2,4)</td>
+      <td width='100' align='right'>&not;<i>same</i>(3,4)</td>
+      <td width='100' align='right'><i>same</i>(4,4)</td>
+    </tr>
+  </table>
+</center>
+
+<p>Using this vocabulary, we can write the rules defining Sukoshi as shown below.  The first sentence expresses the constraint that two cells in the same row cannot contain the same value.  The second sentence expresses the constraint that two cells in that same column cannot contain the same value.  The third constraint expresses the fact that every cell must contain at least one value.</p>
+
+<center>
+  <table>
+    <tr><td>&forall;<i>x</i>.&forall;<i>y</i>.&forall;<i>z</i>.&forall;<i>w</i>.(<i>cell</i>(<i>x</i>,<i>y</i>,<i>w</i>) &and; <i>cell</i>(<i>x</i>,<i>z</i>,<i>w</i>) &rArr; <i>same</i>(<i>y</i>,<i>z</i>))</td></tr>
+    <tr><td>&forall;<i>x</i>.&forall;<i>y</i>.&forall;<i>z</i>.&forall;<i>w</i>.(<i>cell</i>(<i>x</i>,<i>z</i>,<i>w</i>) &and; <i>cell</i>(<i>y</i>,<i>z</i>,<i>w</i>) &rArr; <i>same</i>(<i>x</i>,<i>y</i>))</td></tr>
+    <tr><td>&forall;<i>x</i>.&forall;<i>y</i>.&exist;<i>w</i>.<i>cell</i>(<i>x</i>,<i>y</i>,<i>w</i>)</td></tr>
+  </table>
+</center>
+
+<p>As a first step in solving this problem, we start by focussing on the fourth column, since two of the cells in that column are already filled.  We know that there must be a 4 in one of the cells.  It cannot be the first, since that cell contains a 1, and it cannot be the third since that cell contains a 3.  It also cannot be the fourth, since there is already a 4 in the third cell of the fourth row.  By process of elimination, the 4 must go in the fourth cell of the second row, leading to the board shown below.</p>
+
+<center>
+  <table cellspacing='0' cellpadding=0' border='1' style='font-family:helvetica'>
+    <tr height='30'><th width='30'>&nbsp;</th><th width='30'>4</th><th width='30'>&nbsp;</th><th width='30'>1</th></tr>
+    <tr height='30'><th width='30'>2</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>4</th></tr>
+    <tr height='30'><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>3</th></tr>
+    <tr height='30'><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>4</th><th width='30'>&nbsp;</th></tr>
+  </table>
+</center>
+
+<p>At this point, there is a four in every row and every column except for the first column in the third row.  So, we can safely place a four in that cell.</p>
+
+<center>
+  <table cellspacing='0' cellpadding=0' border='1' style='font-family:helvetica'>
+    <tr height='30'><th width='30'>&nbsp;</th><th width='30'>4</th><th width='30'>&nbsp;</th><th width='30'>1</th></tr>
+    <tr height='30'><th width='30'>2</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>4</th></tr>
+    <tr height='30'><th width='30'>4</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>3</th></tr>
+    <tr height='30'><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>4</th><th width='30'>&nbsp;</th></tr>
+  </table>
+</center>
+
+<p>Since there is just one empty cell in the fourth column, we know it must be filled with the single remaining value, viz. 2.  After adding this value, we have the following board.</p>
+
+<center>
+  <table cellspacing='0' cellpadding=0' border='1' style='font-family:helvetica'>
+    <tr height='30'><th width='30'>&nbsp;</th><th width='30'>4</th><th width='30'>&nbsp;</th><th width='30'>1</th></tr>
+    <tr height='30'><th width='30'>2</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>4</th></tr>
+    <tr height='30'><th width='30'>4</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>3</th></tr>
+    <tr height='30'><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>4</th><th width='30'>2</th></tr>
+  </table>
+</center>
+
+<p>Now, let's turn our attention to the first column.  We know that there must be a 1 in one of the cells.  It cannot be the first, since there is already a 1 in that row, and it cannot be the second or third since those cell already contain values.  Consequently, the 1 must go in the first cell of the fourth row.</p>
+
+<center>
+  <table cellspacing='0' cellpadding=0' border='1' style='font-family:helvetica'>
+    <tr height='30'><th width='30'>&nbsp;</th><th width='30'>4</th><th width='30'>&nbsp;</th><th width='30'>1</th></tr>
+    <tr height='30'><th width='30'>2</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>4</th></tr>
+    <tr height='30'><th width='30'>4</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>3</th></tr>
+    <tr height='30'><th width='30'>1</th><th width='30'>&nbsp;</th><th width='30'>4</th><th width='30'>2</th></tr>
+  </table>
+</center>
+
+<p>Once again, we have a column with all but one cell filled.  Column 1 has a 2 in the second cell, a 4 in the third, and a 1 in the fourth.  So, we can place a 3 in the first cell of that column.</p>
+
+<center>
+  <table cellspacing='0' cellpadding=0' border='1' style='font-family:helvetica'>
+    <tr height='30'><th width='30'>3</th><th width='30'>4</th><th width='30'>&nbsp;</th><th width='30'>1</th></tr>
+    <tr height='30'><th width='30'>2</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>4</th></tr>
+    <tr height='30'><th width='30'>4</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>3</th></tr>
+    <tr height='30'><th width='30'>1</th><th width='30'>&nbsp;</th><th width='30'>4</th><th width='30'>2</th></tr>
+  </table>
+</center>
+
+<p>At this point, we can fill in the single empty cell in the first row, leading to the following board.</p>
+
+<center>
+  <table cellspacing='0' cellpadding=0' border='1' style='font-family:helvetica'>
+    <tr height='30'><th width='30'>3</th><th width='30'>4</th><th width='30'>2</th><th width='30'>1</th></tr>
+    <tr height='30'><th width='30'>2</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>4</th></tr>
+    <tr height='30'><th width='30'>4</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>3</th></tr>
+    <tr height='30'><th width='30'>1</th><th width='30'>&nbsp;</th><th width='30'>4</th><th width='30'>2</th></tr>
+  </table>
+</center>
+
+<p>And we can fill in the single empty cell in the fourth row as well.</p>
+
+<center>
+  <table cellspacing='0' cellpadding=0' border='1' style='font-family:helvetica'>
+    <tr height='30'><th width='30'>3</th><th width='30'>4</th><th width='30'>2</th><th width='30'>1</th></tr>
+    <tr height='30'><th width='30'>2</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>4</th></tr>
+    <tr height='30'><th width='30'>4</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>3</th></tr>
+    <tr height='30'><th width='30'>1</th><th width='30'>3</th><th width='30'>4</th><th width='30'>2</th></tr>
+  </table>
+</center>
+
+<p>Now, let's consider the second column.  We cannot put a 2 in the second cell, since there is already a 2 in that row.  Since the first and last cells are already full, the only option is to put the 2 into the third cell.</p>
+
+<center>
+  <table cellspacing='0' cellpadding=0' border='1' style='font-family:helvetica'>
+    <tr height='30'><th width='30'>3</th><th width='30'>4</th><th width='30'>2</th><th width='30'>1</th></tr>
+    <tr height='30'><th width='30'>2</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>4</th></tr>
+    <tr height='30'><th width='30'>4</th><th width='30'>2</th><th width='30'>&nbsp;</th><th width='30'>3</th></tr>
+    <tr height='30'><th width='30'>1</th><th width='30'>3</th><th width='30'>4</th><th width='30'>2</th></tr>
+  </table>
+</center>
+
+<p>Finishing off the third row leads to the board below.</p>
+
+<center>
+  <table cellspacing='0' cellpadding=0' border='1' style='font-family:helvetica'>
+    <tr height='30'><th width='30'>3</th><th width='30'>4</th><th width='30'>2</th><th width='30'>1</th></tr>
+    <tr height='30'><th width='30'>2</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>4</th></tr>
+    <tr height='30'><th width='30'>4</th><th width='30'>2</th><th width='30'>1</th><th width='30'>3</th></tr>
+    <tr height='30'><th width='30'>1</th><th width='30'>3</th><th width='30'>4</th><th width='30'>2</th></tr>
+  </table>
+</center>
+
+<p>Finishing off the third column leads to the following board.</p>
+
+<center>
+  <table cellspacing='0' cellpadding=0' border='1' style='font-family:helvetica'>
+    <tr height='30'><th width='30'>3</th><th width='30'>4</th><th width='30'>2</th><th width='30'>1</th></tr>
+    <tr height='30'><th width='30'>2</th><th width='30'>&nbsp;</th><th width='30'>3</th><th width='30'>4</th></tr>
+    <tr height='30'><th width='30'>4</th><th width='30'>2</th><th width='30'>1</th><th width='30'>3</th></tr>
+    <tr height='30'><th width='30'>1</th><th width='30'>3</th><th width='30'>4</th><th width='30'>2</th></tr>
+  </table>
+</center>
+
+<p>Finally, we can place a 1 in the second cell of the second row.  And, with that, the board is full.  We have a distinct numeral in every row and every column, as required by the rules.</p>
+
+<center>
+  <table cellspacing='0' cellpadding=0' border='1' style='font-family:helvetica'>
+    <tr height='30'><th width='30'>3</th><th width='30'>4</th><th width='30'>2</th><th width='30'>1</th></tr>
+    <tr height='30'><th width='30'>2</th><th width='30'>1</th><th width='30'>3</th><th width='30'>4</th></tr>
+    <tr height='30'><th width='30'>4</th><th width='30'>2</th><th width='30'>1</th><th width='30'>3</th></tr>
+    <tr height='30'><th width='30'>1</th><th width='30'>3</th><th width='30'>4</th><th width='30'>2</th></tr>
+  </table>
+</center>
+
+<p>Given the initial assignment in this case, it is fairly easy to find a complete assignment that satisfies the Sukoshi constraints.  For other initial assignments, solving the problem is more difficult.  However, the techniques described here still work to cut down on the amount of work necessary.  In fact, virtually all Sukoshi puzzles can be solved using these techniques without any form of trial and error.</p>
+
+<!--=======================================================================-->
+
+<h3>Exercises</h3>
+<p><a href='../exercises/exercise_09_01.html' style='color:#6666ff;cursor:pointer;text-decoration:none'>Exercise 9.1:</a> Ruby Red, Willa White, and Betty Blue meet for lunch. One is wearing a red skirt; one is wearing a white skirt; and one is wearing a blue skirt. No one is wearing more than one color, and no two are wearing the same color. Betty Blue tells one of her companions, "Did you notice we are all wearing skirts with different colors from our names?"; and the other woman, who is wearing a white skirt, says, "Wow, that's right!" Use the Boolean model technique to figure out who is wearing what color skirt.</p>
+
+
+<p><a href='../exercises/exercise_09_02.html' style='color:#6666ff;cursor:pointer;text-decoration:none'>Exercise 9.2:</a> Amy, Bob, Coe, and Dan are traveling to different places.  One goes by train, one by car, one by plane, and one by ship. Amy hates flying.  Bob rented his vehicle.  Coe tends to get seasick.  And Dan loves trains.  Use the Boolean models method to figure out which person, used which mode of transportation.</p>
+
+<p><a href='../exercises/exercise_09_03.html' style='color:#6666ff;cursor:pointer;text-decoration:none'>Exercise 9.3:</a> Sudoku is a puzzle consisting of a 9x9 board divided into nine 3x3 subboards.  In a typical puzzle, several of the squares are already filled, as in the example shown below.  The goal of the puzzle is to place the numerals 1 through 9 into the remaining squares of the board in such a way that no numeral is repeated in any row or column or 3x3 subboard.</p>
+
+<center>
+  <table cellspacing='0' border='1' style='font-family:helvetica'><tr><td>
+    <table cellspacing='0' border='0'>
+    <tr>
+      <td>
+        <table cellspacing='0' border='1'>
+          <tr height='30'><th width='30'>5</th><th width='30'>8</th><th width='30'>6</th></tr>
+          <tr height='30'><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th></tr>
+          <tr height='30'><th width='30'>2</th><th width='30'>4</th><th width='30'>&nbsp;</th></tr>
+        </table>
+      </td>
+      <td>
+        <table cellspacing='0' border='1'>
+          <tr height='30'><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th></tr>
+          <tr height='30'><th width='30'>&nbsp;</th><th width='30'>5</th><th width='30'>2</th></tr>
+          <tr height='30'><th width='30'>8</th><th width='30'>1</th><th width='30'>&nbsp;</th></tr>
+        </table>
+      </td>
+      <td>
+        <table cellspacing='0' border='1'>
+          <tr height='30'><th width='30'>&nbsp;</th><th width='30'>1</th><th width='30'>2</th></tr>
+          <tr height='30'><th width='30'>8</th><th width='30'>6</th><th width='30'>&nbsp;</th></tr>
+          <tr height='30'><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>3</th></tr>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <table cellspacing='0' border='1'>
+          <tr height='30'><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th></tr>
+          <tr height='30'><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th></tr>
+          <tr height='30'><th width='30'>4</th><th width='30'>&nbsp;</th><th width='30'>5</th></tr>
+        </table>
+      </td>
+      <td>
+        <table cellspacing='0' border='1'>
+          <tr height='30'><th width='30'>5</th><th width='30'>&nbsp;</th><th width='30'>3</th></tr>
+          <tr height='30'><th width='30'>&nbsp;</th><th width='30'>8</th><th width='30'>1</th></tr>
+          <tr height='30'><th width='30'>6</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th></tr>
+        </table>
+      </td>
+      <td>
+        <table cellspacing='0' border='1'>
+          <tr height='30'><th width='30'>&nbsp;</th><th width='30'>9</th><th width='30'>&nbsp;</th></tr>
+          <tr height='30'><th width='30'> 2</th><th width='30'>4</th><th width='30'>&nbsp;</th></tr>
+          <tr height='30'><th width='30'>7</th><th width='30'>3</th><th width='30'>8</th></tr>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <table cellspacing='0' border='1'>
+          <tr height='30'><th width='30'>&nbsp;</th><th width='30'>5</th><th width='30'>&nbsp;</th></tr>
+          <tr height='30'><th width='30'>7</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th></tr>
+          <tr height='30'><th width='30'>3</th><th width='30'>6</th><th width='30'>&nbsp;</th></tr>
+        </table>
+      </td>
+      <td>
+        <table cellspacing='0' border='1'>
+          <tr height='30'><th width='30'>2</th><th width='30'>3</th><th width='30'>&nbsp;</th></tr>
+          <tr height='30'><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>8</th></tr>
+          <tr height='30'><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>5</th></tr>
+        </table>
+      </td>
+      <td>
+        <table cellspacing='0' border='1'>
+          <tr height='30'><th width='30'>&nbsp;</th><th width='30'>8</th><th width='30'>1</th></tr>
+          <tr height='30'><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th></tr>
+          <tr height='30'><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th><th width='30'>&nbsp;</th></tr>
+        </table>
+      </td>
+    </tr>
+    </table>
+  </td></tr></table>
+</center>
+
+<P>Use the techniques described in the Chapter to solve this puzzle.</p>
+
+<!--=======================================================================-->
+
+        </td>
+      </tr>
+    </table>
+  </center>
+</body>
+
+</html>

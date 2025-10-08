@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Login · Logic Quiz Generator{% endblock %}
+
+{% block content %}
+<section class="d-flex align-items-center justify-content-center" style="min-height: 80vh;">
+  <div class="w-100" style="max-width: 440px;">
+    <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+      <div class="card-header bg-transparent border-0 text-center pt-4">
+        <h4 class="mb-1">Welcome back</h4>
+        <p class="text-secondary mb-0 small">Sign in to generate and solve quizzes</p>
+      </div>
+
+      <div class="card-body p-4">
+        <form method="post" novalidate>
+          <!-- username -->
+          <div class="form-floating mb-3">
+            <input name="username" id="username" class="form-control" placeholder="Username" required>
+            <label for="username">Username</label>
+            <div class="invalid-feedback">Please enter your username.</div>
+          </div>
+
+          <!-- password + toggle -->
+          <div class="form-floating mb-2 position-relative">
+            <input type="password" name="password" id="password" class="form-control" placeholder="Password" required>
+            <label for="password">Password</label>
+            <button type="button" class="btn btn-sm btn-outline-accent position-absolute top-50 translate-middle-y end-0 me-2"
+                    id="togglePw" tabindex="-1" aria-label="Show password">
+              Show
+            </button>
+            <div class="invalid-feedback">Please enter your password.</div>
+          </div>
+
+          <!-- extras -->
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" value="1" id="remember">
+              <label class="form-check-label small" for="remember">
+                Remember me
+              </label>
+            </div>
+            <a href="#" class="small text-decoration-none">Forgot password?</a>
+          </div>
+
+          <button class="btn btn-accent w-100 py-2">Sign In</button>
+        </form>
+
+        <hr class="my-4">
+        <p class="text-center small mb-0">
+          New here?
+          <a href="{{ url_for('register') }}">Create an account</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Client-side validation + password toggle
+  document.addEventListener("DOMContentLoaded", function () {
+    const form = document.querySelector("form");
+    const toggle = document.getElementById("togglePw");
+    const pw = document.getElementById("password");
+
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        if (!form.checkValidity()) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        form.classList.add("was-validated");
+      }, false);
+    }
+
+    if (toggle && pw) {
+      toggle.addEventListener("click", function () {
+        const showing = pw.type === "text";
+        pw.type = showing ? "password" : "text";
+        toggle.textContent = showing ? "Show" : "Hide";
+        toggle.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+      });
+    }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Attempt #{{ attempt.id }} · Quiz #{{ attempt.quiz_id }}{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h4 class="m-0">Attempt #{{ attempt.id }} · Quiz #{{ attempt.quiz_id }}</h4>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-accent btn-sm" href="{{ url_for('quiz_attempts', quiz_id=attempt.quiz_id) }}">Back to Attempts</a>
+    <a class="btn btn-accent btn-sm" href="{{ url_for('solve_quiz', quiz_id=attempt.quiz_id) }}">Try Again</a>
+  </div>
+</div>
+
+<!-- Summary -->
+<div class="card border-0 rounded-4 shadow-sm mb-4">
+  <div class="card-body">
+    <div class="row g-3 align-items-center">
+      <div class="col-12 col-md-4">
+        <div class="tiny-muted mb-1">Submitted</div>
+        <div class="fw-semibold">{{ attempt.created_at }}</div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="tiny-muted mb-1">Score</div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="mini-meter" style="width: 160px" title="{{ attempt.score }}/{{ attempt.total }}">
+            <div class="mini-fill" style="width: {{ (100 * attempt.score // attempt.total) if attempt.total else 0 }}%"></div>
+          </div>
+          <div class="fw-semibold">{{ attempt.score }}/{{ attempt.total }}</div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="tiny-muted mb-1">Accuracy</div>
+        <div class="fw-semibold">
+          {% set pct = (100 * attempt.score // attempt.total) if attempt.total else 0 %}
+          {{ pct }}%
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Results -->
+<div class="card border-0 rounded-4 shadow-sm">
+  <div class="card-body p-0">
+    {% for r in results %}
+    <div class="question-row p-3 p-md-4 border-bottom">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <div class="tiny-muted">Question {{ loop.index }}{% if r.type %} · {{ r.type|replace('_',' ') }}{% endif %}</div>
+        <span class="badge rounded-pill {{ 'text-bg-success-subtle' if r.correct else 'text-bg-danger-subtle' }}">
+          {{ 'Correct' if r.correct else 'Incorrect' }}
+        </span>
+      </div>
+
+      <div class="fw-semibold mb-2">{{ r.question }}</div>
+
+      {% if r.options and r.options|length %}
+        <!-- Options with highlighting -->
+        <div class="options-wrap">
+          <ul class="list-unstyled m-0">
+            {% for opt in r.options %}
+            {% set is_correct = (opt == r.answer) %}
+            {% set is_user    = (opt == (r.user_answer or "")) %}
+            <li class="option-chip mb-2
+                       {% if is_correct %} option-correct{% endif %}
+                       {% if is_user and not is_correct %} option-user{% endif %}">
+              <div class="d-flex align-items-center justify-content-between">
+                <div class="me-3">{{ opt }}</div>
+                <div class="tiny-muted">
+                  {% if is_correct %}<span class="badge rounded-pill text-bg-success-subtle">Answer</span>{% endif %}
+                  {% if is_user and not is_correct %}<span class="badge rounded-pill text-bg-danger-subtle">Your choice</span>{% endif %}
+                  {% if is_user and is_correct %}<span class="badge rounded-pill text-bg-success-subtle">You chose</span>{% endif %}
+                </div>
+              </div>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% else %}
+        <!-- Non-MCQ (e.g., True/False or no options) -->
+        <div class="row g-2 small mb-2">
+          <div class="col-12 col-md-6">
+            <span class="text-secondary">Your answer:</span>
+            <span class="fw-semibold">{{ r.user_answer or "—" }}</span>
+          </div>
+          <div class="col-12 col-md-6">
+            <span class="text-secondary">Correct:</span>
+            <span class="fw-semibold">{{ r.answer }}</span>
+          </div>
+        </div>
+      {% endif %}
+
+      {% if r.explanation %}
+      <div class="mt-2">
+        <div class="tiny-muted mb-1">Explanation</div>
+        <div>{{ r.explanation }}</div>
+      </div>
+      {% endif %}
+    </div>
+    {% else %}
+    <div class="p-4 text-center text-secondary">
+      No result details available.
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,478 @@
+/* --- Accent utilities --- */
+:root{
+  --accent-color: #6f42c1; /* violet accent */
+  --accent-hover: #59359a;
+  --accent-contrast: #fff;
+}
+
+/* Progress + chip bg helper */
+.bg-accent { background-color: var(--accent-color) !important; color: var(--accent-contrast) !important; }
+
+/* --- Buttons --- */
+.btn-accent{
+  background-color: var(--accent-color);
+  color: var(--accent-contrast);
+  border: none;
+  transition: background-color .2s ease, box-shadow .2s ease, transform .02s ease-in;
+}
+.btn-accent:hover{ background-color: var(--accent-hover); color: var(--accent-contrast); }
+.btn-accent:active{ transform: translateY(1px); }
+.btn-accent:disabled{ opacity:.6; cursor:not-allowed; }
+
+.btn-outline-accent{
+  color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+  background: transparent;
+  transition: background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.btn-outline-accent:hover{
+  background: var(--accent-color);
+  color: var(--accent-contrast);
+}
+
+/* Focus rings (keyboard accessibility) */
+.btn-accent:focus-visible,
+.btn-outline-accent:focus-visible,
+.form-control:focus,
+.form-select:focus {
+  outline: none;
+  box-shadow: 0 0 0 .2rem rgba(111, 66, 193, .35);
+  border-color: var(--accent-color);
+}
+
+/* --- Forms (floating labels look nicer rounded) --- */
+.form-control, .form-select{ border-radius: 12px; }
+.form-floating > label{ color: rgba(255,255,255,.65); }
+
+/* --- Progress bar styled to accent --- */
+.progress{ background-color: rgba(255,255,255,.07); border-radius: 999px; }
+.progress-bar{ background-color: var(--accent-color); border-radius: 999px; }
+
+/* --- Cards, code, pre --- */
+.card{ border-radius: 18px; }
+.card-header h6, .card-header h5{ margin:0; }
+
+pre{ white-space: pre-wrap; word-wrap: break-word; }
+code{ background: rgba(255,255,255,.07); padding: .15rem .4rem; border-radius: .35rem; }
+
+/* Reduced motion friendly */
+@media (prefers-reduced-motion: reduce){
+  .btn, .btn-accent, .btn-outline-accent{ transition: none !important; }
+}
+/* ---- Page hero with subtle gradient + ink blot ---- */
+.page-hero {
+  position: relative;
+  padding: 2.25rem 0;
+  background: radial-gradient(1200px 600px at 20% -10%, rgba(111,66,193,.16), transparent 60%),
+              radial-gradient(1000px 600px at 100% 10%, rgba(111,66,193,.10), transparent 60%);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.hero-ink {
+  position:absolute; inset:-40px 0 auto 0; height:160px;
+  background:
+    radial-gradient(400px 120px at 15% 30%, rgba(111,66,193,.18), transparent 60%),
+    radial-gradient(300px 100px at 55% 10%, rgba(111,66,193,.12), transparent 60%);
+  filter: blur(10px);
+  pointer-events:none;
+}
+
+/* ---- Cards ---- */
+.glass-card {
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.06) !important;
+}
+.tips-card {
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+  border: 1px solid rgba(255,255,255,.06) !important;
+}
+
+/* ---- Inputs ---- */
+.fancy-input .input-group-text {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  border-right: 0;
+  font-size: 1.15rem;
+}
+.fancy-input .form-control {
+  border-left: 0;
+}
+.nice-select {
+  border-radius: 12px;
+}
+.form-control, .form-select {
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.03);
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 .2rem rgba(111, 66, 193, .25);
+}
+
+/* ---- Small muted text ---- */
+.small-quiet { color: rgba(255,255,255,.6); font-size: .9rem; }
+.tiny-muted { color: rgba(255,255,255,.6); font-size: .85rem; }
+
+/* ---- Badge ---- */
+.pill-badge {
+  display:inline-block; padding:.5rem .75rem; border-radius: 999px;
+  background: rgba(111,66,193,.18); color: #e9ddff; border: 1px solid rgba(111,66,193,.35);
+}
+
+/* ---- Progress + spinner ---- */
+.progress { background-color: rgba(255,255,255,.08); }
+.progress-bar { background: var(--accent-color); }
+
+.spinner-ink {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 3px solid rgba(255,255,255,.16);
+  border-top-color: var(--accent-color);
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+/* Inputs & selects: slightly larger radius and focus ring in accent */
+.form-control, .form-select {
+  border-radius: 12px;
+}
+.form-control:focus, .form-select:focus {
+  box-shadow: 0 0 0 .2rem rgba(111, 66, 193, .25);
+  border-color: var(--accent-color);
+}
+
+/* Card separators */
+.card-header hr {
+  opacity: .12;
+}
+
+/* Tiny muted helper */
+.tiny-muted {
+  font-size: .875rem;
+  color: var(--bs-secondary-color, #6c757d);
+}
+/* subtle stat meters */
+.mini-meter {
+  height: 8px;
+  background: rgba(111, 66, 193, .15);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.mini-meter .mini-fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent-color);
+  transition: width .35s ease;
+}
+.mini-meter .mini-fill--alt {
+  background: var(--accent-hover);
+}
+
+.tiny-muted {
+  font-size: .85rem;
+  color: var(--bs-secondary-color, #6c757d);
+}
+/* Option chips */
+.option-chip {
+  border: 1px solid var(--bs-border-color);
+  background: var(--bs-body-bg);
+  border-radius: 12px;
+  padding: .75rem .85rem;
+  transition: border-color .2s ease, background-color .2s ease, transform .08s ease;
+}
+.option-chip:hover { transform: translateY(-1px); }
+
+.option-correct {
+  border-color: rgba(25,135,84,.45);
+  background: rgba(25,135,84,.08);
+}
+
+.option-user {
+  border-color: rgba(220,53,69,.45);
+  background: rgba(220,53,69,.08);
+}
+
+/* Question row divider color soften */
+.question-row + .question-row {
+  border-color: var(--bs-border-color);
+}
+/* Clickable option cards */
+.option-card {
+  border: 1px solid var(--bs-border-color);
+  background: var(--bs-body-bg);
+  border-radius: 12px;
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease, transform .06s ease;
+  cursor: pointer;
+}
+.option-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0.25rem 1rem rgba(0,0,0,.08);
+  border-color: rgba(111,66,193,.35); /* accent-ish */
+}
+.option-selected {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 .2rem rgba(111,66,193,.15);
+  background: linear-gradient(0deg, rgba(111,66,193,.07), rgba(111,66,193,.07));
+}
+
+/* Hide native radios but keep accessible via labels */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
+
+/* Question section divider */
+.question-row + .question-row {
+  border-color: var(--bs-border-color);
+}
+
+/* Sticky submit rail (desktop) */
+.submit-rail {
+  position: sticky;
+  bottom: 0;
+  padding: .75rem 1rem;
+  background: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: 12px;
+  box-shadow: 0 .25rem .75rem rgba(0,0,0,.08);
+  z-index: 5;
+}
+/* Visually hide native radios, keep accessible */
+.vh-radio {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  border: 0;
+}
+
+/* T/F segmented toggle */
+.tf-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--bs-border-color);
+  background: var(--bs-body-bg);
+  border-radius: 999px;
+  overflow: hidden;
+  max-width: 420px;
+}
+
+.tf-btn {
+  text-align: center;
+  padding: .75rem 1rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+  font-weight: 500;
+}
+
+/* Hover/active feedback */
+.tf-btn:hover {
+  background: rgba(111,66,193,.08); /* soft accent wash */
+}
+.tf-btn:active {
+  filter: brightness(.96);
+}
+
+/* Selected states (input immediately precedes its label) */
+.vh-radio:checked + .tf-btn {
+  background: var(--accent-color);
+  color: #fff;
+  box-shadow: 0 0 0 .2rem rgba(111,66,193,.18);
+}
+
+/* Keyboard focus ring */
+.vh-radio:focus-visible + .tf-btn {
+  outline: none;
+  box-shadow: 0 0 0 .2rem rgba(111,66,193,.28);
+}
+
+/* Dark/light subtle borders */
+[data-bs-theme="dark"] .tf-toggle { border-color: rgba(255,255,255,.12); }
+[data-bs-theme="light"] .tf-toggle { border-color: rgba(0,0,0,.12); }
+/* Visually hide native radios, keep accessible */
+.vh-radio {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  border: 0;
+}
+
+/* Generic segmented control (2 or 3 columns) */
+.seg-toggle {
+  display: grid;
+  border: 1px solid var(--bs-border-color);
+  background: var(--bs-body-bg);
+  border-radius: 999px;
+  overflow: hidden;
+  max-width: 640px;
+}
+.seg-toggle.seg-2 { grid-template-columns: 1fr 1fr; }
+.seg-toggle.seg-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+.seg-btn {
+  text-align: center;
+  padding: .75rem 1rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+  font-weight: 500;
+}
+.seg-btn:hover { background: rgba(111,66,193,.08); }
+.seg-btn:active { filter: brightness(.96); }
+
+.vh-radio:checked + .seg-btn {
+  background: var(--accent-color);
+  color: #fff;
+  box-shadow: 0 0 0 .2rem rgba(111,66,193,.18);
+}
+.vh-radio:focus-visible + .seg-btn {
+  outline: none;
+  box-shadow: 0 0 0 .2rem rgba(111,66,193,.28);
+}
+
+[data-bs-theme="dark"] .seg-toggle { border-color: rgba(255,255,255,.12); }
+[data-bs-theme="light"] .seg-toggle { border-color: rgba(0,0,0,.12); }
+
+/* Nicer MCQ option cards */
+.fancy-check .form-check-input { cursor: pointer; }
+.fancy-check .form-check-label {
+  cursor: pointer;
+  display: block;
+  padding: .6rem .75rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: .75rem;
+  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.fancy-check .form-check-input:checked + .form-check-label {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 .2rem rgba(111,66,193,.18);
+}
+.fancy-check .form-check-label:hover { background: rgba(111,66,193,.06); }
+/* ---- Score ring ---- */
+.score-ring {
+  position: relative;
+  width: 72px; height: 72px;
+  flex: 0 0 72px;
+}
+.score-svg { width: 72px; height: 72px; transform: rotate(-90deg); }
+.score-bg, .score-fg {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.score-bg { stroke: rgba(127,127,127,.25); }
+.score-fg { stroke: var(--accent-color); transition: stroke-dasharray .5s ease; }
+
+.score-text {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.score-main { font-weight: 600; line-height: 1; }
+.score-sub { font-size: .7rem; color: var(--bs-secondary-color); }
+
+/* ---- Mini meters ---- */
+.mini-meter {
+  height: 10px;
+  background: var(--bs-border-color);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.mini-meter.large { height: 12px; }
+.mini-fill {
+  height: 100%;
+  background: var(--accent-color);
+  width: 0%;
+  transition: width .4s ease;
+}
+.mini-fill--alt {
+  background: color-mix(in oklab, var(--accent-color) 70%, white);
+}
+
+/* ---- Question cards ---- */
+.q-card { padding: .75rem 0; }
+.q-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; margin-bottom: .25rem;
+}
+.q-title { display: flex; align-items: baseline; gap: .5rem; }
+.q-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(111,66,193,.12);
+  color: var(--accent-color);
+  font-weight: 600; font-size: .9rem;
+}
+.q-body { padding-left: 2.25rem; }
+
+/* Chips */
+.ans-chip {
+  display: inline-block;
+  padding: .35rem .6rem;
+  border-radius: .6rem;
+  border: 1px solid var(--bs-border-color);
+  background: var(--bs-body-bg);
+}
+.ans-chip.chip-ok {
+  border-color: rgba(111,66,193,.25);
+  background: rgba(111,66,193,.08);
+  color: var(--accent-color);
+}
+.ans-chip.chip-bad {
+  border-color: rgba(220,53,69,.25);
+  background: rgba(220,53,69,.08);
+  color: #dc3545;
+}
+
+/* Explanation box */
+.exp-box {
+  border: 1px dashed var(--bs-border-color);
+  border-radius: .75rem;
+  padding: .75rem .9rem;
+  background: color-mix(in oklab, var(--bs-body-bg) 92%, var(--accent-color));
+}
+
+/* Light/dark subtle tweaks */
+[data-bs-theme="dark"] .list-group-item { background: transparent; }
+/* Compact solve page spacing */
+.solve-compact .question-row { border-color: var(--bs-border-color); }
+.solve-compact .fw-semibold { font-size: 1rem; }
+
+/* Segmented controls: compact scale */
+.seg-compact { max-width: 520px; }
+.seg-compact .seg-btn {
+  padding: .5rem .75rem;         /* was ~.75rem 1rem */
+  font-size: .95rem;              /* slightly smaller */
+}
+
+/* Fancy MCQ cards: compact */
+.fancy-check--compact .form-check-label {
+  padding: .45rem .6rem;          /* was .6rem .75rem */
+  font-size: .95rem;
+  border-radius: .6rem;
+}
+.fancy-check--compact .form-check-input:checked + .form-check-label {
+  box-shadow: 0 0 0 .16rem rgba(111,66,193,.18);
+}
+
+/* Free text: use small control when in compact form */
+.solve-compact .form-control-sm {
+  padding: .35rem .6rem;
+  font-size: .95rem;
+  border-radius: .5rem;
+}
+
+/* Submit button: smaller presence */
+.solve-compact .btn.btn-accent.btn-sm {
+  padding: .35rem .7rem;
+  font-weight: 600;
+}
+
+/* Slightly reduce list spacing */
+.solve-compact ol > li { margin-bottom: .75rem; padding-bottom: .75rem; }

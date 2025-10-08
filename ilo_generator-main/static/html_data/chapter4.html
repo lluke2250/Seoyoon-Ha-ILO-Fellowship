@@ -1,0 +1,178 @@
+<html>
+
+<!--=======================================================================-->
+
+<head>
+  <title>Introduction to Logic - Chapter 4</title>  <style type="text/css">
+    @media print {table {page-break-inside:avoid}}
+  </style>
+</head>
+
+<!--=======================================================================-->
+
+<body style='background-color:#990000'>
+  <center>
+    <table width='720' cellpadding='40' bgcolor='#ffffff'>
+      <tr>
+        <td>
+
+<!--=======================================================================-->
+
+  <center>
+    <table width='100%' cellspacing='0' cellpadding='0'>
+      <tr><td><br/></td></tr>
+      <tr>
+        <td height='40' align='center'>
+          <span style='font-size:18pt; text-align:center'>C H A P T E R&nbsp;&nbsp;4</span>
+        </td>
+      </tr>
+    </table>
+    <table width='100%' height='60' cellspacing='1' cellpadding='0' bgcolor='#dddddd' border='1'>
+      <tr>
+        <td  height='30' align='center'>
+          <span style='font-size:28pt;text-align:center'>Direct Proofs</span>
+        </td>
+      </tr>
+    </table>
+    <br/>
+  </center>
+
+<!--=======================================================================-->
+<h3>4.1 <a name='section_04_01'>Introduction</a></h3><p>Checking logical entailment with truth tables has the merit of being conceptually simple.  However, it is not always the most practical method.  The number of truth assignments of a language grows exponentially with the number of logical constants.  When the number of logical constants in a propositional language is large, it may be impossible to process its truth table.</p><p>Proof methods provide an alternative way of checking logical entailment that addresses this problem.  In many cases, it is possible to create a proof of a conclusion from a set of premises that is much smaller than the truth table for the language; moreover, it is often possible to find such proofs with less work than is necessary to check the entire truth table.</p>
+
+<p>We begin this lesson by defining some basic concepts - axiom schemas, rules of inference, and direct proofs.  We then look at a couple of proof systems, with emphasis on one particular proof system, viz. the <i>Hilbert system</i>.  After that, we look at the properties of soundness and completeness - the standards by which proof systems are judged.  Finally, we look at hierarchical proofs and some meta-theorems about proofs.</p><!--=======================================================================-->
+<h3>4.2 <a name='section_04_02'>Axiom Schemas</a></h3><p>An <i>axiom schema</i> (or <i>schema</i>) is an expression satisfying the grammatical rules of our language except for the occurrence of <i>metavariables</i> (written here as Greek letters) in place of various subparts of the expression. For example, the following expression is a schema with metavariables &phi; and &psi;.</p><center>&phi; &rArr; (&psi; &rArr; &phi;)</center>
+
+<p>An instance of an axiom schema is the sentence obtained by consistently substituting sentences for the metavariables in the rule.  For example, the following are all instances of the schema above.</p>
+<center>
+  <table>
+    <tr><td><i>p</i> &rArr; (<i>q</i> &rArr; <i>p</i>)</td></tr>    <tr><td><i>p</i> &rArr; (<i>p</i> &rArr; <i>p</i>)</td></tr>    <tr><td>&not;<i>p</i> &rArr; (<i>q</i> &rArr; &not;<i>p</i>)</td></tr>    <tr><td>(<i>p</i> &rArr; <i>q</i>) &rArr; ((<i>q</i> &rArr; <i>r</i>) &rArr; (<i>p</i> &rArr; <i>q</i>))</td></tr>
+  </table></center>
+
+<p>An axiom schema is <i>valid</i> if and only if every instance of the schema is valid.  The schema above is valid, as are the schemas shown below.</p>
+
+<center>
+  <table>
+    <tr><td width='180'>Reflexivity</td><td>&phi; &rArr; &phi;</td></tr>    <tr><td width='180'>Negation Elimination</td><td>&not&not;&phi; &rArr; &phi;</td></tr>    <tr><td width='180'>Negation Introduction</td><td>&phi; &rArr; &not&not;&phi;</td></tr>    <tr><td width='180'>Tautology</td><td>&phi; &or; &not;&phi;</td></tr>  </table></center>
+
+<p>In what follows, we use both non-valid and valid axiom schemas.  Non-valid schemas play a role in defining rules of inference, and valid schemas are used as components of deductive proof systems.</p>
+
+<!--=======================================================================-->
+<h3>4.3 <a name='section_04_03'>Rules of Inference</a></h3>
+<p>A <i>rule of inference</i> is a pattern of reasoning consisting of some schemas, called <i>premises</i>, and one or more additional schemas, called <i>conclusions</i>.  Rules of inference are often written as shown below.  The schemas above the line are the premises, and the schemas below the line are the conclusions.</p><center><table><tr><td>&phi; &rArr; &psi;</td></tr><tr><td>&phi;</td></tr><tr height='1'><td bgcolor="#333333" colspan='3' nowrap></td></tr><tr><td>&psi;</td></tr></table></center>
+
+<p>The rule in this case is called <i>Implication Elimination</i> (or IE), because it eliminates the implication from the first premise.</p>
+
+<p><i>Implication Creation</i> (IC), shown below, is another example.  This rule tells us that, if a sentence &psi; is true, we can infer (&phi; &rArr; &psi;) for any &phi; whatsoever.</p><center><table><tr><td>&psi;</td></tr><tr height='1'><td bgcolor="#333333" colspan='3' nowrap></td></tr><tr><td>&phi; &rArr; &psi;</td></tr></table></center>
+
+<p><i>Implication Distribution</i> (ID) tells us that implication can be distributed over other implications.  If (&phi; &rArr; (&psi; &rArr; &chi;)) is true, then we can infer ((&phi; &rArr; &psi;) &rArr; (&phi; &rArr; &chi;)).</p><center><table><tr><td>&phi; &rArr; (&psi; &rArr; &chi;)</td></tr><tr height='1'><td bgcolor="#333333" colspan='3' nowrap></td></tr><tr><td>(&phi; &rArr; &psi;) &rArr; (&phi; &rArr; &chi;)</td></tr></table></center>
+
+<p><i>Implication Reversal</i> (IR) allows us to infer an implication if we have an implication with the arguments reversed and negated.  If we know (&not;&psi; &rArr; &not;&phi;), we can infer (&phi; &rArr; &psi;).</p><center><table><tr><td>&not;&psi; &rArr; &not;&phi;</td></tr><tr height='1'><td bgcolor="#333333" colspan='3' nowrap></td></tr><tr><td>&phi; &rArr; &psi;</td></tr></table></center>
+
+<p>An instance of a rule of inference is the rule obtained by consistently substituting sentences for the metavariables in the rule.  For example, the following is an instance of Implication Elimination.</p><center><table><tr><td><i>p</i> &rArr; <i>q</i></td></tr><tr><td><i>p</i></td></tr><tr height='1'><td bgcolor="#333333" colspan='3' nowrap></td></tr><tr><td><i>q</i></td></tr></table></center>
+<p>If a metavariable occurs more than once, the same expression must be used for every occurrence.  For example, in the case of Implication Elimination, it would not be acceptable to replace one occurrence of &phi; with one expression and the other occurrence of &phi; with a different expression.</p>
+<p>Note that the replacement can be an arbitrary expression so long as the result is a legal expression.  For example, in the following instance of Implication Elimination, we have replaced the variables by compound sentences.</p><center><table><tr><td>(<i>p</i> &rArr; <i>q</i>) &rArr; (<i>q</i> &rArr; <i>r</i>)</td></tr><tr><td>(<i>p</i> &rArr; <i>q</i>)</td></tr><tr height='1'><td bgcolor="#333333" colspan='3' nowrap></td></tr><tr><td>(<i>q</i> &rArr; <i>r</i>)</td></tr></table></center>
+
+<p>Remember that there are infinitely many sentences in our language.  Even though we start with finitely many propositional constants (in a propositional vocabulary) and finitely many operators, we can combine them in arbitrarily many ways.  The upshot is that there are infinitely many instances of any rule of inference involving metavariables.</p>
+
+<p>A rule <i>applies</i> to a set of sentences if and only if there is an instance of the rule in which all of the premises are in the set.  In this case, the conclusions of the instance are the results of the rule application.</p>
+
+<p>For example, if we had a set of sentences containing the sentence <i>p</i> and the sentence (<i>p</i> &rArr; <i>q</i>), then we could apply Implication Elimination to derive <i>q</i> as a result.  If we had a set of sentences containing the sentence (<i>p</i> &rArr; <i>q</i>) and the sentence (<i>p</i> &rArr; <i>q</i>) &rArr; (<i>q</i> &rArr; <i>r</i>), then we could apply Implication Elimination to derive (<i>q</i> &rArr; <i>r</i>) as a result.</p>
+<p>In using rules of inference, it is important to remember that they apply only to top-level sentences, not to components of sentences.  While applying to components sometimes works, it can also lead to incorrect results.</p><p>As an example of such a problem, consider the incorrect application of Implication Elimination shown below.  Suppose we believe (<i>p</i> &rArr; <i>q</i>) and (<i>p</i> &rArr; <i>r</i>).  We might try to apply Implication Elimination here, taking the first premise as the implication and taking the occurrence of <i>p</i> in the second premise as the matching condition, leading us to conclude (<i>q</i> &rArr; <i>r</i>).</p><center><table><tr><td></td><td><i>p</i> &rArr; <i>q</i></td><td></td></tr><tr><td></td><td><i>p</i> &rArr; <i>r</i></td><td></td></tr><tr height='1'><td></td><td bgcolor="#333333" nowrap></td><td></td></tr><tr><td>Wrong!&nbsp;&nbsp;</td><td><i>q</i> &rArr; <i>r</i></td><td>&nbsp;&nbsp;Wrong!</td></tr></table></center>
+
+<p>Unfortunately, this is not a proper logical conclusion from the premises, as we all know from experience and as we can quickly determine by looking at the associated truth table.  It is important to remember that rules of inference apply only to top-level sentences.</p>
+
+<!--=======================================================================-->
+<h3>4.4 <a name='section_04_04'>Direct Proofs</a></h3>
+
+<p>By writing down premises, writing instances of axiom schemas, and applying rules of inference, it is possible to derive conclusions that cannot be derived from the premises in a single step.  This idea of stringing things together in this way leads to the notion of a direct proof.</p><p>A <i>direct proof</i> of a conclusion from a set of premises is a sequence of sentences terminating in the conclusion in which each item is either (1) a premise, (2) an instance of an axiom schema, or (3) the result of applying a rule of inference to earlier items in sequence.</p><p>Here is an example.  Suppose we have the set of sentences we saw earlier.  We start our proof by writing out our premises.  We believe <i>p</i>; we believe (<i>p</i> &rArr; <i>q</i>); and we believe that (<i>p</i> &rArr; <i>q</i>) &rArr; (<i>q</i> &rArr; <i>r</i>).  Using Implication Elimination on the first premise and the second premise, we derive <i>q</i>.  Applying Implication Elimination to the second premise and the third premise, we derive (<i>q</i> &rArr; <i>r</i>).  Finally, we use the derived premises on lines 4 and 5 to arrive at our desired conclusion.</p><center><table><tr><td>1.</td><td><i>p</i></td><td>Premise</td></tr><tr><td>2.</td><td><i>p</i> &rArr; <i>q</i></td><td>Premise</td></tr><tr><td>3.</td><td>(<i>p</i> &rArr; <i>q</i>) &rArr; (<i>q</i> &rArr; <i>r</i>)</td><td>Premise</td></tr><tr><td>4.</td><td><i>q</i></td><td>Implication Elimination: 2, 1</td></tr><tr><td>5.</td><td><i>q</i> &rArr; <i>r</i></td><td>Implication Elimination: 3, 2</td></tr><tr><td>6.</td><td><i>r</i></td><td>Implication Elimination: 5, 4</td></tr>
+</table></center>
+
+<p>Here is another example.  Whenever <i>p</i> is true, <i>q</i> is true. Whenever <i>q</i> is true, <i>r</i> is true.  With these as premises, we can prove that, whenever <i>p</i> is true, <i>r</i> is true.  On line 3, we use Implication Creation to derive (<i>p</i> &rArr; (<i>q</i> &rArr; <i>r</i>)).  On line 4, we use Implication Distribution to distribute the implication in line 3.  Finally, on line 5, we use Implication Elimination to produce the desired result.</p>
+
+<center><table><tr><td>1.</td><td><i>p</i> &rArr; <i>q</i></td><td>Premise</td></tr><tr><td>2.</td><td><i>q</i> &rArr; <i>r</i></td><td>Premise</td></tr><tr><td>3.</td><td><i>p</i> &rArr; (<i>q</i> &rArr; <i>r</i>)</td><td>Implication Creation: 2</td></tr><tr><td>4.</td><td>(<i>p</i> &rArr; <i>q</i>) &rArr; (<i>p</i> &rArr; <i>r</i>)</td><td>Implication Distribution: 3</td></tr><tr><td>5.</td><td><i>p</i> &rArr; <i>r</i></td><td>Implication Elimination: 4, 1</td></tr></table></center>
+
+<p>Let R be a set of rules of inference.  If there exists a proof of a sentence &phi; from a set &Delta; of premises using the rules of inference in R, we say that &phi; is <i>provable</i> from &Delta; using R.  We usually write this as &Delta; &vdash;<sub>R</sub> &phi;, using the provability operator &vdash; (which is sometimes called <i>single turnstile</i>).  If the set of rules is clear from context, we usually drop the subscript, writing just &Delta; &vdash; &phi;.</p>
+
+<!--=======================================================================-->
+<h3>4.5 <a name='section_04_05'>Proof Systems</a></h3>
+
+<p>A <i>proof system</i> is a finite set of axiom schemata and rules of inference.  Although it is interesting to consider proof systems with non-valid axiom schemata or unsound rules of inference, in this book we concentrate exclusively on proof systems with valid axiom schemata and sound rules of inference.</p>
+
+<p>The <i>Hilbert System</i> is a well-known proof system for Propositional Logic.  It has one rule of inference, viz. Implication Elimination.</p>
+
+<center><table><tr><td>&phi; &rArr; &psi;</td></tr><tr><td>&phi;</td></tr><tr height='1'><td bgcolor="#333333" colspan='3' nowrap></td></tr><tr><td>&psi;</td></tr></table></center>
+
+<p>In addition, the Hilbert systems has three axiom schemas.  See below.  These are the axiomatic versions of rules of inference we saw earlier.  In the Hilbert system, each rule takes the form of an implication.  The premises of each rule are written as antecedents of an implication and the rule's conclusion is written as the consequent of the implication.</p>
+
+<center>
+  <table>
+    <tr>
+      <td width='200'>Implication Creation (IC)</td>
+      <td>&phi; &rArr; (&psi; &rArr; &phi;)</td>
+    </tr>    <tr>
+      <td width='200'>Implication Distribution (ID)</td>
+      <td>(&phi; &rArr; (&psi; &rArr; &chi;)) &rArr;  ((&phi; &rArr; &psi;) &rArr; (&phi;  &rArr; &chi;))</td>
+    </tr>    <tr>
+      <td width='200'>Implication Reversal (IR)</td>
+      <td>(&not;&psi; &rArr; &not;&phi;) &rArr; (&phi; &rArr; &psi;)</td>
+    </tr>  </table></center>
+
+<p>As an example of the Hilbert system in action, consider the proof shown below.  Our premises are (<i>p</i> &rArr; <i>q</i>) and (<i>q</i> &rArr; <i>r</i>), and our goal is to prove (<i>p</i> &rArr; <i>r</i>).  We start our proof by writing out our premises.  We write down an instance of our Implication Creation schema and then use Implication Elimination to conclude (<i>p</i> &rArr; (<i>q</i> &rArr; <i>r</i>)).  We then write down an instance of our Implication Distribution Schema to conclude ((<i>p</i> &rArr; <i>q</i>) &rArr; (<i>p</i> &rArr; <i>r</i>)).  Finally, we use Implication Elimination to produce the desired conclusion.<center><table><tr><td>1.</td><td><i>p</i> &rArr; <i>q</i></td><td>Premise</td></tr><tr><td>2.</td><td><i>q</i> &rArr; <i>r</i></td><td>Premise</td></tr><tr><td>3.</td><td>(<i>q</i> &rArr; <i>r</i>) &rArr; (<i>p</i> &rArr; (<i>q</i> &rArr; <i>r</i>))</td><td>Implication Creation</td></tr><tr><td>4.</td><td><i>p</i> &rArr; (<i>q</i> &rArr; <i>r</i>)</td><td>Implication Elimination: 3, 2</td></tr><tr><td>5.</td><td>(<i>p</i> &rArr; (<i>q</i> &rArr; <i>r</i>)) &rArr; ((<i>p</i> &rArr; <i>q</i>) &rArr; (<i>p</i> &rArr; <i>r</i>))</td><td>Implication Distribution</td></tr><tr><td>6.</td><td>(<i>p</i> &rArr; <i>q</i>) &rArr; (<i>p</i> &rArr; <i>r</i>)</td><td>Implication Elimination: 5, 4</td></tr><tr><td>7.</td><td><i>p</i> &rArr; <i>r</i></td><td>Implication Elimination: 6, 1</td></tr></table></center>
+
+<p>The Hilbert System is interesting in that is sufficient to prove all logical consequences from any set of premises expressed using only &not; and &rArr;.  And, as we shall see later, this subset of sentences is interesting because, for every sentence in Propositional Logic, there is a logically equivalent sentence written in terms of just these two operators.  Moreover, there is an inexpensive algorithm for converting every Propositional Logic sentence to its equivalent sentence in this form.</p>
+
+<!--=======================================================================-->
+
+<h3>4.6 <a name='section_04_06'>Soundness And Completeness</a></h3>
+
+<p>In talking about Logic, we now have two notions - logical entailment and provability. A set of premises logically entails a conclusion if and only if every truth assignment that satisfies the premises also satisfies the conclusion.  A sentence is provable from a set of premises if and only if there is a finite proof of the conclusion from the premises.</p>
+
+<p>The concepts are quite different.  One is based on truth assignments; the other is based on symbolic manipulation of expressions.  Yet, for the proof systems we have been examining, they are closely related.</p>
+
+<p>We say that a proof system is <i>sound</i> if and only if every provable conclusion is logically entailed.  In other words, if &Delta; &vdash; &phi;, then &Delta; &vDash; &phi;.  We say that a proof system is <i>complete</i> if and only if every logical conclusion is provable.  In other words, if &Delta; &vDash; &phi;, then &Delta; &vdash; &phi;.</p>
+
+<p>The Hilbert system is sound and complete for Propositional Logic.  In other words, for this system, logical entailment and provability are identical.  An arbitrary set of sentences &Delta; logically entails an arbitrary sentence &phi; if and only if &phi; is provable from &Delta; using Hilbert.</p>
+
+<p>The upshot of this result is significant.  On large problems, the proof method often takes fewer steps than the truth table method.  (Disclaimer: In the worst case, the proof method may take just as many or more steps to find an answer as the truth table method.)  Moreover, proofs are usually much smaller than the corresponding truth tables. So writing an argument to convince others does not take as much space.</p>
+
+<!--=======================================================================-->
+
+<!--<h3>4.5 <a name='section_04_07'>Practical Matters</a></h3>-->
+
+
+
+
+
+
+
+
+<!--=======================================================================-->
+
+<h3>Recap</h3>
+
+<p style='page-break-inside:avoid'>An <i>axiom schema</i> is an expression satisfying the grammatical rules of our language except for the occurrence of <i>metavariables</i> in place of various subparts of the expression.  An <i>instance</i> of a schema is the expression obtained by substituting expressions of the appropriate sort for the metavariables in the schema so that the result is a legal expression.  A <i>valid axiom schema</i> is one for which all instances are valid sentences.  A <i>rule of inference</i> is a pattern of reasoning consisting of a set of schemas, called <i>premises</i>, and a second set of schemas, called <i>conclusions</i>.  A <i>direct proof</i> of a conclusion from a set of premises is a sequence of sentences terminating in the conclusion in which each item is either (1) a premise, (2) an instance of an axiom schema, or (2) the result of applying a rule of inference to earlier items in sequence.  If there exists a proof of a sentence &phi; from a set &Delta; of premises and the axiom schemas and rules of inference of a proof system, then &phi; is said to be <i>provable</i> from &Delta; (written as &Delta; &vdash; &phi;) and is called a <i>theorem</i> of &Delta;.  A <i>proof system</i> is a finite set of axiom schemata and rules of inference.  A proof system is <i>sound</i> if and only if every provable conclusion is logically entailed.  A proof system is <i>complete</i> if and only if every logical conclusion is provable.  The Hilbert System is sound and complete for Propositional Logic.</p>
+
+<!--=======================================================================-->
+
+<h3>Exercises</h3>
+
+<p><a href='../exercises/exercise_04_01.html' style='color:#6666ff;cursor:pointer;text-decoration:none'>Exercise 4.1:</a>  Given (<i>p</i> &rArr; (<i>q</i>&rArr; <i>r</i>)) and (<i>p</i> &rArr; <i>q</i>), use the Hilbert system to prove (<i>p</i> &rArr; <i>r</i>).</p>
+
+<p><a href='../exercises/exercise_04_02.html' style='color:#6666ff;cursor:pointer;text-decoration:none'>Exercise 4.2:</a>  Given (<i>q</i> &rArr; <i>r</i>), use the Hilbert system to prove ((<i>p</i> &rArr; <i>q</i>) &rArr; (<i>p</i> &rArr; <i>r</i>)).</p>
+
+<p><a href='../exercises/exercise_04_03.html' style='color:#6666ff;cursor:pointer;text-decoration:none'>Exercise 4.3:</a>  Given <i>p</i> and &not;<i>p</i>, use the Hilbert system to prove <i>q</i>.</p>
+
+<p><a href='../exercises/exercise_04_04.html' style='color:#6666ff;cursor:pointer;text-decoration:none'>Exercise 4.4:</a>  Use the Hilbert system to prove (<i>p</i> &rArr; <i>p</i>).  No premises needed since this sentence is valid.</p>
+
+<p><a href='../exercises/exercise_04_05.html' style='color:#6666ff;cursor:pointer;text-decoration:none'>Exercise 4.5:</a>  Given <i>p</i> and &not;<i>p</i>, use the Hilbert system to prove (&not;<i>p</i> &rArr; (<i>p</i> &rArr; <i>q</i>)).  No premises needed since this sentence is valid.</p>
+
+<!--=======================================================================-->
+
+        </td>
+      </tr>
+    </table>
+  </center>
+</body>
+
+</html>

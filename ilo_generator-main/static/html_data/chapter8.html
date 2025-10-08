@@ -1,0 +1,346 @@
+<html>
+
+<!--=======================================================================-->
+
+<head>
+  <title>Introduction to Logic - Chapter 8</title>
+  <style type="text/css">
+    @media print {table {page-break-inside:avoid}}
+  </style>
+</head>
+
+<!--=======================================================================-->
+
+<body style='background-color:#990000'>
+  <center>
+    <table width='720' cellpadding='40' bgcolor='#ffffff'>
+      <tr>
+        <td>
+
+<!--=======================================================================-->
+
+  <center>
+    <table width='100%' cellspacing='0' cellpadding='0'>
+      <tr><td><br/></td></tr>
+      <tr>
+        <td height='40' align='center'>
+          <span style='font-size:18pt; text-align:center'>C H A P T E R&nbsp;&nbsp;8</span>
+        </td>
+      </tr>
+    </table>
+    <table width='100%' height='60' cellspacing='1' cellpadding='0' bgcolor='#dddddd' border='1'>
+      <tr>
+        <td  height='30' align='center'>
+          <span style='font-size:28pt;text-align:center'>Relational Analysis</span>
+        </td>
+      </tr>
+    </table>
+    <br/>
+  </center>
+<!--=======================================================================-->
+
+<a name='section_08_01'/>
+<h3>8.1 Introduction</h3><p>This chapter focusses on the analysis of Relational Logic.  We begin with definitions for the logical properties of individual sentences - validity, contingency, and unsatisfiability.  We then turn relationships between sentences - logical equivalence, logical entailment, and logical consistency.  The definitions of these notions are the same as those in Propositional Logic, but there are differences in details as a result of differences in the syntax and semantic of the two logics.  We conclude the chapter with a discussion of the theoretical equivalence of Relational Logic and Propositional Logic.</p><!--=======================================================================-->
+
+<a name='section_08_02'/>
+<h3>8.2 Logical Properties</h3>
+
+<p>As we have seen, some sentences are true in some truth assignments and false in others.  However, this is not always the case.  There are sentences that are always true and sentences that are always false as well as sentences that are sometimes true and sometimes false.</p>
+
+<p>As with Propositional Logic, this leads to a partition of sentences into three disjoint categories.  A sentence is <i>valid</i> if and only if it is satisfied by <i>every</i> truth assignment.  A sentence is <i>unsatisfiable</i> if and only if it is not satisfied by any truth assignment.  A sentence is <i>contingent</i> if and only if there is some truth assignment that satisfies it and some truth assignment that falsifies it.</p>
+
+<p>Alternatively, we can classify sentences into two overlapping categories.  A sentence is <i>satisfiable</i> if and only if it is satisfied by at least one truth assignment, i.e. it is either valid or contingent.  A sentence is <i>falsifiable</i> if and only if there is at least one truth assignment that makes it false, i.e. it is either contingent or unsatisfiable.</p>
+
+<p>Note that these definitions are the same as in Propositional Logic.  Moreover, some of our results are the same as well.  If we think of ground relational sentences as propositions, we get similar results for the two logics - a ground sentence in Relational Logic is valid / contingent / unsatisfiable if and only if the corresponding sentence in Propositional Logic is valid / contingent / unsatisfiable.</p>
+
+<p>Here, for example, are Relational Logic versions of common Propositional Logic validities - the Law of the Excluded Middle, Double Negation, and deMorgan's laws for distributing negation over conjunction and disjunction.</p>
+
+<center>
+  <table>
+    <tr><td align='center'><i>p</i>(<i>a</i>) &or; &not;<i>p</i>(<i>a</i>)</td></tr>
+    <tr><td align='center'><i>p</i>(<i>a</i>) &hArr; &not;&not;<i>p</i>(<i>a</i>)</td></tr>
+    <tr><td align='center'>&not;(<i>p</i>(<i>a</i>) &and; <i>q</i>(<i>a</i>,<i>b</i>)) &hArr; (&not;<i>p</i>(<i>a</i>) &or; &not;<i>q</i>(<i>a</i>,<i>b</i>))</td></tr>
+    <tr><td align='center'>&not;(<i>p</i>(<i>a</i>) &or; <i>q</i>(<i>a</i>,<i>b</i>)) &hArr; (&not;<i>p</i>(<i>a</i>) &and; &not;<i>q</i>(<i>a</i>,<i>b</i>))</td></tr>
+  </table>
+</center>
+
+<p>Of course, not all sentences in Relational Logic are ground.  There are valid sentences of Relational Logic for which there are no corresponding sentences in Propositional Logic.</p>
+
+<p>The <i>Common Quantifier Reversal</i> tells us that reversing quantifiers of the same type has no effect on truth assignment.</p>
+
+<center>  <table>
+    <tr><td>&forall;<i>x</i>.&forall;<i>y</i>.<i>q</i>(<i>x</i>,<i>y</i>) &hArr;  &forall;<i>y</i>.&forall;<i>x</i>.<i>q</i>(<i>x</i>,<i>y</i>)</td></tr>
+    <tr><td>&exist;<i>x</i>.&exist;<i>y</i>.<i>q</i>(<i>x</i>,<i>y</i>) &hArr;  &exist;<i>y</i>.&exist;<i>x</i>.<i>q</i>(<i>x</i>,<i>y</i>)</i>)</td></tr>
+  </table>
+</center>
+
+<p><i>Existential Distribution</i> tells us that it is okay to move an existential quantifier inside of a universal quantifier.  (Note that the reverse is not valid, as we shall see later.)</p>
+
+<center>  &exist;<i>y</i>.&forall;<i>x</i>.<i>q</i>(<i>x</i>,<i>y</i>) &rArr;  &forall;<i>x</i>.&exist;<i>y</i>.<i>q</i>(<i>x</i>,<i>y</i>)
+</center>
+
+<p>Finally, <i>Negation Distribution</i> tells us that it is okay to distribute negation over quantifiers of either type by flipping the quantifier and negating the scope of the quantified sentence.</p>
+
+<center>  <table>
+    <tr><td>&not;&forall;<i>x</i>.<i>p</i>(<i>x</i>) &hArr;  &exist;<i>x</i>.&not;<i>p</i>(<i>x</i>)</td></tr>
+    <tr><td>&not;&exist;<i>x</i>.<i>p</i>(<i>x</i>) &hArr;  &forall;<i>x</i>.&not;<i>p</i>(<i>x</i>)</td></tr>
+  </table>
+</center>
+
+<!--=======================================================================-->
+
+<a name='section_08_03'/>
+<h3>8.3 Logical Relationships</h3>
+
+<p>A sentence &phi; is <i>logically equivalent</i> to a sentence &psi; if and only if every truth assignment that satisfies &phi; satisfies &psi; <i>and</i> every truth assignment that satisfies &psi; satisfies &phi;.  A sentence &phi; <i>logically entails</i> a sentence &psi; (written &phi; &vDash; &psi;) if and only if every truth assignment that satisfies &phi; also satisfies &psi;.  A sentence &phi; is <i>consistent with</i> a sentence &psi; if and only if there is a truth assignment that satisfies both &phi; and &psi;.</p>
+
+<p>As with validity and contingency and satisfiability, these definitions are the same for Relational Logic as for Propositional Logic.  Moreover, if we treat ground relational sentences as propositions, we get identical results.  For example, a ground premise in Relational Logic logically entails a ground conclusion in Relational Logic if and only if the corresponding Propositional Logic premise logically entails the corresponding Propositional Logic conclusion.</p>
+
+<p>For example, we have the following results for logical entailment.  The sentence <i>p</i>(<i>a</i>) logically entails (<i>p</i>(<i>a</i>) &or; <i>p</i>(<i>b</i>)).  The sentence <i>p</i>(<i>a</i>) does <i>not</i> logically entail (<i>p</i>(<i>a</i>) &and; <i>p</i>(<i>b</i>)).  However, any set of sentences containing both <i>p</i>(<i>a</i>) and <i>p</i>(<i>b</i>) does logically entail (<i>p</i>(<i>a</i>) &and; <i>p</i>(<i>b</i>)).</p>
+
+<p>The presence of variables allows for additional relationships.  For example, the premise &exist;<i>y</i>.&forall;<i>x</i>.<i>q</i>(<i>x</i>,<i>y</i>) logically entails the conclusion &forall;<i>x</i>.&exist;<i>y</i>.<i>q</i>(<i>x</i>,<i>y</i>).  If there is <i>some</i> object <i>y</i> that is paired with every <i>x</i>, then every <i>x</i> has some object that it pairs with, viz. <i>y</i>.</p>
+
+<center>
+&exist;<i>y</i>.&forall;<i>x</i>.<i>q</i>(<i>x</i>,<i>y</i>) &vDash; &forall;<i>x</i>.&exist;<i>y</i>.<i>q</i>(<i>x</i>,<i>y</i>)
+</center>
+
+<p>Here is another example.  The premise &forall;<i>x</i>.&forall;<i>y</i>.<i>q</i>(<i>x</i>,<i>y</i>) logically entails the conclusion &forall;<i>x</i>.&forall;<i>y</i>.<i>q</i>(<i>y</i>,<i>x</i>).  The first sentence says that <i>q</i> is true for all pairs of objects, and the second sentence says the exact same thing.  In cases like this, we can interchange variables.</p>
+
+<center>
+<p>&forall;<i>x</i>.&forall;<i>y</i>.<i>q</i>(<i>x</i>,<i>y</i>) &vDash; &forall;<i>x</i>.&forall;<i>y</i>.<i>q</i>(<i>y</i>,<i>x</i>)</p>
+</center>
+
+<p>Understanding logical relationships between Relational Logic sentences is complicated by the fact that it is possible to have free variables in those sentences.  Consider, for example, the premise <i>q</i>(<i>x</i>,<i>y</i>) and the conclusion <i>q</i>(<i>y</i>,<i>x</i>).  Does <i>q</i>(<i>x</i>,<i>y</i>) logically entail <i>q</i>(<i>y</i>,<i>x</i>) or not?</p>
+
+<p>Our definitions and the semantics of Relational Logic give a clear answer to questions like these.  Logical entailment holds if and only if every truth assignment that satisfies the premise satisfies the conclusion.  A truth assignment satisfies a sentence with free variables if and only if it satisfies every instance.  In other words, a sentence with free variables is equivalent to the sentence in which all of the free variables are universally quantified.  In other words, <i>q</i>(<i>x</i>,<i>y</i>) is satisfied if and only if &forall;<i>x</i>.&forall;</i>y</i>.<i>q</i>(<i>x</i>,<i>y</i>) is satisfied, and similarly for <i>q</i>(<i>y</i>,<i>x</i>).  So, the first sentence here logically entails the second if and only if &forall;<i>x</i>.&forall;</i>y</i>.<i>q</i>(<i>x</i>,<i>y</i>) logically entails &forall;<i>x</i>.&forall;</i>y</i>.<i>q</i>(<i>y</i>,<i>x</i>); and, as we just saw, this is, in fact, the case.</p>
+
+<!--=======================================================================--><a name='section_08_04'/>
+<h3>8.4 Relational Logic and Propositional Logic</h3>
+
+<p>One interesting feature of <i>Relational Logic</i> (RL) is that it is expressively equivalent to Propositional Logic (PL).  For any RL language, we can produce a pairing between the ground relational sentences in that language and the proposition constants in a PL language.  Given this correspondence, for any set of <i>arbitrary</i> sentences in our RL language, there is a corresponding set of sentences in the language of PL such that any RL truth assignment that satisfies our RL sentences agrees with the corresponding PL truth assignment applied to the PL sentences.</p>
+
+<p>The procedure for transforming our RL sentences to PL has multiple steps, but each step is easy.  We first convert our sentences to prenex form, then we ground the result, and we rewrite in PL.  Let's look at these steps in turn.
+
+<p>A sentence is in <i>prenex form</i> if and only if it is closed and all of the quantifiers are on the outside of all logical operators.</p>
+
+<o>Converting  a set of RL sentences to a logically equivalent set in prenex form is simple.  First, we rename variables in different quantified sentences to eliminate any duplicates.  We then apply quantifier distribution rules in reverse to move quantifiers outside of logical operators.  Finally, we universally quantify any free variables in our sentences.</p>
+
+<p>For example, to convert the sentence &forall;<i>y</i>.<i>p</i>(<i>x</i>,<i>y</i>) &or; &exist;<i>y</i>.<i>q</i>(<i>y</i>) to prenex form, we first rename one of the variables.  In this case, let's rename the <i>y</i> in the second disjunct to <i>z</i>.  This results in the sentence &forall;<i>y</i>.<i>p</i>(<i>x</i>,<i>y</i>) &or; &exist;<i>z</i>.<i>q</i>(<i>z</i>).  We then apply the distribution rules in reverse to produce &forall;<i>y</i>.&exist;<i>z</i>.(<i>p</i>(<i>x</i>,<i>y</i>) &or; <i>q</i>(<i>z</i>)).  Finally, we universally quantify the free variable <i>x</i> to produce the prenex form of our original sentence, viz. &forall;<i>x</i>.&forall;<i>y</i>.&exist;<i>z</i>.(<i>p</i>(<i>x</i>,<i>y</i>) &or; <i>q</i>(<i>z</i>))</p>
+
+<p>Once we have a set of sentences in prenex form, we compute the grounding.  We start with our initial set &Delta; of sentences and we incrementally build up our grounding &Gamma;.  On each step we process a sentence in &Delta;, using the procedure described below.  The procedure terminates when &Delta; becomes empty.  The set &Gamma; at that point is the grounding of the input.</p>
+
+<p>(1) The first rule covers the case when the sentence &phi; being processed is ground.  In this case, we remove the sentence from Delta and add it to Gamma.<p>
+
+<center>
+  <table>
+    <tr><td>&Delta;<sub><i>i</i>+1</sub> = &Delta;<sub><i>i</i></sub> - {&phi;}</td></tr>
+    <tr><td>&Gamma;<sub><i>i</i>+1</sub> = &Gamma;<sub><i>i</i></sub> &cup; {&phi;}</td></tr>
+  </table>
+</center>
+
+<p>(2) If our sentence is of the form &forall;&nu;.&phi;[&nu;], we eliminate the sentence from &Delta;<sub><i>i</i></sub> and replace it with copies of the scope, one copy for each object constant &tau; in our language.</p>
+
+<center>
+  <table>
+    <tr><td>&Delta;<sub><i>i</i>+1</sub> = &Delta;<sub><i>i</i></sub> - {&forall;&nu;.&phi;[&nu;]} &cup; {&phi;[&tau;] | &tau; an object constant}</td></tr>
+    <tr><td>&Gamma;<sub><i>i</i>+1</sub> = &Gamma;<sub><i>i</i></sub></td></tr>
+  </table>
+</center>
+
+<p>(3)  If our sentence of the form &exist;&nu;.&phi;[&nu;], we eliminate the sentence from &Delta;<sub><i>i</i></sub> and replace it with a disjunction, where each disjunct is a copy of the scope in which the quantified variable is replaced by an object constant in our language.</p>
+
+<center>
+  <table>
+    <tr><td>&Delta;<sub><i>i</i>+1</sub> = &Delta;<sub><i>i</i></sub> - {&exist;&nu;.&phi;[&nu;]} &cup; {&phi;[&tau;<sub>1</sub>] &or; ... &or; &phi;[&tau;<sub><i>n</i></sub>]}</td></tr>
+    <tr><td>&Gamma;<sub><i>i</i>+1</sub> = &Gamma;<sub><i>i</i></sub></td></tr>
+  </table>
+</center>
+
+<p>The procedure halts when &Delta;<sub><i>i</i></sub> becomes empty.   The set &Gamma;<sub><i>i</i></sub> is the grounding of the input.  It is easy to see that &Gamma;<sub><i>i</i></sub> is logically equivalent to the input set.</p>
+
+<p>Here is an example.  Suppose we have a language with just two object constants <i>a</i> and <i>b</i>.  And suppose we have the set of sentences shown below.  We have one ground sentence, one universally quantified sentence, and one existentially quantified sentence.  All are in prenex form.</p>
+
+<center>
+{<i>p</i>(<i>a</i>), &forall;<i>x</i>.(<i>p</i>(<i>x</i>) &rArr; <i>q</i>(<i>x</i>)), &exist;<i>x</i>.&not;<i>q</i>(<i>x</i>)}
+</center>
+
+<p>A trace of the procedure is shown below.  The first sentence is ground, so we remove it from &Delta; add it to &Gamma;.  The second sentence is universally quantified, so we replace it with a copy for each of our two object constants.  The resulting sentences are ground, and so we move them one by one from &Delta; to &Gamma;.  Finally, we ground the existential sentence and add the result to &Delta; and then move the ground sentence to &Gamma;.  At this point, since &Delta; is empty, &Gamma; is our grounding.</p>
+
+<center>
+  <table>
+    <tr><td>&Delta;<sub>0</sub> = {<i>p</i>(<i>a</i>), &forall;<i>x</i>.(<i>p</i>(<i>x</i>) &rArr; <i>q</i>(<i>x</i>)), &exist;<i>x</i>.&not;<i>q</i>(<i>x</i>)}</td></tr>
+    <tr><td>&Gamma;<sub>0</sub> = {}</td></tr>
+    <tr><td>&nbsp;</td></tr>
+    <tr><td>&Delta;<sub>1</sub> = {&forall;<i>x</i>.(<i>p</i>(<i>x</i>) &rArr; <i>q</i>(<i>x</i>)), &exist;<i>x</i>.&not;<i>q</i>(<i>x</i>)}</td></tr>
+    <tr><td>&Gamma;<sub>1</sub> = {<i>p</i>(<i>a</i>)}</td></tr>
+    <tr><td>&nbsp;</td></tr>
+    <tr><td>&Delta;<sub>2</sub> = {<i>p</i>(<i>a</i>) &rArr; <i>q</i>(<i>a</i>), <i>p</i>(<i>b</i>) &rArr; <i>q</i>(<i>b</i>), &exist;<i>x</i>.&not;<i>q</i>(<i>x</i>)}</td></tr>
+    <tr><td>&Gamma;<sub>2</sub> = {<i>p</i>(<i>a</i>)}</td></tr>
+    <tr><td>&nbsp;</td></tr>
+    <tr><td>&Delta;<sub>3</sub> = {<i>p</i>(<i>b</i>) &rArr; <i>q</i>(<i>b</i>), &exist;<i>x</i>.&not;<i>q</i>(<i>x</i>)}</td></tr>
+    <tr><td>&Gamma;<sub>3</sub> = {<i>p</i>(<i>a</i>), <i>p</i>(<i>a</i>) &rArr; <i>q</i>(<i>a</i>)}</td></tr>
+    <tr><td>&nbsp;</td></tr>
+    <tr><td>&Delta;<sub>4</sub> = {&exist;<i>x</i>.&not;<i>q</i>(<i>x</i>)}</td></tr>
+    <tr><td>&Gamma;<sub>4</sub> = {<i>p</i>(<i>a</i>), <i>p</i>(<i>a</i>) &rArr; <i>q</i>(<i>a</i>), <i>p</i>(<i>b</i>) &rArr; <i>q</i>(<i>b</i>)}</td></tr>
+    <tr><td>&nbsp;</td></tr>
+    <tr><td>&Delta;<sub>5</sub> = {&not;<i>q</i>(<i>a</i>) &or; &not;<i>q</i>(<i>b</i>)}</td></tr>
+    <tr><td>&Gamma;<sub>5</sub> = {<i>p</i>(<i>a</i>), <i>p</i>(<i>a</i>) &rArr; <i>q</i>(<i>a</i>), <i>p</i>(<i>b</i>) &rArr; <i>q</i>(<i>b</i>)}</td></tr>
+    <tr><td>&nbsp;</td></tr>
+    <tr><td>&Delta;<sub>6</sub> = {}</td></tr>
+    <tr><td>&Gamma;<sub>6</sub> = {<i>p</i>(<i>a</i>), <i>p</i>(<i>a</i>) &rArr; <i>q</i>(<i>a</i>), <i>p</i>(<i>b</i>) &rArr; <i>q</i>(<i>b</i>), &not;<i>q</i>(<i>a</i>) &or; &not;<i>q</i>(<i>b</i>)}</td></tr>
+  </table>
+</center>
+
+<p>Once we have a grounding &Gamma;, we replace each ground relational sentence in &Gamma; by a proposition constant.  The resulting sentences are all in Propositional Logic; and the set is equivalent to the sentences in &Delta; in that any RL truth assignment that satisfies our RL sentences agrees with the corresponding Propositional Logic truth assignment applied to the Propositional Logic sentences.</p>
+
+<p>For example, let's represent the RL sentence <i>p</i>(<i>a</i>) with the proposition <i>pa</i>; let's represent <i>p</i>(<i>b</i>) with <i>pb</i>; let's represent <i>q</i>(<i>a</i>) with <i>qa</i>; and let's represent <i>q</i>(<i>b</i>) with <i>qb</i>.  With this correspondence, we can represent the sentences in our grounding with the Propositional Logic sentences shown below.</p>
+
+<center>
+{<i>pa</i>, <i>pa</i> &rArr; <i>qa</i>, <i>pb</i> &rArr; <i>qb</i>, &not;<i>qa</i> &or; &not;<i>qb</i>}
+</center>
+
+<p>Since the question of unsatisfiability for PL is decidable, then the question of unsatisfiability for RL is also decidable.  Since logical entailment and unsatisfiability are correlated, we also know that the question of logical entailment for RL is decidable.</p>
+
+<p>Another consequence of this correspondence between RL and PL is that, like PL, RL is <i>compact</i> - every unsatisfiable set of sentences contains a finite subset that is unsatisfiable.  This is important as it assures us that we can demonstrate the unsatisfiability by analyzing just a finite set of sentences; and, as we shall see in the next chapter, logical entailment can be demonstrated with finite proofs.</p>
+
+<!--=======================================================================-->
+
+<h3>Recap</h3>
+
+<p>A sentence is <i>valid</i> if and only if it is satisfied by <i>every</i> truth assignment.  A sentence is <i>satisfiable</i> if and only if it is satisfied by at least one truth assignment.  A sentence is <i>falsifiable</i> if and only if there is at least one truth assignment that makes it false.  A sentence is <i>unsatisfiable</i> if and only if it is not satisfied by any truth assignment.  A sentence is <i>contingent</i> if and only if it is both satisfiable and falsifiable, i.e. it is neither valid nor unsatisfiable.  A set of sentences &Delta; <i>logically entails</i> a sentence &phi; (written &Delta; &vDash; &phi;) if and only if every truth assignment that satisfies &Delta; also satisfies &phi;.</p>
+
+<!--=======================================================================-->
+
+<h3>Exercises</h3>
+<p><a href='../exercises/exercise_08_01.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 8.1:</a> Say whether each of the following sentences is valid, contingent, or unsatisfiable.</p>
+
+  <table>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>a</i>)</td>
+      <td>&forall;<i>x</i>.<i>p</i>(<i>x</i>) &rArr; &exist;<i>x</i>.<i>p</i>(<i>x</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>b</i>)</td>
+      <td>&exist;<i>x</i>.<i>p</i>(<i>x</i>) &rArr; &forall;<i>x</i>.<i>p</i>(<i>x</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>c</i>)</td>
+      <td>&forall;<i>x</i>.<i>p</i>(<i>x</i>) &rArr; <i>p</i>(<i>x</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>d</i>)</td>
+      <td>&exist;<i>x</i>.<i>p</i>(<i>x</i>) &rArr; <i>p</i>(<i>x</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>e</i>)</td>
+      <td><i>p</i>(<i>x</i>) &rArr; &forall;<i>x</i>.<i>p</i>(<i>x</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>f</i>)</td>
+    <td><i>p</i>(<i>x</i>) &rArr; &exist;<i>x</i>.<i>p</i>(<i>x</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>g</i>)</td>
+      <td>&forall;<i>x</i>.&exist;<i>y</i>.<i>p</i>(<i>x</i>,<i>y</i>) &rArr; &exist;<i>y</i>.&forall;<i>x</i>.<i>p</i>(<i>x</i>,<i>y</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>h</i>)</td>
+    <td>&forall;<i>x</i>.(<i>p</i>(<i>x</i>) &rArr; <i>q</i>(<i>x</i>)) &rArr; &exist;<i>x</i>.(<i>p</i>(<i>x</i>) &and; <i>q</i>(<i>x</i>))</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>i</i>)</td>
+      <td>&forall;<i>x</i>.(<i>p</i>(<i>x</i>) &rArr; <i>q</i>(<i>x</i>)) &and; &exist;<i>x</i>.(<i>p</i>(<i>x</i>) &and; &not;<i>q</i>(<i>x</i>))</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>j</i>)</td>
+      <td>(&exist;<i>x</i>.<i>p</i>(<i>x</i>) &rArr; &forall;<i>x</i>.<i>q</i>(<i>x</i>)) &or; (&forall;<i>x</i>.<i>q</i>(<i>x</i>) &rArr; &exist;<i>x</i>.<i>r</i>(<i>x</i>))</td>
+    </tr>
+  </table></p>
+
+<p><a href='../exercises/exercise_08_02.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 8.2:</a> Let &Gamma; be a set of Relational Logic sentences, and let &phi; and &psi; be individual Relational Logic sentences.  For each of the following claims, state whether it is true or false.</p>
+
+  <table>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>a</i>)</td>
+      <td>&forall;<i>x</i>.&phi; &vDash; &phi;</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>b</i>)</td>
+      <td>&phi; &vDash; &forall;<i>x</i>.&phi;</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>c</i>)</td>
+      <td>If &Gamma; &vDash; &not;&phi;[&tau;] for some ground term &tau;, then &Gamma; &#8877; &forall;<i>x</i>.&phi;[<i>x</i>]</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>d</i>)</td>
+      <td>If &Gamma; &vDash; &phi;[&tau;] for some ground term &tau;, then &Gamma; &vDash; &exist;<i>x</i>.&phi;[<i>x</i>]</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>e</i>)</td>
+      <td>If &Gamma; &vDash; &phi;[&tau;] for every ground term &tau;, then &Gamma; &vDash; &forall;<i>x</i>.&phi;[<i>x</i>]</td>
+    </tr>
+  </table></p>
+
+<p><a href='../exercises/exercise_08_03.html' style='color:#0000ff;cursor:pointer;text-decoration:none'>Exercise 8.3:</a> Consider a version of the Blocks World with just three blocks - <i>a</i>, <i>b</i>, and <i>c</i>.  The <i>on</i> relation is axiomatized below.</p>
+
+<center>
+  <table cellspacing='0' cellpadding='0'>
+    <tr>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>a</i>,<i>a</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td></td><td><i>on</i>(<i>a</i>,<i>b</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>a</i>,<i>c</i>)</td>
+    </tr>
+    <tr>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>b</i>,<i>a</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>b</i>,<i>b</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td></td><td><i>on</i>(<i>b</i>,<i>c</i>)</td>
+    </tr>
+    <tr>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>c</i>,<i>a</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>c</i>,<i>b</i>)</td>
+      <td width='20'>&nbsp;</td>
+      <td style='color:#888888'>&not;</td><td style='color:#888888'><i>on</i>(<i>c</i>,<i>c</i>)</td>
+    </tr>
+  </table>
+</center>
+
+<p>Let's suppose that the <i>above</i> relation is defined as follows.</p>
+
+<center>
+&forall;<i>x</i>.&forall;<i>z</i>.(<i>above</i>(<i>x</i>,<i>z</i>) &hArr; <i>on</i>(<i>x</i>,<i>z</i>) &or; &exist;<i>y</i>.(<i>above</i>(<i>x</i>,<i>y</i>) &and; <i>above</i>(<i>y</i>,<i>z</i>)))
+</center>
+
+<p>A sentence &phi; is consistent with a set &Delta; of sentences if and only if there is a truth assignment that satisfies all of the sentences in &Delta; &cup; {&phi;}.  Say whether each of the following sentences is consistent with the sentences about <i>on</i> and <i>above</i> shown above.</p>
+
+<table>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>a</i>)</td>
+      <td><i>above</i>(<i>a</i>,<i>c</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>b</i>)</td>
+      <td><i>above</i>(<i>a</i>,<i>a</i>)</td>
+    </tr>
+    <tr>
+      <td width='20'></td><td width='20'>(<i>c</i>)</td>
+      <td><i>above</i>(<i>c</i>,<i>a</i>)</td>
+    </tr>
+  </table></p>
+
+<!--=======================================================================-->
+
+        </td>
+      </tr>
+    </table>
+  </center>
+</body>
+
+<!--=======================================================================-->
+
+</html>
