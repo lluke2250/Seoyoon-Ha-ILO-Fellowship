@@ -39,7 +39,7 @@
 
             {# TRUE / FALSE (compact segmented) #}
             {% if q.type == 'true_false' %}
-              <div class="seg-toggle seg-2 seg-compact" role="group" aria-label="True or False">
+              <div class="seg-toggle seg-2 seg-compact mt-3" role="group" aria-label="True or False">
                 <input class="vh-radio" type="radio" id="q{{ q.id }}_true" name="q_{{ q.id }}" value="True" required>
                 <label class="seg-btn" for="q{{ q.id }}_true">True</label>
 
@@ -52,7 +52,7 @@
 
             {# V/C/U (compact segmented) #}
             {% elif is_vcu %}
-              <div class="seg-toggle seg-3 seg-compact" role="group" aria-label="Validity classification">
+              <div class="seg-toggle seg-3 seg-compact mt-3" role="group" aria-label="Validity classification">
                 {% set ordered = ['Valid','Contingent','Unsatisfiable'] %}
                 {% for label in ordered %}
                   <input class="vh-radio" type="radio"

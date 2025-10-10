@@ -14,12 +14,15 @@ OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 if not OPENAI_API_KEY:
     raise RuntimeError("Set OPENAI_API_KEY in .env")
 
+FAST_MODEL = "gpt-4o-mini"
+MAX_OUTPUT_TOKENS = 2200
+TEMPERATURE = 0.2
+
 client = OpenAI(api_key=OPENAI_API_KEY)
 DB_PATH = "auth.db"
 app = Flask(__name__)
 app.secret_key = os.getenv("FLASK_SECRET_KEY", "dev-secret")
 
-# ----- Chapter to File ID Mapping -----
 CHAPTER_FILES = {
     1: "file-M8u9w4iRTqEx5uyobahovD",  # ch1
     2: "file-Hb8YEyWv749Dy3DDMNKnfW",  # ch2
@@ -136,7 +139,6 @@ def init_db():
     )
     """)
 
-    # attempts (each submission by a user for a quiz)
     c.execute("""
     CREATE TABLE IF NOT EXISTS attempts (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -243,15 +245,20 @@ def build_messages(topic, difficulty, n, chapters, mode):
         {"role": "user", "content": [{"type": "input_text", "text": final_user}]}
     ]
 
-def call_model(messages, file_ids):
+def call_model(messages, file_ids, model=FAST_MODEL):
+    # Attach files (still supported)
     content_block = messages[-1]["content"]
     for fid in file_ids:
         content_block.append({"type": "input_file", "file_id": fid})
 
     return client.responses.create(
-        model="gpt-5",
+        model=model,
         input=messages,
+        temperature=TEMPERATURE,
+        max_output_tokens=MAX_OUTPUT_TOKENS
     )
+
+
 
 def extract_output_text(resp):
     try:
@@ -304,6 +311,9 @@ def index():
             output_text = extract_output_text(resp)
             print("A",resp  )
             print("B",output_text )
+            output_text = output_text.replace("```json","")
+            output_text = output_text.replace("```", "")
+            output_text = output_text.strip()
             parsed = None
             error = None
             try:
@@ -351,12 +361,9 @@ def _load_quiz_or_404(quiz_id, user_id):
         except Exception:
             parsed = None
 
-    # parsed must be a dict with "questions"
     if not parsed or not isinstance(parsed, dict) or "questions" not in parsed:
-        # Try to fail gracefully – we only allow solving if parsed exists
         abort(400, "Quiz data not available in structured JSON. Please regenerate.")
 
-    # Normalize each question to have 'id', 'question', 'type', 'options', 'answer', 'explanation'
     questions = parsed.get("questions", [])
     norm = []
     for i, q in enumerate(questions, start=1):
@@ -421,7 +428,6 @@ def solve_quiz(quiz_id):
     quiz_row, questions, parsed = _load_quiz_or_404(quiz_id, session["user_id"])
 
     if request.method == "POST":
-        # Collect answers from form
         submitted = {}
         for q in questions:
             field = f"q_{q['id']}"
@@ -430,7 +436,6 @@ def solve_quiz(quiz_id):
         score, total, results = _grade_answers(questions, submitted)
         attempt_id = _save_attempt(session["user_id"], quiz_id, submitted, score, total)
 
-        # Show feedback page
         return render_template(
             "grade.html",
             quiz_id=quiz_id,
@@ -445,7 +450,6 @@ def solve_quiz(quiz_id):
             results=results
         )
 
-    # GET: show the quiz form
     return render_template(
         "solve.html",
         quiz_id=quiz_id,
@@ -507,7 +511,6 @@ def quiz_attempts(quiz_id):
         flash("Please login first", "warning")
         return redirect(url_for("login"))
 
-    # Ensure quiz exists and belongs to user
     conn = get_db()
     quiz = conn.execute("""
         SELECT id, topic, difficulty, num_questions, round_choice, mode, created_at
@@ -545,7 +548,6 @@ def view_attempt(attempt_id):
     if not row:
         abort(404)
 
-    # Load quiz content
     parsed = None
     if row["parsed_json"]:
         try:
@@ -555,7 +557,6 @@ def view_attempt(attempt_id):
     if not parsed or "questions" not in parsed:
         abort(400, "Quiz data not available.")
 
-    # Normalize
     questions = []
     for i, q in enumerate(parsed["questions"], start=1):
         questions.append({
@@ -644,7 +645,6 @@ def download_quiz_json(quiz_id):
     if not row:
         abort(404)
 
-    # Prefer parsed JSON, fall back to raw output
     payload = row["parsed_json"] if row["parsed_json"] else row["raw_output"]
     if not payload:
         payload = "{}"
